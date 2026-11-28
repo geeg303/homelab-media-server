@@ -4,6 +4,14 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-11-28
 
+- **Ticker bars refreshed + crypto bots added (user: "add the bot information to the ticker bar at the top ... it looks like it needs to be updated").**
+  - New `/usr/local/sbin/crypto-status` (+ `crypto-status.timer`, every minute) writes `/opt/media/status/crypto.json` from the bots' own read-only `/api/snapshot`: total fake-money equity and P&L, bots running, per-bot lines, and an honest BTC buy-and-hold benchmark (same dollars, same start dates; Coinbase public daily candle cached in `/var/lib/media-server/crypto-btc-start.json`).
+  - 90s marquee: new CRYPTO BOTS (FAKE $$$), BOTS VS BTC and BEST BOT items. Removed stale items: MIGRATION/NOW (finished Nov 16) and NEW DRIVES (self-test passed). These reappear automatically if a migration or self-test is running or failing. TDARR no longer lists the queue twice.
+  - Pro KPI strip: new "Bots (sim)" chip (return % and bots running, tooltip with every bot, links to :8050); the finished Migration chip was removed from `CONFIG.kpis`.
+  - Both crypto tiles now show live Total / vs BTC / Bots rows (customapi on crypto.json).
+  - `tdarr-status`: the LIBRARY line said "freed on disk1" and "3480 failed checks". That counted repeated FAIL log lines, while only 16 files were ever involved, and all of them were later swapped. It now says "freed on the pool" and shows "N kept (failed checks)" only for files whose last result is still FAIL (now 0).
+  - `migration.json` ETA text updated (disk7-9 were added long ago). Backups `*.bak-20261128-ticker`.
+
 - **Crypto-bot dashboard links made visible (user: "I don't see a link on the dashboards").** The Nov 24 tiles sat on the Jobs (90s) and Pipelines (Pro) tabs. Added a tile on the 90s Home Page ("Today on the Box"), a 90s bookmark under "Cool Links: The Robots", a Pro Applications/Platform tile, and a Pro "Consoles" bookmark, all to http://192.0.2.242:8050. Backups `*.bak-20261128-cryptolink`; screenshots checked. Chromium runtime libraries (libatk etc.) were installed on the box so dashboard screenshots work now that Hermes runs here.
 - **Follow-ups approved (user: "Yes to both").**
   - **Re-download of the 5 damaged episodes** (Show 38 S08E26, Show 30 S09E01/05/08/10). Sonarr has no recycle bin, so the damaged files were first copied to `/scratch/redownload-hold-20261128` (13 GB). They were then deleted via the Sonarr API (`DELETE /episodefile`) and an `EpisodeSearch` was run; all 5 were grabbed. The one-off `redownload-verify` (Nov 28 13:00) probes the new files and deletes the held copies only if all 5 are clean, with an ntfy either way.

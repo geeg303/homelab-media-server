@@ -122,6 +122,18 @@
       server: box
       container: crypto-futures
       siteMonitor: "http://192.0.2.242:8050"
+      widget:
+        type: customapi
+        url: "http://status/crypto.json"
+        refreshInterval: 60000
+        display: list
+        mappings:
+          - field: total
+            label: Total
+          - field: vs_btc
+            label: vs BTC
+          - field: bots_running
+            label: Bots
 - Media Mania:
   - Plex:
       href: "http://192.0.2.242:32400/web"

@@ -48,6 +48,7 @@
       sabnzbd: { group: "Download-O-Rama", service: "SABnzbd", index: 0, type: "sabnzbd" },
       wud: { group: "Update Patrol", service: "Image updates (WUD)", index: 0, type: "whatsupdocker" },
       glances: { group: "Box Brain", service: "Box vitals", index: 0, type: "glances", version: 4 },
+      crypto: { group: "Today on the Box", service: "Crypto Bots (fake $$$) dashboard", index: 0, match: /crypto/i, type: "customapi" },
     },
   };
   /* ---------------------------------------------------------------------- */
@@ -186,7 +187,7 @@
   var SOURCES = [
     function migration(S) {
       return fetchJSON(proxyURL(S.migration)).then(function (j) {
-        if (!j) return null;
+        if (!j || /complete/i.test(j.stage || "") || /^All \d+ rounds done/i.test(clean(j.round))) return null;   // finished: off the ticker
         var round = clean(j.round).split("·")[0].trim();           // "3 of 5"
         var stage = clean(j.stage);                                  // "Checksum check · 32/52 shows done"
         var verify = pct(j.verify_bar), copy = pct(j.copy_bar), overall = pct(j.overall_bar);
@@ -207,7 +208,7 @@
     },
     function selftest(S) {
       return fetchJSON(proxyURL(S.selftest)).then(function (j) {
-        if (!j || !j.now) return null;
+        if (!j || !j.now || /all passed/i.test(j.now)) return null;   // finished + passed: off the ticker
         return [{ label: "NEW DRIVES", text: clean(j.now), bad: /fail|error/i.test(j.now) }];
       });
     },
@@ -215,9 +216,20 @@
       return fetchJSON(proxyURL(S.tdarr)).then(function (j) {
         if (!j) return null;
         var now = clean(j.now);
-        var out = [{ label: "TDARR", text: [now, clean(j.totals)].filter(Boolean).join(" · ") }];
+        var tot = clean(j.totals).replace(/^queue \d+ · /, "");
+        var out = [{ label: "TDARR", text: [now, tot].filter(Boolean).join(" · "), bad: /error|fail|stuck/i.test(now) }];
         if (j.saved) out.push({ label: "SAVED", text: clean(j.saved) });
         if (j.swap) out.push({ label: "LIBRARY", text: clean(j.swap) });
+        return out;
+      });
+    },
+    function crypto(S) {
+      if (!S.crypto) return Promise.resolve(null);
+      return fetchJSON(proxyURL(S.crypto)).then(function (j) {
+        if (!j || !j.total) return j && j.bots_running ? [{ label: "CRYPTO BOTS", text: clean(j.bots_running), bad: true }] : null;
+        var out = [{ label: "CRYPTO BOTS (FAKE $$$)", text: clean(j.total) + " · " + clean(j.bots_running), bad: j.running_n < j.bots_n }];
+        if (j.vs_btc) out.push({ label: "BOTS VS BTC", text: clean(j.vs_btc) });
+        if (j.best) out.push({ label: "BEST BOT", text: clean(j.best) });
         return out;
       });
     },

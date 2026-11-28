@@ -26,14 +26,14 @@
                                     // (used only for status JSON times without a TZ)
 
     /* ---- KPI order + thresholds (value >= warn -> .is-warn, >= crit -> .is-crit) ---- */
-    kpis: ["health", "migration", "cpu", "ram", "temp", "storage", "backup", "updates", "plex", "downloads", "tdarr", "eng"],
+    kpis: ["health", "cpu", "ram", "temp", "storage", "backup", "updates", "plex", "downloads", "tdarr", "bots", "eng"],
     labels: {
       health: "Health", migration: "Migration", cpu: "CPU", ram: "RAM", temp: "Max temp", storage: "Storage",
-      backup: "Backup", updates: "Updates", plex: "Plex", downloads: "Downloads", tdarr: "Tdarr", eng: "Systemd",
+      backup: "Backup", updates: "Updates", plex: "Plex", downloads: "Downloads", tdarr: "Tdarr", bots: "Bots (sim)", eng: "Systemd",
     },
     // Optional per-chip link (e.g. a Pro tab hash "#infrastructure"); null = plain chip.
     links: { health: null, migration: null, cpu: null, ram: null, temp: null, storage: null, backup: null,
-             updates: null, plex: null, downloads: null, tdarr: null, eng: null },
+             updates: null, plex: null, downloads: null, tdarr: null, bots: "http://192.0.2.242:8050", eng: null },
     thresholds: {
       health:   { pendingIsWarn: true, failedUnitsIsWarn: true },     // any monitor down -> crit
       cpu:      { warn: 75, crit: 90 },                               // %
@@ -69,6 +69,7 @@
       disks:     { type: "customapi", match: /storage at a glance|^storage$|data disks/i, fields: ["array_total", "disk1", "scratch"] },
       tdarr:     { type: "customapi", match: /tdarr conv/i, fields: ["totals", "saved", "swap"] },
       selftest:  { type: "customapi", match: /self.?test/i, fields: ["bay1"] },
+      crypto:    { type: "customapi", match: /crypto/i, fields: ["vs_btc", "bots_running"] },
       // Engineering telemetry (/opt/media/status/eng.json via a customapi tile).
       // Lead: set the exact service name the Pro services.yaml uses, e.g.
       //   eng: { type: "customapi", group: "Platform", service: "Engineering status", index: 0 }
@@ -316,7 +317,7 @@
     add("wud", S.wud, "containers");
     add("tautulli", S.tautulli, "get_activity");
     add("sab", S.sabnzbd, "queue");
-    ["host", "migration", "disks", "tdarr", "selftest", "eng"].forEach(function (k) { add(k, S[k]); });
+    ["host", "migration", "disks", "tdarr", "selftest", "crypto", "eng"].forEach(function (k) { add(k, S[k]); });
     var keys = Object.keys(jobs);
     return Promise.all(keys.map(function (k) { return jobs[k]; })).then(function (vals) {
       var D = {};
@@ -362,6 +363,7 @@
     migration: { needs: ["migration"], compute: function (D) {
       var j = D.migration;
       if (!j || !(j.round || j.overall_bar)) return null;
+      if (/complete/i.test(j.stage || "") || /^All \d+ rounds done/i.test(clean(j.round))) return null;   // finished Nov 16: hide chip
       var round = clean(j.round).split("\u00b7")[0].trim(), stage = clean(j.stage);
       var verify = pctOf(j.verify_bar), copy = pctOf(j.copy_bar), overall = pctOf(j.overall_bar);
       var checksum = /checksum|verif/i.test(stage);
@@ -494,6 +496,17 @@
       var word = now.split(/[\u00b7,]/)[0].trim() || "unknown";
       return { value: word + (q ? " \u00b7 q " + q[1] : ""), state: state, stale: staleByAge(j, T.dataMaxAgeMin),
                title: ["Tdarr: " + now, tot, clean(j.workers), clean(j.saved), clean(j.swap), j.updated ? "Status as of " + clean(j.updated) : ""].filter(Boolean).join("\n") };
+    } },
+
+    bots: { needs: ["crypto"], compute: function (D) {
+      var j = D.crypto; if (!j) return null;
+      if (!j.total) return { value: "down", state: "crit", title: clean(j.bots_running) || "crypto-status: no data" };
+      var r = num(j.ret_pct), all = j.running_n === j.bots_n;
+      return { value: (r != null ? (r >= 0 ? "+" : "") + r.toFixed(1) + "%" : "?") + " \u00b7 " + j.running_n + "/" + j.bots_n,
+               state: all ? "ok" : j.running_n ? "warn" : "crit", stale: staleByAge(j, T.dataMaxAgeMin),
+               title: ["Crypto bots (paper / simulated, no real money)", clean(j.total), clean(j.vs_btc), clean(j.bots_running),
+                       "Futures L/S: " + clean(j.futures), "Alt breakout: " + clean(j.alts), "BTC trend: " + clean(j.trend), "ETH/BTC pair: " + clean(j.pair),
+                       j.updated ? "Status as of " + clean(j.updated) : "", "Click to open the bot dashboard"].filter(Boolean).join("\n") };
     } },
 
     eng: { needs: ["eng"], compute: function (D) {

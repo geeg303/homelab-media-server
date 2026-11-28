@@ -92,16 +92,21 @@ if ins:
 else:
     data["pilot"] = "no pilot files"
 
-# replacements done by tdarr-swap (originals held on disk2 until user OKs deleting them)
+# replacements done by tdarr-swap (originals deleted after a verified swap)
 try:
     sw = [l for l in open("/var/log/media-server/tdarr-swap.log", errors="replace") if " SWAPPED " in l or " FAIL " in l]
-    n_ok = sum(1 for l in sw if " SWAPPED " in l); n_bad = sum(1 for l in sw if " FAIL " in l)
+    n_ok = sum(1 for l in sw if " SWAPPED " in l)
+    last = {}   # file -> last result; FAIL lines repeat every run, so count files still failing, not lines
+    for l in sw:
+        m = re.search(r" (SWAPPED|FAIL)(?: [^:|]*:)? (.+?) \| ", l)
+        if m: last[m.group(2).strip()] = m.group(1)
+    n_bad = sum(1 for v in last.values() if v == "FAIL")
     saved_b = 0
     for l in sw:
         m = re.search(r"\| (\d+) -> (\d+) bytes", l)
         if m and " SWAPPED " in l: saved_b += int(m.group(1)) - int(m.group(2))
     pend = len([f for d in ("/scratch/tdarr/output-4k", "/scratch/tdarr/output-1080p") for _, _, fs in os.walk(d) for f in fs if f.lower().endswith(VIDEO)])
-    data["swap"] = f"{n_ok} replaced in library · {saved_b/1e9:.1f} GB freed on disk1 · {pend} waiting · {n_bad} failed checks"
+    data["swap"] = f"{n_ok} replaced in library · {saved_b/1e9:.1f} GB freed on the pool · {pend} waiting" + (f" · {n_bad} kept (failed checks)" if n_bad else "")
 except FileNotFoundError:
     data["swap"] = "no replacements yet"
 
