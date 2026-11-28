@@ -1,6 +1,10 @@
 ---
 # Runbook tab. Group names must be listed in settings.yaml layout with `tab: Runbook`.
 - Consoles:
+    - Crypto bots:
+        - icon: mdi-chart-timeline-variant
+          href: http://192.0.2.242:8050
+          description: simulated trading dashboard · :8050
     - Dockge:
         - icon: dockge.png
           href: http://192.0.2.242:5001

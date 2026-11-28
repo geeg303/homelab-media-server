@@ -1816,6 +1816,14 @@
       showStats: true
 
 - Platform:
+  - Crypto bots:
+      href: "http://192.0.2.242:8050"
+      icon: mdi-chart-timeline-variant
+      description: "trading-bot dashboard (fake money) · futures, alt breakout, BTC trend, ETH/BTC pair"
+      server: box
+      container: crypto-futures
+      showStats: true
+      siteMonitor: "http://192.0.2.242:8050"
   - Uptime Kuma:
       href: "http://192.0.2.242:3001"
       icon: uptime-kuma.png

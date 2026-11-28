@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-11-28
 
+- **Crypto-bot dashboard links made visible (user: "I don't see a link on the dashboards").** The Nov 24 tiles sat on the Jobs (90s) and Pipelines (Pro) tabs. Added a tile on the 90s Home Page ("Today on the Box"), a 90s bookmark under "Cool Links: The Robots", a Pro Applications/Platform tile, and a Pro "Consoles" bookmark, all to http://192.0.2.242:8050. Backups `*.bak-20261128-cryptolink`; screenshots checked. Chromium runtime libraries (libatk etc.) were installed on the box so dashboard screenshots work now that Hermes runs here.
 - **Follow-ups approved (user: "Yes to both").**
   - **Re-download of the 5 damaged episodes** (Show 38 S08E26, Show 30 S09E01/05/08/10). Sonarr has no recycle bin, so the damaged files were first copied to `/scratch/redownload-hold-20261128` (13 GB). They were then deleted via the Sonarr API (`DELETE /episodefile`) and an `EpisodeSearch` was run; all 5 were grabbed. The one-off `redownload-verify` (Nov 28 13:00) probes the new files and deletes the held copies only if all 5 are clean, with an ntfy either way.
   - **1080p size floor 5% -> 3%** (`h_ratio` in poolAuto, `ratio` in hevcQsv1080p; 4K unchanged). The frame, duration and swap checks are unchanged. The 7 Avatar: The Last Airbender remuxes (4-5%) were requeued. Backups `/var/tmp/<flow>-before-floor3.json`.

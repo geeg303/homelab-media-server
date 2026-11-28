@@ -115,6 +115,13 @@
         fields:
         - monitoring
         - updates
+  - Crypto Bots (fake $$$) dashboard:
+      href: "http://192.0.2.242:8050"
+      icon: mdi-robot-happy
+      description: "Click to open the trading-bot dashboard: 4 play-money bots, no real $$$"
+      server: box
+      container: crypto-futures
+      siteMonitor: "http://192.0.2.242:8050"
 - Media Mania:
   - Plex:
       href: "http://192.0.2.242:32400/web"

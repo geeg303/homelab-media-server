@@ -21,6 +21,10 @@
           description: Library cleanup rules (:6246)
 
 - "Cool Links: The Robots":
+    - Crypto Trading Bots (fake $$$):
+        - icon: mdi-robot-happy
+          href: http://192.0.2.242:8050
+          description: 4 play-money trading bots (:8050)
     - Sonarr TV Robot:
         - icon: sonarr.png
           href: http://192.0.2.242:8989
