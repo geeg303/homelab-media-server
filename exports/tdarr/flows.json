@@ -875,7 +875,7 @@
         "fpEnabled": true,
         "id": "ratio",
         "inputsDB": {
-          "greaterThan": "5",
+          "greaterThan": "3",
           "lessThan": "95"
         },
         "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
@@ -3016,7 +3016,7 @@
         "fpEnabled": true,
         "id": "h_ratio",
         "inputsDB": {
-          "greaterThan": "5",
+          "greaterThan": "3",
           "lessThan": "95"
         },
         "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",

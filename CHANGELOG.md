@@ -4,6 +4,10 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-11-28
 
+- **Follow-ups approved (user: "Yes to both").**
+  - **Re-download of the 5 damaged episodes** (Show 38 S08E26, Show 30 S09E01/05/08/10). Sonarr has no recycle bin, so the damaged files were first copied to `/scratch/redownload-hold-20261128` (13 GB). They were then deleted via the Sonarr API (`DELETE /episodefile`) and an `EpisodeSearch` was run; all 5 were grabbed. The one-off `redownload-verify` (Nov 28 13:00) probes the new files and deletes the held copies only if all 5 are clean, with an ntfy either way.
+  - **1080p size floor 5% -> 3%** (`h_ratio` in poolAuto, `ratio` in hevcQsv1080p; 4K unchanged). The frame, duration and swap checks are unchanged. The 7 Avatar: The Last Airbender remuxes (4-5%) were requeued. Backups `/var/tmp/<flow>-before-floor3.json`.
+
 - **Tdarr error follow-up (user: "If you can make those changes without interrupting the current conversions go for it").** Every one of the 74 errored files was classified from its latest job report (`~/.hermes/cache/scratch/tdarr-errors-classified.json`). My earlier summary had the categories wrong:
   - **Stream problems (34):** 31 Show 33 files have 18 WebVTT (`S_TEXT/WEBVTT`) subtitle tracks this ffmpeg can't read. Movie 116, Bound and Movie 015 carry cover-art mjpeg "video" streams, `eia_608` and `bin_data`, which made the mux fail with "Could not write header".
   - **Interlaced HDTV (8, Show 36 S13):** these are 1080i TFF. Field-coded packets made the frame check fail, and converting them would also have woven the fields into combed progressive frames. The S07 HDTV episodes already converted are 50p progressive (idet check), so they're fine.
