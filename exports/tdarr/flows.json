@@ -42,14 +42,14 @@
         "id": "e_mkv_1_exec",
         "source": "mkv",
         "sourceHandle": "1",
-        "target": "exec",
+        "target": "exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "e_mp4_1_exec",
         "source": "mp4",
         "sourceHandle": "1",
-        "target": "exec",
+        "target": "exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -148,6 +148,13 @@
         "source": "frames",
         "sourceHandle": "2",
         "target": "framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_fixStreams_1_exec",
+        "source": "exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "exec",
         "targetHandle": null
       }
     ],
@@ -429,6 +436,20 @@
           "y": 1260
         },
         "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 800,
+          "y": 825
+        },
+        "sourceRepo": "Community"
       }
     ],
     "name": "4K HDR10 - Quick Sync q20 (output to scratch, swapped by tdarr-swap)",
@@ -505,14 +526,14 @@
         "id": "e_mkv_1_exec",
         "source": "mkv",
         "sourceHandle": "1",
-        "target": "exec",
+        "target": "exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "e_mp4_1_exec",
         "source": "mp4",
         "sourceHandle": "1",
-        "target": "exec",
+        "target": "exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -610,14 +631,14 @@
         "id": "e_c_mkv_1_c_exec",
         "source": "c_mkv",
         "sourceHandle": "1",
-        "target": "c_exec",
+        "target": "c_exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "e_c_mp4_1_c_exec",
         "source": "c_mp4",
         "sourceHandle": "1",
-        "target": "c_exec",
+        "target": "c_exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -639,6 +660,20 @@
         "source": "c_frames",
         "sourceHandle": "2",
         "target": "framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_fixStreams_1_exec",
+        "source": "exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_exec_fixStreams_1_c_exec",
+        "source": "c_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "c_exec",
         "targetHandle": null
       }
     ],
@@ -1007,6 +1042,34 @@
         "position": {
           "x": 1300,
           "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 800,
+          "y": 825
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1300,
+          "y": 825
         },
         "sourceRepo": "Community"
       }
@@ -2142,14 +2205,14 @@
         "id": "k_e_mkv_1_exec_1",
         "source": "k_mkv",
         "sourceHandle": "1",
-        "target": "k_exec",
+        "target": "k_exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "k_e_mp4_1_exec_1",
         "source": "k_mp4",
         "sourceHandle": "1",
-        "target": "k_exec",
+        "target": "k_exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -2317,14 +2380,14 @@
         "id": "h_e_mkv_1_exec_1",
         "source": "h_mkv",
         "sourceHandle": "1",
-        "target": "h_exec",
+        "target": "h_exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "h_e_mp4_1_exec_1",
         "source": "h_mp4",
         "sourceHandle": "1",
-        "target": "h_exec",
+        "target": "h_exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -2422,14 +2485,14 @@
         "id": "h_e_c_mkv_1_c_exec_1",
         "source": "h_c_mkv",
         "sourceHandle": "1",
-        "target": "h_c_exec",
+        "target": "h_c_exec_fixStreams",
         "targetHandle": null
       },
       {
         "id": "h_e_c_mp4_1_c_exec_1",
         "source": "h_c_mp4",
         "sourceHandle": "1",
-        "target": "h_c_exec",
+        "target": "h_c_exec_fixStreams",
         "targetHandle": null
       },
       {
@@ -2451,6 +2514,27 @@
         "source": "h_c_frames",
         "sourceHandle": "2",
         "target": "h_framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_k_exec_fixStreams_1_k_exec",
+        "source": "k_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "k_exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_h_exec_fixStreams_1_h_exec",
+        "source": "h_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "h_exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_h_c_exec_fixStreams_1_h_c_exec",
+        "source": "h_c_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "h_c_exec",
         "targetHandle": null
       }
     ],
@@ -3099,6 +3183,48 @@
         "position": {
           "x": 1800,
           "y": 570
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 300,
+          "y": 1065
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1300,
+          "y": 1065
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1800,
+          "y": 1065
         },
         "sourceRepo": "Community"
       }
