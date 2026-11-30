@@ -613,6 +613,21 @@
         version: 4
         metric: info
         chart: false
+  - Beszel box monitor:
+      icon: beszel.png
+      description: "Click for history graphs: CPU, RAM, GPU, temps, every disk + SMART, all containers"
+      href: "http://192.0.2.242:8090"
+      server: box
+      container: beszel
+      siteMonitor: "http://192.0.2.242:8090"
+      widget:
+        type: beszel
+        url: "http://192.0.2.242:8090"
+        username: "{{HOMEPAGE_VAR_BESZEL_USER}}"
+        password: "{{HOMEPAGE_VAR_BESZEL_PASSWORD}}"
+        systemId: box
+        version: 2
+        fields: ["cpu", "memory", "temp", "gpu"]
   - CPU-O-Meter:
       icon: mdi-cpu-64-bit
       widget:

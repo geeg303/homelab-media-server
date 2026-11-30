@@ -4,6 +4,8 @@
 
 ```
 bazarr                lscr.io/linuxserver/bazarr:latest        running
+beszel-agent          henrygd/beszel-agent-intel:latest        running
+beszel                henrygd/beszel:latest                    running
 crypto-alt            local/crypto-bots:py3.14                 running
 crypto-futures        local/crypto-bots:py3.14                 running
 crypto-pair           local/crypto-bots:py3.14                 running

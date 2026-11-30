@@ -21,6 +21,10 @@
           description: Library cleanup rules (:6246)
 
 - "Cool Links: The Robots":
+    - Beszel (box graphs):
+        - icon: beszel.png
+          href: http://192.0.2.242:8090
+          description: history charts for the whole box (:8090)
     - Crypto Trading Bots (fake $$$):
         - icon: mdi-robot-happy
           href: http://192.0.2.242:8050

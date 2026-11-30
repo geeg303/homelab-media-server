@@ -7121,6 +7121,252 @@
       "auth_domain": null,
       "auth_method": null,
       "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Beszel hub web UI: metrics history + alerts for the box (stack beszel)",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "",
+      "docker_host": null,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 72,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "Beszel (8090)",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 18,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "http",
+      "upside_down": 0,
+      "url": "http://192.0.2.242:8090/",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Container beszel-agent: collects host/GPU/SMART/container/systemd stats for the Beszel hub",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "beszel-agent",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 73,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "Beszel agent",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 18,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
       "basic_auth_pass": null,
       "basic_auth_user": null,
       "bearer_token": null,
@@ -8348,7 +8594,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 781,
+      "id": 842,
       "monitor_id": 2,
       "send_url": 0,
       "weight": 1
@@ -8356,7 +8602,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 782,
+      "id": 843,
       "monitor_id": 3,
       "send_url": 0,
       "weight": 2
@@ -8364,7 +8610,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 783,
+      "id": 844,
       "monitor_id": 4,
       "send_url": 0,
       "weight": 3
@@ -8372,7 +8618,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 784,
+      "id": 845,
       "monitor_id": 5,
       "send_url": 0,
       "weight": 4
@@ -8380,7 +8626,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 785,
+      "id": 846,
       "monitor_id": 6,
       "send_url": 0,
       "weight": 5
@@ -8388,7 +8634,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 786,
+      "id": 847,
       "monitor_id": 7,
       "send_url": 0,
       "weight": 6
@@ -8396,7 +8642,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 787,
+      "id": 848,
       "monitor_id": 8,
       "send_url": 0,
       "weight": 7
@@ -8404,7 +8650,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 788,
+      "id": 849,
       "monitor_id": 9,
       "send_url": 0,
       "weight": 8
@@ -8412,7 +8658,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 789,
+      "id": 850,
       "monitor_id": 10,
       "send_url": 0,
       "weight": 9
@@ -8420,7 +8666,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 790,
+      "id": 851,
       "monitor_id": 11,
       "send_url": 0,
       "weight": 10
@@ -8428,7 +8674,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 791,
+      "id": 852,
       "monitor_id": 12,
       "send_url": 0,
       "weight": 11
@@ -8436,7 +8682,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 792,
+      "id": 853,
       "monitor_id": 14,
       "send_url": 0,
       "weight": 1
@@ -8444,7 +8690,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 793,
+      "id": 854,
       "monitor_id": 15,
       "send_url": 0,
       "weight": 2
@@ -8452,7 +8698,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 794,
+      "id": 855,
       "monitor_id": 16,
       "send_url": 0,
       "weight": 3
@@ -8460,7 +8706,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 795,
+      "id": 856,
       "monitor_id": 17,
       "send_url": 0,
       "weight": 4
@@ -8468,7 +8714,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 796,
+      "id": 857,
       "monitor_id": 56,
       "send_url": 0,
       "weight": 5
@@ -8476,7 +8722,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 797,
+      "id": 858,
       "monitor_id": 19,
       "send_url": 0,
       "weight": 1
@@ -8484,7 +8730,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 798,
+      "id": 859,
       "monitor_id": 20,
       "send_url": 0,
       "weight": 2
@@ -8492,7 +8738,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 799,
+      "id": 860,
       "monitor_id": 21,
       "send_url": 0,
       "weight": 3
@@ -8500,7 +8746,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 800,
+      "id": 861,
       "monitor_id": 26,
       "send_url": 0,
       "weight": 4
@@ -8508,7 +8754,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 801,
+      "id": 862,
       "monitor_id": 27,
       "send_url": 0,
       "weight": 5
@@ -8516,7 +8762,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 802,
+      "id": 863,
       "monitor_id": 29,
       "send_url": 0,
       "weight": 6
@@ -8524,7 +8770,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 803,
+      "id": 864,
       "monitor_id": 33,
       "send_url": 0,
       "weight": 7
@@ -8532,7 +8778,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 804,
+      "id": 865,
       "monitor_id": 34,
       "send_url": 0,
       "weight": 8
@@ -8540,7 +8786,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 805,
+      "id": 866,
       "monitor_id": 35,
       "send_url": 0,
       "weight": 9
@@ -8548,7 +8794,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 806,
+      "id": 867,
       "monitor_id": 43,
       "send_url": 0,
       "weight": 10
@@ -8556,7 +8802,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 807,
+      "id": 868,
       "monitor_id": 46,
       "send_url": 0,
       "weight": 11
@@ -8564,7 +8810,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 808,
+      "id": 869,
       "monitor_id": 47,
       "send_url": 0,
       "weight": 12
@@ -8572,7 +8818,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 809,
+      "id": 870,
       "monitor_id": 57,
       "send_url": 0,
       "weight": 13
@@ -8580,15 +8826,31 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 810,
+      "id": 871,
       "monitor_id": 61,
       "send_url": 0,
       "weight": 14
     },
     {
       "custom_url": null,
+      "group_id": 68,
+      "id": 872,
+      "monitor_id": 72,
+      "send_url": 0,
+      "weight": 15
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 873,
+      "monitor_id": 73,
+      "send_url": 0,
+      "weight": 16
+    },
+    {
+      "custom_url": null,
       "group_id": 69,
-      "id": 811,
+      "id": 874,
       "monitor_id": 36,
       "send_url": 0,
       "weight": 1
@@ -8596,7 +8858,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 812,
+      "id": 875,
       "monitor_id": 37,
       "send_url": 0,
       "weight": 2
@@ -8604,7 +8866,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 813,
+      "id": 876,
       "monitor_id": 38,
       "send_url": 0,
       "weight": 3
@@ -8612,7 +8874,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 814,
+      "id": 877,
       "monitor_id": 39,
       "send_url": 0,
       "weight": 4
@@ -8620,7 +8882,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 815,
+      "id": 878,
       "monitor_id": 40,
       "send_url": 0,
       "weight": 5
@@ -8628,7 +8890,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 816,
+      "id": 879,
       "monitor_id": 41,
       "send_url": 0,
       "weight": 6
@@ -8636,7 +8898,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 817,
+      "id": 880,
       "monitor_id": 44,
       "send_url": 0,
       "weight": 7
@@ -8644,7 +8906,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 818,
+      "id": 881,
       "monitor_id": 45,
       "send_url": 0,
       "weight": 8
@@ -8652,7 +8914,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 819,
+      "id": 882,
       "monitor_id": 48,
       "send_url": 0,
       "weight": 9
@@ -8660,7 +8922,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 820,
+      "id": 883,
       "monitor_id": 49,
       "send_url": 0,
       "weight": 10
@@ -8668,7 +8930,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 821,
+      "id": 884,
       "monitor_id": 50,
       "send_url": 0,
       "weight": 11
@@ -8676,7 +8938,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 822,
+      "id": 885,
       "monitor_id": 62,
       "send_url": 0,
       "weight": 12
@@ -8684,7 +8946,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 823,
+      "id": 886,
       "monitor_id": 23,
       "send_url": 0,
       "weight": 1
@@ -8692,7 +8954,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 824,
+      "id": 887,
       "monitor_id": 24,
       "send_url": 0,
       "weight": 2
@@ -8700,7 +8962,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 825,
+      "id": 888,
       "monitor_id": 25,
       "send_url": 0,
       "weight": 3
@@ -8708,7 +8970,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 826,
+      "id": 889,
       "monitor_id": 28,
       "send_url": 0,
       "weight": 4
@@ -8716,7 +8978,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 827,
+      "id": 890,
       "monitor_id": 51,
       "send_url": 0,
       "weight": 5
@@ -8724,7 +8986,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 828,
+      "id": 891,
       "monitor_id": 52,
       "send_url": 0,
       "weight": 6
@@ -8732,7 +8994,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 829,
+      "id": 892,
       "monitor_id": 53,
       "send_url": 0,
       "weight": 7
@@ -8740,7 +9002,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 830,
+      "id": 893,
       "monitor_id": 54,
       "send_url": 0,
       "weight": 8
@@ -8748,7 +9010,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 831,
+      "id": 894,
       "monitor_id": 58,
       "send_url": 0,
       "weight": 9
@@ -8756,7 +9018,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 832,
+      "id": 895,
       "monitor_id": 59,
       "send_url": 0,
       "weight": 10
@@ -8764,7 +9026,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 833,
+      "id": 896,
       "monitor_id": 60,
       "send_url": 0,
       "weight": 11
@@ -8772,7 +9034,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 834,
+      "id": 897,
       "monitor_id": 63,
       "send_url": 0,
       "weight": 12
@@ -8780,7 +9042,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 835,
+      "id": 898,
       "monitor_id": 64,
       "send_url": 0,
       "weight": 13
@@ -8788,7 +9050,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 836,
+      "id": 899,
       "monitor_id": 65,
       "send_url": 0,
       "weight": 14
@@ -8796,7 +9058,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 837,
+      "id": 900,
       "monitor_id": 67,
       "send_url": 0,
       "weight": 1
@@ -8804,7 +9066,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 838,
+      "id": 901,
       "monitor_id": 68,
       "send_url": 0,
       "weight": 2
@@ -8812,7 +9074,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 839,
+      "id": 902,
       "monitor_id": 69,
       "send_url": 0,
       "weight": 3
@@ -8820,7 +9082,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 840,
+      "id": 903,
       "monitor_id": 70,
       "send_url": 0,
       "weight": 4
@@ -8828,7 +9090,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 841,
+      "id": 904,
       "monitor_id": 71,
       "send_url": 0,
       "weight": 5
@@ -9335,6 +9597,16 @@
     {
       "id": 103,
       "monitor_id": 71,
+      "notification_id": 1
+    },
+    {
+      "id": 104,
+      "monitor_id": 72,
+      "notification_id": 1
+    },
+    {
+      "id": 105,
+      "monitor_id": 73,
       "notification_id": 1
     },
     {

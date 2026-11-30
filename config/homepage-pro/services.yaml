@@ -1852,6 +1852,22 @@
       container: dockge
       showStats: true
       siteMonitor: "http://192.0.2.242:5001"
+  - Beszel:
+      href: "http://192.0.2.242:8090"
+      icon: beszel.png
+      description: "metrics history + alerts · host, iGPU, 12 SMART devices, 11 filesystems, containers, systemd"
+      server: box
+      container: beszel
+      showStats: true
+      siteMonitor: "http://192.0.2.242:8090"
+      widget:
+        type: beszel
+        url: "http://192.0.2.242:8090"
+        username: "{{HOMEPAGE_VAR_BESZEL_USER}}"
+        password: "{{HOMEPAGE_VAR_BESZEL_PASSWORD}}"
+        systemId: box
+        version: 2
+        fields: ["cpu", "memory", "gpu", "uptime"]
   - Glances:
       href: "http://192.0.2.242:61208"
       icon: glances.png

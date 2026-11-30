@@ -1,6 +1,10 @@
 ---
 # Runbook tab. Group names must be listed in settings.yaml layout with `tab: Runbook`.
 - Consoles:
+    - Beszel:
+        - icon: beszel.png
+          href: http://192.0.2.242:8090
+          description: metrics history + alerts · :8090
     - Crypto bots:
         - icon: mdi-chart-timeline-variant
           href: http://192.0.2.242:8050

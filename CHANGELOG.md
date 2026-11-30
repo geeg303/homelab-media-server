@@ -2,6 +2,17 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-11-30
+
+- **Beszel added (user: "https://www.beszel.dev/ — research and then integrate this").** Beszel 0.21.2: a lightweight monitoring hub with history graphs and alerts, plus an agent.
+  - **Stack `beszel`** (`/opt/media/stacks/beszel`, data `/opt/media/config/beszel`). Hub `henrygd/beszel` on :8090. Agent `henrygd/beszel-agent-intel` on the host network, linked to the hub over a unix socket (no open agent port).
+  - **Admin login** generated on the box (`/etc/media-server/beszel`, 600; the stack `.env` is 600 and not in git), email plexrequests123@gmail.com. It is both the app user and the PocketBase superuser.
+  - **What the agent sees:** CPU/RAM/load/network (wlp0s20f3, tailscale0); coretemp sensors; the Intel iGPU via intel_gpu_top (CAP_PERFMON, /dev/dri/card1); SMART for all 10 HDDs and 2 NVMe (devices mapped by `/dev/disk/by-id` serial, so sdX renumbering can't mislabel them; first read: 12/12 PASSED); usage and I/O for disk1-9, backup and scratch, named `diskN__diskN` so the labels are stable; 31 containers via docker.sock ro; 93 systemd services via the D-Bus socket (apparmor unconfined for that). `DISK_USAGE_CACHE=5m`.
+  - **Caveat:** disk bind mounts are taken at container start. After a late-mounting enclosure, `docker restart beszel-agent`.
+  - **Homepage:** a `beszel` widget (v2, systemId box). 90s Server Room → Box Brain tile (CPU/MEM/TEMP/GPU) plus a Cool Links bookmark; Pro Platform tile (CPU/MEM/GPU/uptime plus container stats) plus a Consoles bookmark. Credentials via `HOMEPAGE_VAR_BESZEL_*` in homepage.env, and both Homepage containers were recreated to load them. Backups `*.bak-20261130-beszel`.
+  - **Uptime Kuma:** "Beszel (8090)" (id 72, HTTP) and "Beszel agent" (id 73, docker) in Infrastructure, ntfy attached, on status page box (63 monitors, all up). Script `/usr/local/share/media-server/kuma_beszel.js`.
+  - **Not enabled yet:** Beszel's own alerts and agents on other machines (PC, HAOS).
+
 ## 2026-11-28
 
 - **Ticker bars refreshed + crypto bots added (user: "add the bot information to the ticker bar at the top ... it looks like it needs to be updated").**

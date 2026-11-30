@@ -6,10 +6,11 @@ IMG=$(docker inspect tdarr-node --format '{{.Config.Image}}')
 NT=$(grep -m1 '^NTFY_TOPIC=' /opt/media/stacks/ops/.env | cut -d= -f2)
 say(){ echo "$(date -Is) $1"; curl -fsS -m 10 -H "Title: box: re-downloads" -d "$1" "https://ntfy.sh/$NT" >/dev/null || true; }
 ok=0; bad=""; miss=""
-for pat in "Show 38/Season 8/*S08E26*" "Show 30/Season 9/*S09E01*" "Show 30/Season 9/*S09E05*" \
-           "Show 30/Season 9/*S09E08*" "Show 30/Season 9/*S09E10*"; do
-  f=$(ls /data/media/tv/$pat 2>/dev/null | head -1)
-  [ -n "$f" ] || { miss="$miss ${pat##*/}"; continue; }
+T="/data/media/tv"; SUN="$T/Show 30/Season 9"
+for spec in "$T/Show 38/Season 8|S08E26" "$SUN|S09E01" "$SUN|S09E05" "$SUN|S09E08" "$SUN|S09E10"; do
+  dir=${spec%|*}; ep=${spec#*|}
+  f=$(find "$dir" -maxdepth 1 -type f -iname "*$ep*" | head -1)
+  [ -n "$f" ] || { miss="$miss $ep"; continue; }
   rel=${f#/data/media/}
   errs=$(docker run --rm -v /data/media:/m:ro --entrypoint /usr/local/bin/ffprobe "$IMG" -v error -select_streams v:0 -count_packets \
          -show_entries stream=nb_read_packets -of csv=p=0 "/m/$rel" 2>&1 >/dev/null | wc -l)
