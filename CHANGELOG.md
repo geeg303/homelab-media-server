@@ -2,6 +2,10 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-12-01
+
+- **Tdarr paused (user: "Go ahead and pause the tdarr jobs while we work on this").** 20:01: `tdarr-workers set 0 0` (GPU 2 → 0, CPU 0). The two 1080p episodes that were already encoding are allowed to finish; nothing new starts. `tdarr-swap.timer` keeps running, so finished encodes still get verified and swapped. Restore with `sudo tdarr-workers set 2 0` when she says to resume.
+
 ## 2026-11-30
 
 - **Beszel added (user: "https://www.beszel.dev/ — research and then integrate this").** Beszel 0.21.2: a lightweight monitoring hub with history graphs and alerts, plus an agent.
