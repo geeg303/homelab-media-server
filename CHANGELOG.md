@@ -2,6 +2,10 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-12-02
+
+- **Tdarr resumed (user: "Turn tdarr back on").** 05:04: `tdarr-workers set 2 0` (GPU 0 → 2, CPU 0). Two transcodes started within a minute (Show 50 S19E11 and S19E12). It had been paused since 2026-12-01 20:01 while the game project ran.
+
 ## 2026-12-01
 
 - **Tdarr paused (user: "Go ahead and pause the tdarr jobs while we work on this").** 20:01: `tdarr-workers set 0 0` (GPU 2 → 0, CPU 0). The two 1080p episodes that were already encoding are allowed to finish; nothing new starts. `tdarr-swap.timer` keeps running, so finished encodes still get verified and swapped. Restore with `sudo tdarr-workers set 2 0` when she says to resume.
