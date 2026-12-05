@@ -2,6 +2,15 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-12-05
+
+- **Free games grabber (new stack `fgc`).** user asked for a bot that grabs every free PC game. Runs `ghcr.io/feldorn/free-games-claimer` (v2.12.39, a maintained fork of vogler/free-games-claimer) as container `free-games-claimer`, non-root (PUID 1000), 2 CPU / 2 GB limit, data in `/opt/media/config/fgc` (covered by the nightly config backup).
+  - Auto-claim daily at 10:00 MT (+0-20 min jitter): **Epic Games, Steam, GOG**. Notify-only watchers: **Ubisoft, Humble, Fanatical, IndieGala, Lenovo key drops**; EA app/Origin giveaways show as NOTIFY items on the Discoveries tab (no tool can auto-claim EA). Off: Prime Gaming (needs a Prime account), PSN/Xbox, FAB, Microsoft Rewards, AliExpress, Joybuy.
+  - Panel `http://<box>:7080`, password-protected (`PANEL_PASSWORD` in the stack's 600 `.env`); noVNC is proxied behind the same login, port 6080 not published. Store logins are done by user once in the panel's embedded browser; nothing typed in chat.
+  - Uptime Kuma: group "Free games" (74) with HTTP check "Free games panel" (75) and docker check "Free games claimer" (76), ntfy attached, outside the backup window; added to status page `box` (63 -> 65 checks). Script `/usr/local/share/media-server/kuma_fgc.js`.
+  - Homepage: "Free Games Grabber" in Today on the Box (90s) and "Free games claimer" in Platform (Pro). `docker-update-all` now updates the `fgc` stack; `box-collect.sh` mirrors it.
+  - Pending: Discord #free-games notifications. The Hermes bot lacks Manage Channels / Manage Webhooks, so it couldn't create the channel and webhook.
+
 ## 2026-12-02
 
 - **Tdarr resumed (user: "Turn tdarr back on").** 05:04: `tdarr-workers set 2 0` (GPU 0 → 2, CPU 0). Two transcodes started within a minute (Show 50 S19E11 and S19E12). It had been paused since 2026-12-01 20:01 while the game project ran.

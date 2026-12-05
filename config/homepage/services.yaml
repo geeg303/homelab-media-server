@@ -134,6 +134,13 @@
             label: vs BTC
           - field: bots_running
             label: Bots
+  - Free Games Grabber:
+      href: "http://192.0.2.242:7080"
+      icon: mdi-gift-outline
+      description: "Click to open: grabs free PC games daily at 10am (Epic, Steam, GOG; pings for Ubisoft, Humble, Fanatical, IndieGala, Lenovo, EA) · sign in once per store"
+      server: box
+      container: free-games-claimer
+      siteMonitor: "http://192.0.2.242:7080"
 - Media Mania:
   - Plex:
       href: "http://192.0.2.242:32400/web"

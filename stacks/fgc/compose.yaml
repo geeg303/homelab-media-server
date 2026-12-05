@@ -1,0 +1,52 @@
+# free-games-claimer (feldorn fork): grabs free PC games (added Dec 5 2026).
+# Auto-claim: Epic Games, Steam, GOG (each needs a one-time login in the panel).
+# Notify-only watchers (you grab it yourself): Ubisoft, Humble, Fanatical, IndieGala, Lenovo key drops; EA app/Origin
+# giveaways surface as NOTIFY items on the panel's Discoveries tab. Off: Prime Gaming (needs Prime), PSN/Xbox (not PC),
+# FAB (3D assets), Microsoft Rewards, AliExpress, Joybuy.
+# Panel + embedded browser: http://<box>:7080 (password in .env, PANEL_PASSWORD). noVNC (6080) is NOT published;
+# the panel proxies it behind the same login. Epic login is done once by user in that browser; the session
+# (cookies) lives in /opt/media/config/fgc, which the nightly config backup covers.
+# Notifications (what got claimed, captcha/login needed) go to Discord #free-games via apprise (NOTIFY in .env).
+services:
+  free-games-claimer:
+    image: ghcr.io/feldorn/free-games-claimer:latest
+    container_name: free-games-claimer
+    restart: unless-stopped
+    init: false
+    shm_size: 1gb
+    ports:
+      - "7080:7080"
+    env_file: .env
+    environment:
+      TZ: Region/City
+      PUID: "1000"
+      PGID: "1000"
+      START_TIME: "10:00"     # daily; Epic's new free games go live Thursdays ~09:00 Mountain
+      START_JITTER: "20"
+      EG_ACTIVE: "1"
+      PG_ACTIVE: "0"
+      GOG_ACTIVE: "1"
+      STEAM_ACTIVE: "1"
+      FAB_ACTIVE: "0"
+      MS_ACTIVE: "0"
+      MS_MOBILE_ACTIVE: "0"
+      AE_ACTIVE: "0"
+      JOYBUY_ACTIVE: "0"
+      UBISOFT_ACTIVE: "1"
+      HUMBLE_ACTIVE: "1"
+      FANATICAL_ACTIVE: "1"
+      PSN_ACTIVE: "0"
+      XBOX_ACTIVE: "0"
+      INDIEGALA_ACTIVE: "1"
+      LENOVO_ACTIVE: "1"
+      NOTIFY_TITLE: "Free games"
+      WIDTH: "1280"
+      HEIGHT: "800"
+    volumes:
+      - /opt/media/config/fgc:/fgc/data
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 2g }
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

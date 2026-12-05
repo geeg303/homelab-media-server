@@ -1836,6 +1836,14 @@
             label: vs BTC hold
           - field: bots_running
             label: bots
+  - Free games claimer:
+      href: "http://192.0.2.242:7080"
+      icon: mdi-gift-outline
+      description: "stack fgc · auto-claim Epic/Steam/GOG daily 10:00 · watchers Ubisoft/Humble/Fanatical/IndieGala/Lenovo · panel :7080 (password)"
+      server: box
+      container: free-games-claimer
+      showStats: true
+      siteMonitor: "http://192.0.2.242:7080"
   - Uptime Kuma:
       href: "http://192.0.2.242:3001"
       icon: uptime-kuma.png

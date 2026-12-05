@@ -18,7 +18,7 @@ echo "rollback record: $RB ($(wc -l < "$RB") containers)"
 # 2. fresh config backup (stops/starts the stacks itself)
 /usr/local/sbin/media-config-backup || { echo "ABORT: config backup failed"; exit 1; }
 # 3. pull + recreate, one stack at a time (each dir's .env COMPOSE_FILE picks the active override files)
-for st in ops core plex tdarr glances; do
+for st in ops core plex tdarr glances fgc; do
   dir=/opt/media/stacks/$st; echo "--- $st"
   ( cd "$dir" && docker compose pull -q && docker compose up -d --remove-orphans 2>&1 | grep -vE "^\s*$" ) || echo "WARN: $st update failed"
   sleep 5
