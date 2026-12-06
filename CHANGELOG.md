@@ -2,6 +2,11 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-12-06
+
+- **Routines channels answer without an @mention.** #netscaler-study (and #briefings, #bug-bounty, #security-watch) weren't in `DISCORD_FREE_RESPONSE_CHANNELS`, so user's message there was ignored. Added the four IDs to `~/.hermes/.env` (backup `.env.bak-*-routines`); live after a gateway restart.
+- **Target coupon clip working.** Fixed the clipper's pagination ("Next Page" buttons on Target's deals page are product carousels; only "Load more" pages results; the first dry run over-counted 34 x 31) and added `--only=<store>` for single-store tests. Real Target run: 336 offers/coupons applied, cart unchanged, re-check 0 left.
+
 ## 2026-12-05
 
 - **Coupon clipper: Target coupons too (user: "all target coupons get clipped too").** `~/.hermes/profiles/home/scripts/shop-clipper/clipper.mjs` Target step now runs two passes: Circle offers on top-deals, then every coupon on the "Coupons to apply" view (`?facet=tap_to_apply`); never clicks Add to cart, skips buttons it already pressed, cart before/after check kept, stops on Target's "Press & hold" check. `coupon-clipper` skill updated (default + home). Not yet dry-run: Target was showing a human-verification check after repeated page loads.
