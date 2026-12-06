@@ -141,6 +141,11 @@
       server: box
       container: free-games-claimer
       siteMonitor: "http://192.0.2.242:7080"
+  - Hermes Memory (Hindsight):
+      icon: mdi-brain
+      description: "Hermes' long-term memory of our chats · stays on the box (no web page from the LAN) · Gemini pulls out the facts"
+      server: box
+      container: hindsight
 - Media Mania:
   - Plex:
       href: "http://192.0.2.242:32400/web"

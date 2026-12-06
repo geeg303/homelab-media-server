@@ -1844,6 +1844,12 @@
       container: free-games-claimer
       showStats: true
       siteMonitor: "http://192.0.2.242:7080"
+  - Hindsight (Hermes memory):
+      icon: mdi-brain
+      description: "stack hindsight · Hermes memory provider (bank hermes) · API/UI 127.0.0.1:8888/9999 only · LLM gemini-3.8-flash"
+      server: box
+      container: hindsight
+      showStats: true
   - Uptime Kuma:
       href: "http://192.0.2.242:3001"
       icon: uptime-kuma.png

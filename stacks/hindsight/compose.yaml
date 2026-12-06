@@ -1,0 +1,29 @@
+# hindsight: self-hosted long-term memory for Hermes (added Dec 5 2026, user: "set this up and use it with you").
+# Hermes' hindsight plugin talks to the API on 127.0.0.1:8888 (mode local_external, bank "hermes").
+# Fact extraction uses Gemini (Google AI Studio key) (HINDSIGHT_API_LLM_API_KEY in .env, 600; user typed it on the box herself).
+# Embeddings + reranking run locally on the CPU inside the container. Data (embedded Postgres) lives in
+# /opt/media/config/hindsight, which the nightly config backup covers.
+# API and UI listen on localhost ONLY: the memories contain everything we discuss, and the UI has no login.
+# UI from the PC: ssh -L 9999:127.0.0.1:9999 mss, then open http://localhost:9999
+services:
+  hindsight:
+    image: images.hindsight.ai/hindsight:latest
+    container_name: hindsight
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Region/City
+      HINDSIGHT_API_LLM_PROVIDER: gemini
+      HINDSIGHT_API_LLM_MODEL: gemini-3.8-flash
+      HINDSIGHT_API_WORKER_ID: hindsight   # stable id so queued work survives container recreation
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:9999:9999"
+    volumes:
+      - /opt/media/config/hindsight:/home/hindsight/.pg0
+    deploy:
+      resources:
+        limits: { cpus: "4", memory: 6g }
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

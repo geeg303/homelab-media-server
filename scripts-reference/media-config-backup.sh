@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 077
 SRC=/opt/media/config; ROOT=/scratch/backups/config; POOL=/data/backups/config
-STACKS=(core plex tdarr ops); STAMP=$(date +%F); DOW=$(date +%u)
+STACKS=(core plex tdarr ops hindsight); STAMP=$(date +%F); DOW=$(date +%u)
 NTFY_TOPIC=$(grep -m1 '^NTFY_TOPIC=' /opt/media/stacks/ops/.env | cut -d= -f2)
 notify(){ curl -fsS -m 10 -H "Title: box backup" -d "$1" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true; }
 trap 'notify "Config backup FAILED on $(hostname) at $(date)"' ERR

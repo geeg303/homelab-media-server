@@ -7744,6 +7744,129 @@
       "auth_domain": null,
       "auth_method": null,
       "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Container hindsight: self-hosted long-term memory for Hermes (API 127.0.0.1:8888). Stopped during the nightly config backup.",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "hindsight",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 77,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "Hindsight (Hermes memory)",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
       "basic_auth_pass": null,
       "basic_auth_user": null,
       "bearer_token": null,
@@ -8971,7 +9094,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 905,
+      "id": 970,
       "monitor_id": 2,
       "send_url": 0,
       "weight": 1
@@ -8979,7 +9102,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 906,
+      "id": 971,
       "monitor_id": 3,
       "send_url": 0,
       "weight": 2
@@ -8987,7 +9110,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 907,
+      "id": 972,
       "monitor_id": 4,
       "send_url": 0,
       "weight": 3
@@ -8995,7 +9118,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 908,
+      "id": 973,
       "monitor_id": 5,
       "send_url": 0,
       "weight": 4
@@ -9003,7 +9126,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 909,
+      "id": 974,
       "monitor_id": 6,
       "send_url": 0,
       "weight": 5
@@ -9011,7 +9134,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 910,
+      "id": 975,
       "monitor_id": 7,
       "send_url": 0,
       "weight": 6
@@ -9019,7 +9142,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 911,
+      "id": 976,
       "monitor_id": 8,
       "send_url": 0,
       "weight": 7
@@ -9027,7 +9150,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 912,
+      "id": 977,
       "monitor_id": 9,
       "send_url": 0,
       "weight": 8
@@ -9035,7 +9158,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 913,
+      "id": 978,
       "monitor_id": 10,
       "send_url": 0,
       "weight": 9
@@ -9043,7 +9166,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 914,
+      "id": 979,
       "monitor_id": 11,
       "send_url": 0,
       "weight": 10
@@ -9051,7 +9174,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 915,
+      "id": 980,
       "monitor_id": 12,
       "send_url": 0,
       "weight": 11
@@ -9059,7 +9182,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 916,
+      "id": 981,
       "monitor_id": 14,
       "send_url": 0,
       "weight": 1
@@ -9067,7 +9190,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 917,
+      "id": 982,
       "monitor_id": 15,
       "send_url": 0,
       "weight": 2
@@ -9075,7 +9198,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 918,
+      "id": 983,
       "monitor_id": 16,
       "send_url": 0,
       "weight": 3
@@ -9083,7 +9206,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 919,
+      "id": 984,
       "monitor_id": 17,
       "send_url": 0,
       "weight": 4
@@ -9091,119 +9214,23 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 920,
+      "id": 985,
       "monitor_id": 56,
       "send_url": 0,
       "weight": 5
     },
     {
       "custom_url": null,
-      "group_id": 68,
-      "id": 921,
-      "monitor_id": 19,
-      "send_url": 0,
-      "weight": 1
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 922,
-      "monitor_id": 20,
-      "send_url": 0,
-      "weight": 2
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 923,
-      "monitor_id": 21,
-      "send_url": 0,
-      "weight": 3
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 924,
-      "monitor_id": 26,
-      "send_url": 0,
-      "weight": 4
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 925,
-      "monitor_id": 27,
-      "send_url": 0,
-      "weight": 5
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 926,
-      "monitor_id": 29,
+      "group_id": 67,
+      "id": 986,
+      "monitor_id": 77,
       "send_url": 0,
       "weight": 6
     },
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 927,
-      "monitor_id": 33,
-      "send_url": 0,
-      "weight": 7
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 928,
-      "monitor_id": 34,
-      "send_url": 0,
-      "weight": 8
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 929,
-      "monitor_id": 35,
-      "send_url": 0,
-      "weight": 9
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 930,
-      "monitor_id": 43,
-      "send_url": 0,
-      "weight": 10
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 931,
-      "monitor_id": 46,
-      "send_url": 0,
-      "weight": 11
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 932,
-      "monitor_id": 47,
-      "send_url": 0,
-      "weight": 12
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 933,
-      "monitor_id": 57,
-      "send_url": 0,
-      "weight": 13
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 934,
+      "id": 1000,
       "monitor_id": 61,
       "send_url": 0,
       "weight": 14
@@ -9211,7 +9238,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 935,
+      "id": 1001,
       "monitor_id": 72,
       "send_url": 0,
       "weight": 15
@@ -9219,15 +9246,119 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 936,
+      "id": 1002,
       "monitor_id": 73,
       "send_url": 0,
       "weight": 16
     },
     {
       "custom_url": null,
+      "group_id": 68,
+      "id": 987,
+      "monitor_id": 19,
+      "send_url": 0,
+      "weight": 1
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 988,
+      "monitor_id": 20,
+      "send_url": 0,
+      "weight": 2
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 989,
+      "monitor_id": 21,
+      "send_url": 0,
+      "weight": 3
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 990,
+      "monitor_id": 26,
+      "send_url": 0,
+      "weight": 4
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 991,
+      "monitor_id": 27,
+      "send_url": 0,
+      "weight": 5
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 992,
+      "monitor_id": 29,
+      "send_url": 0,
+      "weight": 6
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 993,
+      "monitor_id": 33,
+      "send_url": 0,
+      "weight": 7
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 994,
+      "monitor_id": 34,
+      "send_url": 0,
+      "weight": 8
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 995,
+      "monitor_id": 35,
+      "send_url": 0,
+      "weight": 9
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 996,
+      "monitor_id": 43,
+      "send_url": 0,
+      "weight": 10
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 997,
+      "monitor_id": 46,
+      "send_url": 0,
+      "weight": 11
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 998,
+      "monitor_id": 47,
+      "send_url": 0,
+      "weight": 12
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 999,
+      "monitor_id": 57,
+      "send_url": 0,
+      "weight": 13
+    },
+    {
+      "custom_url": null,
       "group_id": 69,
-      "id": 937,
+      "id": 1003,
       "monitor_id": 36,
       "send_url": 0,
       "weight": 1
@@ -9235,7 +9366,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 938,
+      "id": 1004,
       "monitor_id": 37,
       "send_url": 0,
       "weight": 2
@@ -9243,7 +9374,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 939,
+      "id": 1005,
       "monitor_id": 38,
       "send_url": 0,
       "weight": 3
@@ -9251,7 +9382,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 940,
+      "id": 1006,
       "monitor_id": 39,
       "send_url": 0,
       "weight": 4
@@ -9259,7 +9390,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 941,
+      "id": 1007,
       "monitor_id": 40,
       "send_url": 0,
       "weight": 5
@@ -9267,7 +9398,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 942,
+      "id": 1008,
       "monitor_id": 41,
       "send_url": 0,
       "weight": 6
@@ -9275,7 +9406,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 943,
+      "id": 1009,
       "monitor_id": 44,
       "send_url": 0,
       "weight": 7
@@ -9283,7 +9414,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 944,
+      "id": 1010,
       "monitor_id": 45,
       "send_url": 0,
       "weight": 8
@@ -9291,7 +9422,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 945,
+      "id": 1011,
       "monitor_id": 48,
       "send_url": 0,
       "weight": 9
@@ -9299,7 +9430,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 946,
+      "id": 1012,
       "monitor_id": 49,
       "send_url": 0,
       "weight": 10
@@ -9307,7 +9438,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 947,
+      "id": 1013,
       "monitor_id": 50,
       "send_url": 0,
       "weight": 11
@@ -9315,7 +9446,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 948,
+      "id": 1014,
       "monitor_id": 62,
       "send_url": 0,
       "weight": 12
@@ -9323,7 +9454,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 949,
+      "id": 1015,
       "monitor_id": 23,
       "send_url": 0,
       "weight": 1
@@ -9331,7 +9462,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 950,
+      "id": 1016,
       "monitor_id": 24,
       "send_url": 0,
       "weight": 2
@@ -9339,7 +9470,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 951,
+      "id": 1017,
       "monitor_id": 25,
       "send_url": 0,
       "weight": 3
@@ -9347,7 +9478,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 952,
+      "id": 1018,
       "monitor_id": 28,
       "send_url": 0,
       "weight": 4
@@ -9355,7 +9486,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 953,
+      "id": 1019,
       "monitor_id": 51,
       "send_url": 0,
       "weight": 5
@@ -9363,7 +9494,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 954,
+      "id": 1020,
       "monitor_id": 52,
       "send_url": 0,
       "weight": 6
@@ -9371,7 +9502,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 955,
+      "id": 1021,
       "monitor_id": 53,
       "send_url": 0,
       "weight": 7
@@ -9379,7 +9510,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 956,
+      "id": 1022,
       "monitor_id": 54,
       "send_url": 0,
       "weight": 8
@@ -9387,7 +9518,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 957,
+      "id": 1023,
       "monitor_id": 58,
       "send_url": 0,
       "weight": 9
@@ -9395,7 +9526,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 958,
+      "id": 1024,
       "monitor_id": 59,
       "send_url": 0,
       "weight": 10
@@ -9403,7 +9534,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 959,
+      "id": 1025,
       "monitor_id": 60,
       "send_url": 0,
       "weight": 11
@@ -9411,7 +9542,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 960,
+      "id": 1026,
       "monitor_id": 63,
       "send_url": 0,
       "weight": 12
@@ -9419,7 +9550,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 961,
+      "id": 1027,
       "monitor_id": 64,
       "send_url": 0,
       "weight": 13
@@ -9427,7 +9558,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 962,
+      "id": 1028,
       "monitor_id": 65,
       "send_url": 0,
       "weight": 14
@@ -9435,7 +9566,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 963,
+      "id": 1029,
       "monitor_id": 67,
       "send_url": 0,
       "weight": 1
@@ -9443,7 +9574,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 964,
+      "id": 1030,
       "monitor_id": 68,
       "send_url": 0,
       "weight": 2
@@ -9451,7 +9582,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 965,
+      "id": 1031,
       "monitor_id": 69,
       "send_url": 0,
       "weight": 3
@@ -9459,7 +9590,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 966,
+      "id": 1032,
       "monitor_id": 70,
       "send_url": 0,
       "weight": 4
@@ -9467,7 +9598,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 967,
+      "id": 1033,
       "monitor_id": 71,
       "send_url": 0,
       "weight": 5
@@ -9475,7 +9606,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 968,
+      "id": 1034,
       "monitor_id": 75,
       "send_url": 0,
       "weight": 1
@@ -9483,7 +9614,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 969,
+      "id": 1035,
       "monitor_id": 76,
       "send_url": 0,
       "weight": 2
@@ -9491,499 +9622,509 @@
   ],
   "monitor_maintenance": [
     {
-      "id": 1249,
+      "id": 1321,
+      "maintenance_id": 1,
+      "monitor_id": 1
+    },
+    {
+      "id": 1322,
+      "maintenance_id": 1,
+      "monitor_id": 2
+    },
+    {
+      "id": 1323,
+      "maintenance_id": 1,
+      "monitor_id": 3
+    },
+    {
+      "id": 1324,
+      "maintenance_id": 1,
+      "monitor_id": 4
+    },
+    {
+      "id": 1325,
+      "maintenance_id": 1,
+      "monitor_id": 5
+    },
+    {
+      "id": 1326,
+      "maintenance_id": 1,
+      "monitor_id": 6
+    },
+    {
+      "id": 1327,
+      "maintenance_id": 1,
+      "monitor_id": 7
+    },
+    {
+      "id": 1328,
+      "maintenance_id": 1,
+      "monitor_id": 8
+    },
+    {
+      "id": 1329,
+      "maintenance_id": 1,
+      "monitor_id": 9
+    },
+    {
+      "id": 1330,
+      "maintenance_id": 1,
+      "monitor_id": 10
+    },
+    {
+      "id": 1331,
+      "maintenance_id": 1,
+      "monitor_id": 11
+    },
+    {
+      "id": 1332,
+      "maintenance_id": 1,
+      "monitor_id": 12
+    },
+    {
+      "id": 1333,
+      "maintenance_id": 1,
+      "monitor_id": 13
+    },
+    {
+      "id": 1334,
+      "maintenance_id": 1,
+      "monitor_id": 14
+    },
+    {
+      "id": 1335,
+      "maintenance_id": 1,
+      "monitor_id": 15
+    },
+    {
+      "id": 1336,
+      "maintenance_id": 1,
+      "monitor_id": 16
+    },
+    {
+      "id": 1337,
+      "maintenance_id": 1,
+      "monitor_id": 17
+    },
+    {
+      "id": 1338,
+      "maintenance_id": 1,
+      "monitor_id": 18
+    },
+    {
+      "id": 1339,
+      "maintenance_id": 1,
+      "monitor_id": 19
+    },
+    {
+      "id": 1340,
+      "maintenance_id": 1,
+      "monitor_id": 20
+    },
+    {
+      "id": 1341,
+      "maintenance_id": 1,
+      "monitor_id": 21
+    },
+    {
+      "id": 1342,
+      "maintenance_id": 1,
+      "monitor_id": 26
+    },
+    {
+      "id": 1343,
+      "maintenance_id": 1,
+      "monitor_id": 27
+    },
+    {
+      "id": 1344,
+      "maintenance_id": 1,
+      "monitor_id": 29
+    },
+    {
+      "id": 1345,
+      "maintenance_id": 1,
+      "monitor_id": 33
+    },
+    {
+      "id": 1346,
+      "maintenance_id": 1,
+      "monitor_id": 46
+    },
+    {
+      "id": 1347,
+      "maintenance_id": 1,
+      "monitor_id": 57
+    },
+    {
+      "id": 1348,
+      "maintenance_id": 1,
+      "monitor_id": 77
+    },
+    {
+      "id": 1349,
       "maintenance_id": 3,
       "monitor_id": 1
     },
     {
-      "id": 1250,
+      "id": 1350,
       "maintenance_id": 3,
       "monitor_id": 2
     },
     {
-      "id": 1251,
+      "id": 1351,
       "maintenance_id": 3,
       "monitor_id": 3
     },
     {
-      "id": 1252,
+      "id": 1352,
       "maintenance_id": 3,
       "monitor_id": 4
     },
     {
-      "id": 1253,
+      "id": 1353,
       "maintenance_id": 3,
       "monitor_id": 5
     },
     {
-      "id": 1254,
+      "id": 1354,
       "maintenance_id": 3,
       "monitor_id": 6
     },
     {
-      "id": 1255,
+      "id": 1355,
       "maintenance_id": 3,
       "monitor_id": 7
     },
     {
-      "id": 1256,
+      "id": 1356,
       "maintenance_id": 3,
       "monitor_id": 8
     },
     {
-      "id": 1257,
+      "id": 1357,
       "maintenance_id": 3,
       "monitor_id": 9
     },
     {
-      "id": 1258,
+      "id": 1358,
       "maintenance_id": 3,
       "monitor_id": 10
     },
     {
-      "id": 1259,
+      "id": 1359,
       "maintenance_id": 3,
       "monitor_id": 11
     },
     {
-      "id": 1260,
+      "id": 1360,
       "maintenance_id": 3,
       "monitor_id": 12
     },
     {
-      "id": 1261,
+      "id": 1361,
       "maintenance_id": 3,
       "monitor_id": 13
     },
     {
-      "id": 1262,
+      "id": 1362,
       "maintenance_id": 3,
       "monitor_id": 14
     },
     {
-      "id": 1263,
+      "id": 1363,
       "maintenance_id": 3,
       "monitor_id": 15
     },
     {
-      "id": 1264,
+      "id": 1364,
       "maintenance_id": 3,
       "monitor_id": 16
     },
     {
-      "id": 1265,
+      "id": 1365,
       "maintenance_id": 3,
       "monitor_id": 17
     },
     {
-      "id": 1266,
+      "id": 1366,
       "maintenance_id": 3,
       "monitor_id": 18
     },
     {
-      "id": 1267,
+      "id": 1367,
       "maintenance_id": 3,
       "monitor_id": 19
     },
     {
-      "id": 1268,
+      "id": 1368,
       "maintenance_id": 3,
       "monitor_id": 20
     },
     {
-      "id": 1269,
+      "id": 1369,
       "maintenance_id": 3,
       "monitor_id": 21
     },
     {
-      "id": 1270,
+      "id": 1370,
       "maintenance_id": 3,
       "monitor_id": 22
     },
     {
-      "id": 1271,
+      "id": 1371,
       "maintenance_id": 3,
       "monitor_id": 23
     },
     {
-      "id": 1272,
+      "id": 1372,
       "maintenance_id": 3,
       "monitor_id": 24
     },
     {
-      "id": 1273,
+      "id": 1373,
       "maintenance_id": 3,
       "monitor_id": 25
     },
     {
-      "id": 1274,
+      "id": 1374,
       "maintenance_id": 3,
       "monitor_id": 26
     },
     {
-      "id": 1275,
+      "id": 1375,
       "maintenance_id": 3,
       "monitor_id": 27
     },
     {
-      "id": 1276,
+      "id": 1376,
       "maintenance_id": 3,
       "monitor_id": 28
     },
     {
-      "id": 1277,
+      "id": 1377,
       "maintenance_id": 3,
       "monitor_id": 29
     },
     {
-      "id": 1278,
+      "id": 1378,
       "maintenance_id": 3,
       "monitor_id": 30
     },
     {
-      "id": 1279,
+      "id": 1379,
       "maintenance_id": 3,
       "monitor_id": 33
     },
     {
-      "id": 1280,
+      "id": 1380,
       "maintenance_id": 3,
       "monitor_id": 34
     },
     {
-      "id": 1281,
+      "id": 1381,
       "maintenance_id": 3,
       "monitor_id": 35
     },
     {
-      "id": 1282,
+      "id": 1382,
       "maintenance_id": 3,
       "monitor_id": 36
     },
     {
-      "id": 1283,
+      "id": 1383,
       "maintenance_id": 3,
       "monitor_id": 37
     },
     {
-      "id": 1284,
+      "id": 1384,
       "maintenance_id": 3,
       "monitor_id": 38
     },
     {
-      "id": 1285,
+      "id": 1385,
       "maintenance_id": 3,
       "monitor_id": 39
     },
     {
-      "id": 1286,
+      "id": 1386,
       "maintenance_id": 3,
       "monitor_id": 40
     },
     {
-      "id": 1287,
+      "id": 1387,
       "maintenance_id": 3,
       "monitor_id": 41
     },
     {
-      "id": 1288,
+      "id": 1388,
       "maintenance_id": 3,
       "monitor_id": 43
     },
     {
-      "id": 1289,
+      "id": 1389,
       "maintenance_id": 3,
       "monitor_id": 44
     },
     {
-      "id": 1290,
+      "id": 1390,
       "maintenance_id": 3,
       "monitor_id": 45
     },
     {
-      "id": 1291,
+      "id": 1391,
       "maintenance_id": 3,
       "monitor_id": 46
     },
     {
-      "id": 1292,
+      "id": 1392,
       "maintenance_id": 3,
       "monitor_id": 47
     },
     {
-      "id": 1293,
+      "id": 1393,
       "maintenance_id": 3,
       "monitor_id": 48
     },
     {
-      "id": 1294,
+      "id": 1394,
       "maintenance_id": 3,
       "monitor_id": 49
     },
     {
-      "id": 1295,
+      "id": 1395,
       "maintenance_id": 3,
       "monitor_id": 50
     },
     {
-      "id": 1296,
+      "id": 1396,
       "maintenance_id": 3,
       "monitor_id": 51
     },
     {
-      "id": 1297,
+      "id": 1397,
       "maintenance_id": 3,
       "monitor_id": 52
     },
     {
-      "id": 1298,
+      "id": 1398,
       "maintenance_id": 3,
       "monitor_id": 53
     },
     {
-      "id": 1299,
+      "id": 1399,
       "maintenance_id": 3,
       "monitor_id": 54
     },
     {
-      "id": 1300,
+      "id": 1400,
       "maintenance_id": 3,
       "monitor_id": 56
     },
     {
-      "id": 1301,
+      "id": 1401,
       "maintenance_id": 3,
       "monitor_id": 57
     },
     {
-      "id": 1302,
+      "id": 1402,
       "maintenance_id": 3,
       "monitor_id": 58
     },
     {
-      "id": 1303,
+      "id": 1403,
       "maintenance_id": 3,
       "monitor_id": 59
     },
     {
-      "id": 1304,
+      "id": 1404,
       "maintenance_id": 3,
       "monitor_id": 60
     },
     {
-      "id": 1305,
+      "id": 1405,
       "maintenance_id": 3,
       "monitor_id": 61
     },
     {
-      "id": 1306,
+      "id": 1406,
       "maintenance_id": 3,
       "monitor_id": 62
     },
     {
-      "id": 1307,
+      "id": 1407,
       "maintenance_id": 3,
       "monitor_id": 63
     },
     {
-      "id": 1308,
+      "id": 1408,
       "maintenance_id": 3,
       "monitor_id": 64
     },
     {
-      "id": 1309,
+      "id": 1409,
       "maintenance_id": 3,
       "monitor_id": 65
     },
     {
-      "id": 1310,
+      "id": 1410,
       "maintenance_id": 3,
       "monitor_id": 66
     },
     {
-      "id": 1311,
+      "id": 1411,
       "maintenance_id": 3,
       "monitor_id": 67
     },
     {
-      "id": 1312,
+      "id": 1412,
       "maintenance_id": 3,
       "monitor_id": 68
     },
     {
-      "id": 1313,
+      "id": 1413,
       "maintenance_id": 3,
       "monitor_id": 69
     },
     {
-      "id": 1314,
+      "id": 1414,
       "maintenance_id": 3,
       "monitor_id": 70
     },
     {
-      "id": 1315,
+      "id": 1415,
       "maintenance_id": 3,
       "monitor_id": 71
     },
     {
-      "id": 1316,
+      "id": 1416,
       "maintenance_id": 3,
       "monitor_id": 72
     },
     {
-      "id": 1317,
+      "id": 1417,
       "maintenance_id": 3,
       "monitor_id": 73
     },
     {
-      "id": 1318,
+      "id": 1418,
       "maintenance_id": 3,
       "monitor_id": 74
     },
     {
-      "id": 1319,
+      "id": 1419,
       "maintenance_id": 3,
       "monitor_id": 75
     },
     {
-      "id": 1320,
+      "id": 1420,
       "maintenance_id": 3,
       "monitor_id": 76
     },
     {
-      "id": 196,
-      "maintenance_id": 1,
-      "monitor_id": 1
-    },
-    {
-      "id": 197,
-      "maintenance_id": 1,
-      "monitor_id": 2
-    },
-    {
-      "id": 198,
-      "maintenance_id": 1,
-      "monitor_id": 3
-    },
-    {
-      "id": 199,
-      "maintenance_id": 1,
-      "monitor_id": 4
-    },
-    {
-      "id": 200,
-      "maintenance_id": 1,
-      "monitor_id": 5
-    },
-    {
-      "id": 201,
-      "maintenance_id": 1,
-      "monitor_id": 6
-    },
-    {
-      "id": 202,
-      "maintenance_id": 1,
-      "monitor_id": 7
-    },
-    {
-      "id": 203,
-      "maintenance_id": 1,
-      "monitor_id": 8
-    },
-    {
-      "id": 204,
-      "maintenance_id": 1,
-      "monitor_id": 9
-    },
-    {
-      "id": 205,
-      "maintenance_id": 1,
-      "monitor_id": 10
-    },
-    {
-      "id": 206,
-      "maintenance_id": 1,
-      "monitor_id": 11
-    },
-    {
-      "id": 207,
-      "maintenance_id": 1,
-      "monitor_id": 12
-    },
-    {
-      "id": 208,
-      "maintenance_id": 1,
-      "monitor_id": 13
-    },
-    {
-      "id": 209,
-      "maintenance_id": 1,
-      "monitor_id": 14
-    },
-    {
-      "id": 210,
-      "maintenance_id": 1,
-      "monitor_id": 15
-    },
-    {
-      "id": 211,
-      "maintenance_id": 1,
-      "monitor_id": 16
-    },
-    {
-      "id": 212,
-      "maintenance_id": 1,
-      "monitor_id": 17
-    },
-    {
-      "id": 213,
-      "maintenance_id": 1,
-      "monitor_id": 18
-    },
-    {
-      "id": 214,
-      "maintenance_id": 1,
-      "monitor_id": 19
-    },
-    {
-      "id": 215,
-      "maintenance_id": 1,
-      "monitor_id": 20
-    },
-    {
-      "id": 216,
-      "maintenance_id": 1,
-      "monitor_id": 21
-    },
-    {
-      "id": 217,
-      "maintenance_id": 1,
-      "monitor_id": 26
-    },
-    {
-      "id": 218,
-      "maintenance_id": 1,
-      "monitor_id": 27
-    },
-    {
-      "id": 219,
-      "maintenance_id": 1,
-      "monitor_id": 29
-    },
-    {
-      "id": 222,
-      "maintenance_id": 1,
-      "monitor_id": 33
-    },
-    {
-      "id": 224,
-      "maintenance_id": 1,
-      "monitor_id": 46
-    },
-    {
-      "id": 225,
-      "maintenance_id": 1,
-      "monitor_id": 57
+      "id": 1421,
+      "maintenance_id": 3,
+      "monitor_id": 77
     }
   ],
   "monitor_notification": [
@@ -10040,6 +10181,11 @@
     {
       "id": 108,
       "monitor_id": 76,
+      "notification_id": 1
+    },
+    {
+      "id": 109,
+      "monitor_id": 77,
       "notification_id": 1
     },
     {

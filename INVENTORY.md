@@ -16,6 +16,7 @@ filebrowser           gtstef/filebrowser:stable                  running
 free-games-claimer    ghcr.io/feldorn/free-games-claimer:latest  running
 glances               nicolargo/glances:4.5.9-full               running
 glances-socket-proxy  lscr.io/linuxserver/socket-proxy:latest    running
+hindsight             images.hindsight.ai/hindsight:latest       running
 homepage              ghcr.io/gethomepage/homepage:latest        running
 homepage-pro          ghcr.io/gethomepage/homepage:latest        running
 kometa                lscr.io/linuxserver/kometa:latest          running
