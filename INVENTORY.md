@@ -27,6 +27,8 @@ radarr                lscr.io/linuxserver/radarr:latest          running
 recyclarr             ghcr.io/recyclarr/recyclarr:8              running
 sabnzbd               lscr.io/linuxserver/sabnzbd:latest         running
 seerr                 ghcr.io/seerr-team/seerr:latest            running
+shop-browser-cdp      alpine/socat:latest                        running
+shop-browser          lscr.io/linuxserver/chromium:latest        running
 socket-proxy          lscr.io/linuxserver/socket-proxy:latest    running
 sonarr                lscr.io/linuxserver/sonarr:latest          running
 status                busybox:stable                             running
