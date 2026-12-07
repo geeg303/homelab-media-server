@@ -2,6 +2,10 @@
 
 All notable changes to the server, newest first. Times local.
 
+## 2026-12-07
+
+- **Price watch: RAM upgrade for the box.** The box is an OptiPlex Micro Plus 7020 with 2 x 16 GB DDR5 SODIMM (both slots full; Dell max 64 GB). For a Nutanix CE lab user is pricing Crucial CT2K32G56C46S5 (64 GB) and CT2K48G56C46S5 (96 GB). Script `~/.hermes/scripts/box_ram_watch.py` (rampricesusa Amazon price + Slickdeals RSS, state `~/.hermes/price-watches/box-ram-upgrade.json`), cron "Box RAM upgrade price watch" every 6 h, script-only, posts to #price-watch + ntfy. Targets: 64 GB <= $900, 96 GB <= $1,290. Baseline Dec 7: $1,152.29 / $1,599.47. Tested: baseline silent, synthetic hit alerts, re-run silent.
+
 ## 2026-12-06
 
 - **Routines channels answer without an @mention.** #netscaler-study (and #briefings, #bug-bounty, #security-watch) weren't in `DISCORD_FREE_RESPONSE_CHANNELS`, so user's message there was ignored. Added the four IDs to `~/.hermes/.env` (backup `.env.bak-*-routines`); live after a gateway restart.
