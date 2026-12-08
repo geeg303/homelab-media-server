@@ -45,11 +45,19 @@ try:
             r = recv()
             if r.get("id") == mid[0]: return r.get("result", r)
     call("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=W < 600)
-    tok = open(os.path.join(SCR, ".hat")).read().strip()
+    tok = next(l.strip() for l in open(os.path.join(SCR, ".hat")) if len(l.strip()) > 100)
     call("Page.enable")
-    call("Page.addScriptToEvaluateOnNewDocument", source="window.externalApp = { getExternalAuth: (p) => { const o = JSON.parse(p); setTimeout(() => window[o.callback](true, {access_token: " + json.dumps(tok) + ", expires_in: 86400}), 0); }, revokeExternalAuth: (p) => {}, externalBus: (m) => { const o = JSON.parse(m); if (o.type === \"config/get\") setTimeout(() => window.externalBus({id: o.id, type: \"result\", success: true, result: {hasSettingsScreen: false, canWriteTag: false, hasExoPlayer: false, canCommissionMatter: false, canImportThreadCredentials: false, hasAssist: false, hasBarCodeScanner: 0, canSetupImprov: false}}), 0); } };")
-    del tok
-    call("Page.navigate", url="http://192.0.2.150" + path + ("&" if "?" in path else "?") + "external_auth=1")
+    if os.environ.get("HA_SHOT_AUTH", "storage") == "storage":
+        # standard frontend login state in localStorage (works across frontend versions; the externalApp path broke in 2026.12)
+        hass_tokens = json.dumps({"hassUrl": "http://192.0.2.150", "clientId": "http://192.0.2.150/", "access_token": tok,
+                                  "token_type": "Bearer", "expires_in": 86400, "refresh_token": "", "expires": int(time.time() * 1000) + 86400000})
+        call("Page.addScriptToEvaluateOnNewDocument", source="try { localStorage.setItem('hassTokens', " + json.dumps(hass_tokens) + "); } catch (e) {}")
+        del hass_tokens, tok
+        call("Page.navigate", url="http://192.0.2.150" + path)
+    else:
+        call("Page.addScriptToEvaluateOnNewDocument", source="window.externalApp = { getExternalAuth: (p) => { const o = JSON.parse(p); setTimeout(() => window[o.callback](true, {access_token: " + json.dumps(tok) + ", expires_in: 86400}), 0); }, revokeExternalAuth: (p) => {}, externalBus: (m) => { const o = JSON.parse(m); if (o.type === \"config/get\") setTimeout(() => window.externalBus({id: o.id, type: \"result\", success: true, result: {hasSettingsScreen: false, canWriteTag: false, hasExoPlayer: false, canCommissionMatter: false, canImportThreadCredentials: false, hasAssist: false, hasBarCodeScanner: 0, canSetupImprov: false}}), 0); } };")
+        del tok
+        call("Page.navigate", url="http://192.0.2.150" + path + ("&" if "?" in path else "?") + "external_auth=1")
     probe = "(() => { const ha = document.querySelector('home-assistant'); const m = ha?.shadowRoot?.querySelector('home-assistant-main'); return m ? 'main' : (document.body.innerText||'').slice(0,60); })()"
     for _ in range(40):
         time.sleep(1)
