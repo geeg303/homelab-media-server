@@ -1,11 +1,16 @@
-# Headless Edge + raw CDP: log into HA with the long-lived token (read from file, never printed), screenshot a dashboard view,
-# count error cards. Usage: python ha_shot.py <path> <out.png> [width] [height]
-import base64, json, os, socket, struct, subprocess, sys, time, urllib.request, shutil
-SCR = r"C:\Users\user\AppData\Local\hermes\cache\scratch"
+# Headless Edge (Windows) or Playwright's chrome-headless-shell (Linux, the box) + raw CDP: log into HA with the long-lived token
+# (read from <scratch>/.hat, never printed), screenshot a dashboard view, count error cards.
+# Usage: python ha_shot.py <path[#hash]> <out.png> [width] [height]     A #hash is pushed after load (opens a Bubble pop-up).
+# On the box: copy the token to $TMPDIR/.hat (600, first line over 100 chars) first and delete it afterwards. Browser override: HA_SHOT_BROWSER.
+import base64, glob, json, os, socket, struct, subprocess, sys, time, urllib.request, shutil
+WIN = os.name == "nt"
+SCR = r"C:\Users\user\AppData\Local\hermes\cache\scratch" if WIN else os.environ.get("TMPDIR", os.path.expanduser("~/.hermes/cache/scratch"))
+BROWSER = os.environ.get("HA_SHOT_BROWSER") or (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" if WIN else
+          sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")))[-1])
 path, out = sys.argv[1], sys.argv[2]; path, _, HASH = path.partition("#"); W = int(sys.argv[3]) if len(sys.argv) > 3 else 1400; H = int(sys.argv[4]) if len(sys.argv) > 4 else 1700
 prof = os.path.join(SCR, "edge-ha-prof")
-p = subprocess.Popen([r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "--headless=new", "--remote-debugging-port=9333",
-                      f"--user-data-dir={prof}", "--no-first-run", "--disable-gpu", f"--window-size={W},{H}", "about:blank"],
+p = subprocess.Popen([BROWSER, "--headless=new", "--remote-debugging-port=9333",
+                      f"--user-data-dir={prof}", "--no-first-run", *([] if WIN else ["--no-sandbox"]), "--disable-gpu", f"--window-size={W},{H}", "about:blank"],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     for _ in range(40):
@@ -57,9 +62,12 @@ try:
     js = r"""(() => { const out = []; const walk = (n) => { if (!n) return; if (n.tagName && /hui-error-card|hui-warning/i.test(n.tagName)) out.push((n.innerText||n.shadowRoot?.textContent||'').trim().slice(0,160));
       (n.shadowRoot ? [...n.shadowRoot.children] : []).concat([...(n.children||[])]).forEach(walk); }; walk(document.body); return JSON.stringify({title: document.title, errors: out}); })()"""
     print(call("Runtime.evaluate", expression=js, returnByValue=True)["result"].get("value"))
+    if os.environ.get("HA_SHOT_EVAL"):   # an extra JS expression to check something on the page, e.g. a tile's rendered CSS
+        print("eval:", call("Runtime.evaluate", expression=os.environ["HA_SHOT_EVAL"], returnByValue=True)["result"].get("value"))
     img = call("Page.captureScreenshot", format="png")["data"]
     open(out, "wb").write(base64.b64decode(img)); print("saved", out)
 finally:
     # Edge relaunches detached children; kill every msedge whose command line names this profile
-    subprocess.run(["powershell.exe", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*edge-ha-prof*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"], capture_output=True)
+    if not WIN: p.kill(); p.wait(10)
+    else: subprocess.run(["powershell.exe", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*edge-ha-prof*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"], capture_output=True)
     time.sleep(2); shutil.rmtree(prof, ignore_errors=True)

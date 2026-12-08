@@ -17,7 +17,8 @@
 #   Dry run (nothing written, config to /root/origami-dryrun.json, Jinja checked):  DRYRUN=1 FAKE_CLIMATE=1 python3 - < ...
 #   (with ssh: ssh box 'sudo -n env DRYRUN=1 FAKE_CLIMATE=1 python3 -' < dashboard-origami.py)
 # Skipped parts (no such devices): fan, vacuum. Network pop-up (#popup_network): UniFi Network (read-only account) + the UniFi Kuma checks; skipped
-# while the UniFi entities are missing.
+# while the UniFi entities are missing. Car pop-up (#popup_car, Bluey): Subaru integration + the pushed service schedule, read only;
+# skipped while sensor.bluey_odometer is missing.
 import copy, json, os, re, subprocess, time, urllib.error, urllib.request
 import yaml
 
@@ -730,6 +731,120 @@ if HAS_NET:
 else:
     print("network: UniFi entities missing, Network pop-up skipped")
 
+# --- car pop-up: Bluey (2021 Subaru Forester; Subaru integration + sensor.bluey_next_service, which a cron script on the box
+# pushes every 30 min). Read only: no remote start, stop or lock keys (her rule). A status card (the most urgent problem, the
+# next service, odometer / range / mpg), the tyres against the recommended pressures, the warning lights that are on, and the
+# next five maintenance items. Opened from a Bluey tile in favorites (first and red on a warning or a tyre 4 psi low) and a
+# row in the favorites list. Skipped while the Subaru entities are missing. The service sensor is missing after an HA restart
+# until the next push, so nothing below needs it to exist (its rows dim and the tile falls back to the odometer).
+CAR = {k: "sensor.bluey_" + k for k in ("odometer", "range", "average_fuel_consumption", "vehicle_state")}
+CAR_SVC = "sensor.bluey_next_service"
+CAR_HEALTH = "binary_sensor.bluey_vehicle_health"
+CAR_GPS = "device_tracker.bluey"
+OPTIONAL = {CAR_SVC}   # may be missing for a while; the entity check below lets it pass
+car = None
+if have(CAR["odometer"]):
+    TIRES = [(f"sensor.bluey_tire_pressure_{k}", n, f"sensor.bluey_recommended_tire_pressure_{k.split('_')[0]}")
+             for k, n in (("front_left", "Front L"), ("front_right", "Front R"), ("rear_left", "Rear L"), ("rear_right", "Rear R"))]   # a phone's tile fits ~8 letters
+    TIRES = [t for t in TIRES if have(t[0]) and have(t[2])]
+    WARN = sorted(e for e in st if e.startswith("binary_sensor.bluey_") and (e.endswith("_warning") or e == "binary_sensor.bluey_check_engine"))
+    warn_name = lambda e: st[e]["attributes"].get("friendly_name", e).replace("Bluey ", "").replace(" warning", "")
+    JS_TIRE_LOW = (JS_IDS([f"{p}|{r}" for p, _, r in TIRES]) + ".some((x) => (([p, r]) => parseFloat(states(p)) <= parseFloat(states(r)) - 4)(x.split('|')))")
+    JS_WARN_ON = JS_IDS(WARN + ([CAR_HEALTH] if have(CAR_HEALTH) else [])) + ".some((id) => states(id) === 'on')"
+    JS_CAR_BAD = f"({JS_WARN_ON} || {JS_TIRE_LOW})"
+    # the next item, in JS: due soon = 14 days or 300 miles, overdue below zero
+    JS_NEXT = f"(hass.states['{CAR_SVC}']?.attributes ?? {{}})"
+    JS_SOON = f"(a => a.next_days_left != null && a.next_days_left <= 14 || a.next_miles_left != null && a.next_miles_left <= 300)({JS_NEXT})"
+    # the status line, in Jinja: the most urgent problem first
+    tire_j = ("{%- set ns = namespace(low=false) -%}{%- for p, r in [" + ",".join(f"('{p}','{r}')" for p, _, r in TIRES) + "] -%}"
+              "{%- if has_value(p) and has_value(r) and states(p) | float(0) <= states(r) | float(0) - 4 -%}{%- set ns.low = true -%}{%- endif -%}{%- endfor -%}")
+    warn_j = "{%- set w = [" + ",".join(f"'{e}'" for e in WARN) + "] | select('is_state', 'on') | list -%}"
+    car_status = (warn_j + tire_j +
+                  f"{{%- set a = states['{CAR_SVC}'].attributes if states['{CAR_SVC}'] is not none else {{}} -%}}"
+                  "{%- if is_state('binary_sensor.bluey_check_engine', 'on') -%}Check engine"
+                  "{%- elif w | count == 1 -%}{{ state_attr(w[0], 'friendly_name') | replace('Bluey ', '') | replace(' warning', '') }} warning"
+                  "{%- elif w | count > 1 -%}{{ w | count }} warning lights"
+                  f"{{%- elif is_state('{CAR_HEALTH}', 'on') -%}}Health warning"
+                  "{%- elif ns.low -%}Tire pressure low"
+                  "{%- elif (a.next_miles_left is number and a.next_miles_left < 0) or (a.next_days_left is number and a.next_days_left < 0) -%}Service overdue"
+                  "{%- elif (a.next_miles_left is number and a.next_miles_left <= 300) or (a.next_days_left is number and a.next_days_left <= 14) -%}Service due soon"
+                  "{%- else -%}All good{%- endif -%}")
+    car_state = (f"{{{{ '{{:,.0f}}'.format(states('{CAR['odometer']}') | float(0)) }}}} mi"
+                 f"{{%- if has_value('{CAR['vehicle_state']}') %}} · {{{{ states('{CAR['vehicle_state']}') | replace('ignition_off', 'parked') | replace('ignition_', 'engine ') | replace('_', ' ') | capitalize }}}}{{%- endif -%}}")
+    car = copy.deepcopy(srv)
+    car.update(hash="#popup_car", name="Bluey")
+    pv = []
+    if have(CAR_GPS):   # where it is: Home / Away, the map in more-info
+        pv.append({"entity": CAR_GPS, "name": "Location", "show_name": True, "icon": "mdi:map-marker",
+                   "origami_popup": {"name": "${state === 'home' ? 'Home' : state === 'not_home' ? 'Away' : word(state)}"},
+                   "tap_action": {"action": "more-info"}})
+    pv.append({"entity": CAR_HEALTH if have(CAR_HEALTH) else CAR["odometer"], "name": "Health", "show_name": True, "icon": "mdi:car-wrench",
+               "origami_popup": {"name": f"${{{JS_CAR_BAD} ? 'Check car' : 'OK'}}",
+                                 "color": f"${{{JS_CAR_BAD} ? 'var(--error-color)' : 'var(--green-color)'}}",
+                                 "name_color": f"${{{JS_CAR_BAD} ? 'var(--error-color)' : ''}}"}, "tap_action": {"action": "more-info"}})
+    car["sub_button"] = {"main": pv, "bottom": []}
+    car_top = copy.deepcopy(up_top)
+    car_top.update(entity=CAR["odometer"], icon="mdi:car-side", name=car_status, state_content=car_state)
+    car_top["tap_action"] = {"action": "more-info"}; car_top["button_action"] = {"tap_action": {"action": "more-info"}}
+    # two chips: on a phone a third squeezes the status (the odometer is in the line below it)
+    car_top["sub_button"] = {"main": ([chip(CAR["range"], "Range", "${num(state, 0)} mi")] if have(CAR["range"]) else [])
+                             + ([chip(CAR["average_fuel_consumption"], "MPG", "${num(state, 1)}")] if have(CAR["average_fuel_consumption"]) else [])}
+    def car_hdr(name, values=()):
+        return {"type": "custom:bubble-card", "card_type": "separator", "name": name, "modules": ["origami_base", "origami_header"],
+                "origami_header": {"weight": "medium", "icon_size": "var(--icon-size-s)"}, "sub_button": {"main": list(values)}}
+    def car_list(rows, **kw):
+        return {"type": "custom:bubble-card", "card_type": "sub-buttons", "modules": ["origami_base", "origami_tiles"],
+                "origami_tiles": {"layout": "list", "slim": True, "dividers": True}, "sub_button": {"main": [], "bottom": rows}, **kw}
+    ccards = [section_hdr("2021 Forester", "Map", nav("/map")), car_top]
+    if TIRES:   # a 2 x 2 grid, as the tyres sit on the car: green, orange 2 psi under, red 4 psi under the recommended pressure
+        recs = sorted({r for _, _, r in TIRES}, key=lambda r: "rear" in r)
+        ccards += [car_hdr("Tires", [{"entity": recs[0], "name": "Recommended", "show_name": True, "icon": "mdi:gauge", "tap_action": {"action": "more-info"},
+                                      "origami_header": {"name": "${" + " + ' / ' + ".join(f"num(states('{r}'), 0)" for r in recs) + "} psi"}}]),
+                   {"type": "custom:bubble-card", "card_type": "sub-buttons", "modules": ["origami_base", "origami_tiles"],
+                    "origami_tiles": {"layout": "grid", "columns": 2}, "sub_button": {"main": [], "bottom": [
+                        {"entity": p, "name": n, "icon": "mdi:tire", "tap_action": {"action": "more-info"},
+                         "origami_tiles": {"name": n, "state": f"${{num(state, 0) + ' psi' + (parseFloat(states('{r}')) - parseFloat(state) >= 4 ? ' · low' : '')}}",   # one ${ }: Base blanks a text when any part is empty
+                                           "color": f"${{(d => isNaN(d) ? '' : d >= 4 ? 'var(--error-color)' : d >= 2 ? 'var(--heat-color)' : 'var(--green-color)')(parseFloat(states('{r}')) - parseFloat(state))}}",
+                                           "state_color": f"${{parseFloat(states('{r}')) - parseFloat(state) >= 4 ? 'var(--error-color)' : ''}}"}}
+                        for p, n, r in TIRES]}}]
+    if WARN:   # only the lights that are on; the header says All clear while none is
+        JS_N_ON = JS_IDS(WARN) + ".filter((id) => states(id) === 'on').length"
+        ccards += [car_hdr("Warning lights", [{"entity": CAR_HEALTH if have(CAR_HEALTH) else WARN[0], "name": "Lights", "show_name": True,
+                                               "icon": "mdi:car-light-alert", "tap_action": {"action": "more-info"},
+                                               "origami_header": {"name": f"${{(n => n ? n + ' on' : states('{CAR_HEALTH}') === 'on' ? 'Health warning' : 'All clear')({JS_N_ON})}}",
+                                                                  "color": f"${{{JS_WARN_ON} ? 'var(--error-color)' : 'var(--green-color)'}}",
+                                                                  "name_color": f"${{{JS_WARN_ON} ? 'var(--error-color)' : ''}}"}}]),
+                   car_list([{"entity": e, "name": warn_name(e), "icon": "mdi:alert-circle-outline", "tap_action": {"action": "more-info"},
+                              "visibility": [{"condition": "state", "entity": e, "state": "on"}],
+                              "origami_tiles": {"state": "On", "color": "var(--error-color)", "state_color": "var(--error-color)"}} for e in WARN],
+                            visibility=[{"condition": "or", "conditions": [{"condition": "state", "entity": e, "state": "on"} for e in WARN]}])]
+    # maintenance: the next five items of the service schedule, most urgent first; 'est.' where the interval is assumed
+    item = lambda i: f"attr.items?.[{i}]"
+    ccards += [car_hdr("Maintenance", [{"entity": CAR_SVC, "name": "Last service", "show_name": True, "icon": "mdi:history", "tap_action": {"action": "more-info"},
+                                        "origami_header": {"name": "${attr.last_service ? 'Last ' + new Date(String(attr.last_service).split(' at ')[0] + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'Not loaded'}"}}]),
+               car_list([{"entity": CAR_SVC, "name": f"Service {i + 1}", "icon": "mdi:wrench-outline", "tap_action": {"action": "more-info"},
+                          "origami_tiles": {
+                              "name": f"${{{item(i)}?.name ?? '–'}}",
+                              "state": f"${{(x => !x ? '' : (x.miles_left < 0 || x.days_left < 0) ? 'Overdue' : [x.miles_left != null ? num(x.miles_left, 0) + ' mi' : '', "
+                                       f"x.days_left != null ? num(x.days_left, 0) + (x.days_left === 1 ? ' day' : ' days') : ''].filter((s) => s).join(' · ') + (x.assumed ? ' · est.' : ''))({item(i)})}}",
+                              "state_color": f"${{(x => !x ? '' : (x.miles_left < 0 || x.days_left < 0) ? 'var(--error-color)' : (x.miles_left != null && x.miles_left <= 500 || x.days_left != null && x.days_left <= 30) ? 'var(--heat-color)' : '')({item(i)})}}"}}
+                         for i in range(5)], origami_tiles={"layout": "list", "dividers": True})]   # two lines a row: long names fit a phone
+    car["cards"] = [{"type": "vertical-stack", "cards": ccards}]
+    # ways in: a tile in favorites (always there; first and red on a warning light or a low tyre) and a row in the favorites list
+    fav_tiles["sub_button"]["bottom"].append(
+        {"name": "Bluey", "icon": "mdi:car-side",
+         "origami_tiles": {"state": f"${{{JS_CAR_BAD} ? ({JS_WARN_ON} ? 'Warning light' : 'Tire pressure low') : "
+                                    f"(['unknown', 'unavailable'].includes(states('{CAR_SVC}')) ? num(states('{CAR['odometer']}'), 0) + ' mi' : "
+                                    # a tile shows ~9 letters: 'Rotate & inspect tires in 83 days' becomes 'Due 83 d' (the pop-up has the rest)
+                                    f"(m => m ? 'Due ' + m[1] + (m[2][0] === 'd' ? ' d' : ' mi') : states('{CAR_SVC}'))(states('{CAR_SVC}').match(/ in ([0-9][0-9,.]*) (days?|mi)/)))}}",
+                           "color": f"${{{JS_CAR_BAD} ? 'var(--error-color)' : {JS_SOON} ? 'var(--heat-color)' : 'var(--blue-color)'}}",
+                           "order": f"${{{JS_CAR_BAD} ? -3 : 11}}"},
+         "tap_action": nav("#popup_car")})
+    fl[4]["sub_button"]["bottom"].append({"name": "Bluey", "icon": "mdi:car-side", "tap_action": nav("#popup_car"),
+                                          "origami_tiles": {"state": f"${{num(states('{CAR['odometer']}'), 0)}} mi"}})
+else:
+    print("car: sensor.bluey_odometer missing, Bluey pop-up skipped")
+
 # --- navigation bar (Navbar Card): music, TV, lights, favorites, and the server in the menu's place
 SPK_JS = "[" + ", ".join(f"'{s}'" for s in SPEAKERS) + "]"
 nb_txt = up("dashboard/navigation-bar/card.yaml").replace("['media_player.living_room', 'media_player.bedroom', 'media_player.office']", SPK_JS)
@@ -768,7 +883,7 @@ if ZONES:
     climate_table = ct
 
 # ---------------------------------------------------------------- 5. the view
-popups = [room_popup(h, n, devs) for h, n, _, devs in ROOMS] + [music, tv, tvf, lights, srv] + ([net] if net else []) + [favl]
+popups = [room_popup(h, n, devs) for h, n, _, devs in ROOMS] + [music, tv, tvf, lights, srv] + ([net] if net else []) + ([car] if car else []) + [favl]
 first = ([menu] if menu else []) + [greeting, weather, fav_header, fav_tiles]
 view = {"title": "Home", "path": "home", "icon": "mdi:home", "type": "sections", "max_columns": 2, "dense_section_placement": True,
         "sections": [
@@ -784,6 +899,7 @@ missing = sorted(i for i in ids if i not in st and not i.startswith("script.") o
 missing = [m for m in missing if m.split(".")[1] not in ("turn_on", "turn_off", "toggle", "select_option", "select_source", "play_media", "volume_up",
            "volume_down", "media_play_pause", "media_stop", "press", "set_value", "media_next_track", "media_previous_track", "check_config",
            "restart", "backup_full", "create_automatic", "send_command", "volume_set", "volume_mute", "media_play", "join", "unjoin", "set_temperature")]
+missing = [m for m in missing if m not in OPTIONAL]   # e.g. the pushed service sensor, until its next push after a restart
 if missing: raise SystemExit(f"entities missing in HA: {missing}")
 
 # render every Jinja template once on the server before saving (JS ${ } templates are checked by the screenshots)
