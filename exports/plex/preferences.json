@@ -25,7 +25,7 @@
   "PlexOnlineToken": "<REDACTED>",
   "PlexOnlineUsername": "<REDACTED>",
   "ProcessedMachineIdentifier": "<REDACTED>",
-  "PubSubServer": "pubsub02.pop.dfw.plex.bz",
+  "PubSubServer": "pubsub00.pop.dfw.plex.bz",
   "PubSubServerRegion": "dfw",
   "PublishServerOnPlexOnlineKey": "<REDACTED>",
   "ScheduledLibraryUpdateInterval": "3600",
