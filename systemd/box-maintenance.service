@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly unattended updates (OS, Docker, containers, Home Assistant, Hermes) - docs/AUTO-UPDATE-PLAN.md
+After=network-online.target docker.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/box-maintenance run
+TimeoutStartSec=5h

@@ -7867,6 +7867,129 @@
       "auth_domain": null,
       "auth_method": null,
       "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Weekly unattended updates (box-maintenance: Sun 03:30, retries Mon-Wed). Down = the last run had problems, or no run in 8 days.",
+      "dns_last_result": null,
+      "dns_resolve_server": "1.1.1.1",
+      "dns_resolve_type": "A",
+      "docker_container": "",
+      "docker_host": null,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 78,
+      "ignore_tls": 0,
+      "interval": 691200,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 0,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "Weekly maintenance (box-maintenance)",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 30,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": "<REDACTED>",
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 3600,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "push",
+      "upside_down": 0,
+      "url": null,
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
       "basic_auth_pass": null,
       "basic_auth_user": null,
       "bearer_token": null,
@@ -9094,7 +9217,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 970,
+      "id": 1036,
       "monitor_id": 2,
       "send_url": 0,
       "weight": 1
@@ -9102,7 +9225,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 971,
+      "id": 1037,
       "monitor_id": 3,
       "send_url": 0,
       "weight": 2
@@ -9110,7 +9233,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 972,
+      "id": 1038,
       "monitor_id": 4,
       "send_url": 0,
       "weight": 3
@@ -9118,7 +9241,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 973,
+      "id": 1039,
       "monitor_id": 5,
       "send_url": 0,
       "weight": 4
@@ -9126,7 +9249,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 974,
+      "id": 1040,
       "monitor_id": 6,
       "send_url": 0,
       "weight": 5
@@ -9134,7 +9257,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 975,
+      "id": 1041,
       "monitor_id": 7,
       "send_url": 0,
       "weight": 6
@@ -9142,7 +9265,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 976,
+      "id": 1042,
       "monitor_id": 8,
       "send_url": 0,
       "weight": 7
@@ -9150,7 +9273,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 977,
+      "id": 1043,
       "monitor_id": 9,
       "send_url": 0,
       "weight": 8
@@ -9158,7 +9281,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 978,
+      "id": 1044,
       "monitor_id": 10,
       "send_url": 0,
       "weight": 9
@@ -9166,7 +9289,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 979,
+      "id": 1045,
       "monitor_id": 11,
       "send_url": 0,
       "weight": 10
@@ -9174,7 +9297,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 980,
+      "id": 1046,
       "monitor_id": 12,
       "send_url": 0,
       "weight": 11
@@ -9182,7 +9305,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 981,
+      "id": 1047,
       "monitor_id": 14,
       "send_url": 0,
       "weight": 1
@@ -9190,7 +9313,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 982,
+      "id": 1048,
       "monitor_id": 15,
       "send_url": 0,
       "weight": 2
@@ -9198,7 +9321,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 983,
+      "id": 1049,
       "monitor_id": 16,
       "send_url": 0,
       "weight": 3
@@ -9206,7 +9329,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 984,
+      "id": 1050,
       "monitor_id": 17,
       "send_url": 0,
       "weight": 4
@@ -9214,7 +9337,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 985,
+      "id": 1051,
       "monitor_id": 56,
       "send_url": 0,
       "weight": 5
@@ -9222,7 +9345,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 986,
+      "id": 1052,
       "monitor_id": 77,
       "send_url": 0,
       "weight": 6
@@ -9230,31 +9353,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1000,
-      "monitor_id": 61,
-      "send_url": 0,
-      "weight": 14
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 1001,
-      "monitor_id": 72,
-      "send_url": 0,
-      "weight": 15
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 1002,
-      "monitor_id": 73,
-      "send_url": 0,
-      "weight": 16
-    },
-    {
-      "custom_url": null,
-      "group_id": 68,
-      "id": 987,
+      "id": 1053,
       "monitor_id": 19,
       "send_url": 0,
       "weight": 1
@@ -9262,7 +9361,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 988,
+      "id": 1054,
       "monitor_id": 20,
       "send_url": 0,
       "weight": 2
@@ -9270,7 +9369,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 989,
+      "id": 1055,
       "monitor_id": 21,
       "send_url": 0,
       "weight": 3
@@ -9278,7 +9377,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 990,
+      "id": 1056,
       "monitor_id": 26,
       "send_url": 0,
       "weight": 4
@@ -9286,7 +9385,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 991,
+      "id": 1057,
       "monitor_id": 27,
       "send_url": 0,
       "weight": 5
@@ -9294,7 +9393,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 992,
+      "id": 1058,
       "monitor_id": 29,
       "send_url": 0,
       "weight": 6
@@ -9302,7 +9401,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 993,
+      "id": 1059,
       "monitor_id": 33,
       "send_url": 0,
       "weight": 7
@@ -9310,7 +9409,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 994,
+      "id": 1060,
       "monitor_id": 34,
       "send_url": 0,
       "weight": 8
@@ -9318,7 +9417,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 995,
+      "id": 1061,
       "monitor_id": 35,
       "send_url": 0,
       "weight": 9
@@ -9326,7 +9425,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 996,
+      "id": 1062,
       "monitor_id": 43,
       "send_url": 0,
       "weight": 10
@@ -9334,7 +9433,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 997,
+      "id": 1063,
       "monitor_id": 46,
       "send_url": 0,
       "weight": 11
@@ -9342,7 +9441,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 998,
+      "id": 1064,
       "monitor_id": 47,
       "send_url": 0,
       "weight": 12
@@ -9350,15 +9449,39 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 999,
+      "id": 1065,
       "monitor_id": 57,
       "send_url": 0,
       "weight": 13
     },
     {
       "custom_url": null,
+      "group_id": 68,
+      "id": 1066,
+      "monitor_id": 61,
+      "send_url": 0,
+      "weight": 14
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 1067,
+      "monitor_id": 72,
+      "send_url": 0,
+      "weight": 15
+    },
+    {
+      "custom_url": null,
+      "group_id": 68,
+      "id": 1068,
+      "monitor_id": 73,
+      "send_url": 0,
+      "weight": 16
+    },
+    {
+      "custom_url": null,
       "group_id": 69,
-      "id": 1003,
+      "id": 1069,
       "monitor_id": 36,
       "send_url": 0,
       "weight": 1
@@ -9366,7 +9489,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1004,
+      "id": 1070,
       "monitor_id": 37,
       "send_url": 0,
       "weight": 2
@@ -9374,7 +9497,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1005,
+      "id": 1071,
       "monitor_id": 38,
       "send_url": 0,
       "weight": 3
@@ -9382,7 +9505,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1006,
+      "id": 1072,
       "monitor_id": 39,
       "send_url": 0,
       "weight": 4
@@ -9390,7 +9513,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1007,
+      "id": 1073,
       "monitor_id": 40,
       "send_url": 0,
       "weight": 5
@@ -9398,7 +9521,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1008,
+      "id": 1074,
       "monitor_id": 41,
       "send_url": 0,
       "weight": 6
@@ -9406,7 +9529,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1009,
+      "id": 1075,
       "monitor_id": 44,
       "send_url": 0,
       "weight": 7
@@ -9414,7 +9537,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1010,
+      "id": 1076,
       "monitor_id": 45,
       "send_url": 0,
       "weight": 8
@@ -9422,7 +9545,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1011,
+      "id": 1077,
       "monitor_id": 48,
       "send_url": 0,
       "weight": 9
@@ -9430,7 +9553,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1012,
+      "id": 1078,
       "monitor_id": 49,
       "send_url": 0,
       "weight": 10
@@ -9438,7 +9561,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1013,
+      "id": 1079,
       "monitor_id": 50,
       "send_url": 0,
       "weight": 11
@@ -9446,15 +9569,23 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1014,
+      "id": 1080,
       "monitor_id": 62,
       "send_url": 0,
       "weight": 12
     },
     {
       "custom_url": null,
+      "group_id": 69,
+      "id": 1081,
+      "monitor_id": 78,
+      "send_url": 0,
+      "weight": 13
+    },
+    {
+      "custom_url": null,
       "group_id": 70,
-      "id": 1015,
+      "id": 1082,
       "monitor_id": 23,
       "send_url": 0,
       "weight": 1
@@ -9462,7 +9593,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1016,
+      "id": 1083,
       "monitor_id": 24,
       "send_url": 0,
       "weight": 2
@@ -9470,7 +9601,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1017,
+      "id": 1084,
       "monitor_id": 25,
       "send_url": 0,
       "weight": 3
@@ -9478,7 +9609,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1018,
+      "id": 1085,
       "monitor_id": 28,
       "send_url": 0,
       "weight": 4
@@ -9486,7 +9617,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1019,
+      "id": 1086,
       "monitor_id": 51,
       "send_url": 0,
       "weight": 5
@@ -9494,7 +9625,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1020,
+      "id": 1087,
       "monitor_id": 52,
       "send_url": 0,
       "weight": 6
@@ -9502,7 +9633,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1021,
+      "id": 1088,
       "monitor_id": 53,
       "send_url": 0,
       "weight": 7
@@ -9510,7 +9641,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1022,
+      "id": 1089,
       "monitor_id": 54,
       "send_url": 0,
       "weight": 8
@@ -9518,7 +9649,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1023,
+      "id": 1090,
       "monitor_id": 58,
       "send_url": 0,
       "weight": 9
@@ -9526,7 +9657,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1024,
+      "id": 1091,
       "monitor_id": 59,
       "send_url": 0,
       "weight": 10
@@ -9534,7 +9665,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1025,
+      "id": 1092,
       "monitor_id": 60,
       "send_url": 0,
       "weight": 11
@@ -9542,7 +9673,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1026,
+      "id": 1093,
       "monitor_id": 63,
       "send_url": 0,
       "weight": 12
@@ -9550,7 +9681,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1027,
+      "id": 1094,
       "monitor_id": 64,
       "send_url": 0,
       "weight": 13
@@ -9558,7 +9689,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1028,
+      "id": 1095,
       "monitor_id": 65,
       "send_url": 0,
       "weight": 14
@@ -9566,7 +9697,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1029,
+      "id": 1096,
       "monitor_id": 67,
       "send_url": 0,
       "weight": 1
@@ -9574,7 +9705,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1030,
+      "id": 1097,
       "monitor_id": 68,
       "send_url": 0,
       "weight": 2
@@ -9582,7 +9713,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1031,
+      "id": 1098,
       "monitor_id": 69,
       "send_url": 0,
       "weight": 3
@@ -9590,7 +9721,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1032,
+      "id": 1099,
       "monitor_id": 70,
       "send_url": 0,
       "weight": 4
@@ -9598,7 +9729,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1033,
+      "id": 1100,
       "monitor_id": 71,
       "send_url": 0,
       "weight": 5
@@ -9606,7 +9737,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1034,
+      "id": 1101,
       "monitor_id": 75,
       "send_url": 0,
       "weight": 1
@@ -9614,7 +9745,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1035,
+      "id": 1102,
       "monitor_id": 76,
       "send_url": 0,
       "weight": 2
@@ -10194,6 +10325,26 @@
       "notification_id": 1
     },
     {
+      "id": 110,
+      "monitor_id": 36,
+      "notification_id": 1
+    },
+    {
+      "id": 111,
+      "monitor_id": 37,
+      "notification_id": 1
+    },
+    {
+      "id": 112,
+      "monitor_id": 38,
+      "notification_id": 1
+    },
+    {
+      "id": 113,
+      "monitor_id": 78,
+      "notification_id": 1
+    },
+    {
       "id": 12,
       "monitor_id": 12,
       "notification_id": 1
@@ -10291,21 +10442,6 @@
     {
       "id": 35,
       "monitor_id": 35,
-      "notification_id": 1
-    },
-    {
-      "id": 36,
-      "monitor_id": 36,
-      "notification_id": 1
-    },
-    {
-      "id": 37,
-      "monitor_id": 37,
-      "notification_id": 1
-    },
-    {
-      "id": 38,
-      "monitor_id": 38,
       "notification_id": 1
     },
     {

@@ -20,7 +20,7 @@ done
 cp_if /opt/media/dockge/compose.yaml dockge/compose.yaml
 
 # --- host scripts (text only) ---
-for f in media-config-backup migrate-round1-guard migrate-round1-v2 migrate-round2 migration-status tdarr-status tdarr-pilot-copy tdarr-pilot-report tdarr-swap selftest-status host-health-push mount-push safekeep-copy spin-test usb-watchdog snapraid-nightly ha-ws wd-format-batch wd-format-when-passed kuma-mounts migrate-round3 round3-start tdarr-workers docker-update-all dash-status eng-status reboot-after-round3 migrate-round4 round4-start backup-to-wd migrate-round5 round5-start kuma-maint update-digest ntfs-format-batch tdarr-pool-switch cpu-power-cap pcbackup-scratch-delete redownload-verify crypto-status beszel-check box-shutdown; do
+for f in media-config-backup migrate-round1-guard migrate-round1-v2 migrate-round2 migration-status tdarr-status tdarr-pilot-copy tdarr-pilot-report tdarr-swap selftest-status host-health-push mount-push safekeep-copy spin-test usb-watchdog snapraid-nightly ha-ws wd-format-batch wd-format-when-passed kuma-mounts migrate-round3 round3-start tdarr-workers docker-update-all dash-status eng-status reboot-after-round3 migrate-round4 round4-start backup-to-wd migrate-round5 round5-start kuma-maint update-digest ntfs-format-batch tdarr-pool-switch cpu-power-cap pcbackup-scratch-delete redownload-verify crypto-status beszel-check box-shutdown box-reboot box-maintenance image-age-gate ha-auto-update; do
   [ -f /usr/local/sbin/$f ] || continue
   ext=.sh; head -1 /usr/local/sbin/$f | grep -q python && ext=.py
   cp_if /usr/local/sbin/$f scripts-reference/$f$ext
@@ -30,7 +30,7 @@ done
 for u in media-config-backup.service media-config-backup.timer migration-status.service migration-status.timer \
          tdarr-status.service tdarr-status.timer tdarr-swap.service tdarr-swap.timer selftest-status.service selftest-status.timer host-health-push.service host-health-push.timer \
          mount-push.service mount-push.timer usb-watchdog.service wifi-powersave-off.service \
-         snapraid-nightly.service snapraid-nightly.timer wd-format-when-passed.service wd-format-when-passed.timer \n         dash-status.service dash-status.timer eng-status.service eng-status.timer round4-after-reboot.service backup-to-wd.service backup-to-wd.timer kuma-maint-check.service kuma-maint-check.timer update-digest.service update-digest.timer tdarr-pool-switch.service tdarr-pool-switch.timer cpu-power-cap.service crypto-status.service crypto-status.timer; do cp_if /etc/systemd/system/$u systemd/$u; done
+         snapraid-nightly.service snapraid-nightly.timer wd-format-when-passed.service wd-format-when-passed.timer \n         dash-status.service dash-status.timer eng-status.service eng-status.timer round4-after-reboot.service backup-to-wd.service backup-to-wd.timer kuma-maint-check.service kuma-maint-check.timer update-digest.service update-digest.timer tdarr-pool-switch.service tdarr-pool-switch.timer cpu-power-cap.service crypto-status.service crypto-status.timer box-maintenance.service box-maintenance.timer box-maintenance-post.service; do cp_if /etc/systemd/system/$u systemd/$u; done
 for f in /usr/local/share/media-server/*.js; do cp_if "$f" "scripts-reference/share/$(basename "$f")"; done
 cp_if /opt/media/config/diun/record-update.sh scripts-reference/diun-record-update.sh
 for f in /etc/systemd/system/docker.service.d/*.conf; do cp_if "$f" "systemd/docker.service.d/$(basename "$f")"; done
@@ -38,6 +38,7 @@ for f in /etc/systemd/system/systemd-networkd-wait-online.service.d/*.conf; do c
 
 # --- host config ---
 cp_if /etc/fstab host/fstab
+cp_if /etc/apt/apt.conf.d/52unattended-upgrades-local host/apt/52unattended-upgrades-local
 cp_if /etc/snapraid.conf host/snapraid.conf
 # baseline byte counts are volatile and can collide with numeric values on the secret-scan list: drop them
 python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); [r.pop("baseline",None) for r in c.values() if isinstance(r,dict)]; print(json.dumps(c,ensure_ascii=False,indent=1))' /etc/media-server/migration-rounds.json > "$S/host/migration-rounds.json" 2>/dev/null || true
