@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-12-07
 
+- 2026-12-10: Hermes Agent update v0.23.4 -> stable v1.0.0 (`hermes update --yes --backup`, detached unit `hermes-update-20261210`, log ~/.hermes/logs/hermes-update-20261210.log); one-shot cron be6684b64701 reports the post-update check.
 - 2026-12-09: Fixed `box-shutdown`: it passed a bare `hassio.host_shutdown` to `ha-ws` (needs JSON), so HA was hard-powered-off on Nov 28 and Dec 9. Now sends a proper `call_service` hassio/host_shutdown, waits up to 5 min for `shut off`, then ACPI, then logs a WARN and `virsh destroy` as last resort. Backup: `box-shutdown.bak-20261209`; script now mirrored via box-collect. Also removed the stuck Tdarr encode `Show 28/13 - Fast & Furious.mp4` from scratch output (original is `.m4v`, so tdarr-swap skipped it every run; original untouched).
 - 2026-12-09: Back up after storm shutdown (booted 22:13). All 9 data disks + backup + scratch mounted, mergerfs /data 66T OK, all containers up, 73/73 Uptime Kuma monitors up, HA 2026.12.0 running. Tdarr restored (`tdarr-workers set 2 0`). Re-ran update-digest (boot catch-up failed: DNS not ready yet).
 - 2026-12-09: Storm (high winds, power surges): Tdarr queue paused (`tdarr-workers set 0 0`); one-shot unit `wait-then-shutdown` waits for the 2 running encodes + any tdarr-swap run (45 min cap), then runs `box-shutdown` (HAOS clean shutdown, poweroff). Workers stay 0 after boot; restore with `sudo tdarr-workers set 2 0`.
