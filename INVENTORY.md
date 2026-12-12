@@ -65,9 +65,9 @@ mount-push.timer
 ## Host packages
 
 ```
-docker-ce 5:29.9.3-1~ubuntu.26.04~resolute
-docker-compose-plugin 5.7.1-1~ubuntu.26.04~resolute
-tailscale 1.104.7
+docker-ce 5:29.10.2-1~ubuntu.26.04~resolute
+docker-compose-plugin 5.8.1-1~ubuntu.26.04~resolute
+tailscale 1.106.5
 mergerfs 2.40.2-5build1
 snapraid not installed
 smartmontools 7.5-2

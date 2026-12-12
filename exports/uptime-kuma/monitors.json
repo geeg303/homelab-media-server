@@ -68,7 +68,7 @@
   ],
   "maintenance": [
     {
-      "active": 1,
+      "active": 0,
       "cron": "",
       "days_of_month": [],
       "description": "Turned on by box scripts around planned reboots and container updates, with an expiry; turned off automatically.",
@@ -4309,7 +4309,7 @@
       "database_connection_string": null,
       "database_query": null,
       "description": "Resolves one.one.one.one via 1.1.1.1; down with Router up = ISP/WAN outage",
-      "dns_last_result": "Records: 1.0.0.1 | 1.1.1.1",
+      "dns_last_result": "Records: 1.1.1.1 | 1.0.0.1",
       "dns_resolve_server": "1.1.1.1",
       "dns_resolve_type": "A",
       "docker_container": "",
@@ -9893,372 +9893,372 @@
       "monitor_id": 77
     },
     {
-      "id": 1422,
+      "id": 1570,
       "maintenance_id": 3,
       "monitor_id": 1
     },
     {
-      "id": 1423,
+      "id": 1571,
       "maintenance_id": 3,
       "monitor_id": 2
     },
     {
-      "id": 1424,
+      "id": 1572,
       "maintenance_id": 3,
       "monitor_id": 3
     },
     {
-      "id": 1425,
+      "id": 1573,
       "maintenance_id": 3,
       "monitor_id": 4
     },
     {
-      "id": 1426,
+      "id": 1574,
       "maintenance_id": 3,
       "monitor_id": 5
     },
     {
-      "id": 1427,
+      "id": 1575,
       "maintenance_id": 3,
       "monitor_id": 6
     },
     {
-      "id": 1428,
+      "id": 1576,
       "maintenance_id": 3,
       "monitor_id": 7
     },
     {
-      "id": 1429,
+      "id": 1577,
       "maintenance_id": 3,
       "monitor_id": 8
     },
     {
-      "id": 1430,
+      "id": 1578,
       "maintenance_id": 3,
       "monitor_id": 9
     },
     {
-      "id": 1431,
+      "id": 1579,
       "maintenance_id": 3,
       "monitor_id": 10
     },
     {
-      "id": 1432,
+      "id": 1580,
       "maintenance_id": 3,
       "monitor_id": 11
     },
     {
-      "id": 1433,
+      "id": 1581,
       "maintenance_id": 3,
       "monitor_id": 12
     },
     {
-      "id": 1434,
+      "id": 1582,
       "maintenance_id": 3,
       "monitor_id": 13
     },
     {
-      "id": 1435,
+      "id": 1583,
       "maintenance_id": 3,
       "monitor_id": 14
     },
     {
-      "id": 1436,
+      "id": 1584,
       "maintenance_id": 3,
       "monitor_id": 15
     },
     {
-      "id": 1437,
+      "id": 1585,
       "maintenance_id": 3,
       "monitor_id": 16
     },
     {
-      "id": 1438,
+      "id": 1586,
       "maintenance_id": 3,
       "monitor_id": 17
     },
     {
-      "id": 1439,
+      "id": 1587,
       "maintenance_id": 3,
       "monitor_id": 18
     },
     {
-      "id": 1440,
+      "id": 1588,
       "maintenance_id": 3,
       "monitor_id": 19
     },
     {
-      "id": 1441,
+      "id": 1589,
       "maintenance_id": 3,
       "monitor_id": 20
     },
     {
-      "id": 1442,
+      "id": 1590,
       "maintenance_id": 3,
       "monitor_id": 21
     },
     {
-      "id": 1443,
+      "id": 1591,
       "maintenance_id": 3,
       "monitor_id": 22
     },
     {
-      "id": 1444,
+      "id": 1592,
       "maintenance_id": 3,
       "monitor_id": 23
     },
     {
-      "id": 1445,
+      "id": 1593,
       "maintenance_id": 3,
       "monitor_id": 24
     },
     {
-      "id": 1446,
+      "id": 1594,
       "maintenance_id": 3,
       "monitor_id": 25
     },
     {
-      "id": 1447,
+      "id": 1595,
       "maintenance_id": 3,
       "monitor_id": 26
     },
     {
-      "id": 1448,
+      "id": 1596,
       "maintenance_id": 3,
       "monitor_id": 27
     },
     {
-      "id": 1449,
+      "id": 1597,
       "maintenance_id": 3,
       "monitor_id": 28
     },
     {
-      "id": 1450,
+      "id": 1598,
       "maintenance_id": 3,
       "monitor_id": 29
     },
     {
-      "id": 1451,
+      "id": 1599,
       "maintenance_id": 3,
       "monitor_id": 30
     },
     {
-      "id": 1452,
+      "id": 1600,
       "maintenance_id": 3,
       "monitor_id": 33
     },
     {
-      "id": 1453,
+      "id": 1601,
       "maintenance_id": 3,
       "monitor_id": 34
     },
     {
-      "id": 1454,
+      "id": 1602,
       "maintenance_id": 3,
       "monitor_id": 35
     },
     {
-      "id": 1455,
+      "id": 1603,
       "maintenance_id": 3,
       "monitor_id": 36
     },
     {
-      "id": 1456,
+      "id": 1604,
       "maintenance_id": 3,
       "monitor_id": 37
     },
     {
-      "id": 1457,
+      "id": 1605,
       "maintenance_id": 3,
       "monitor_id": 38
     },
     {
-      "id": 1458,
+      "id": 1606,
       "maintenance_id": 3,
       "monitor_id": 39
     },
     {
-      "id": 1459,
+      "id": 1607,
       "maintenance_id": 3,
       "monitor_id": 40
     },
     {
-      "id": 1460,
+      "id": 1608,
       "maintenance_id": 3,
       "monitor_id": 41
     },
     {
-      "id": 1461,
+      "id": 1609,
       "maintenance_id": 3,
       "monitor_id": 43
     },
     {
-      "id": 1462,
+      "id": 1610,
       "maintenance_id": 3,
       "monitor_id": 44
     },
     {
-      "id": 1463,
+      "id": 1611,
       "maintenance_id": 3,
       "monitor_id": 45
     },
     {
-      "id": 1464,
+      "id": 1612,
       "maintenance_id": 3,
       "monitor_id": 46
     },
     {
-      "id": 1465,
+      "id": 1613,
       "maintenance_id": 3,
       "monitor_id": 47
     },
     {
-      "id": 1466,
+      "id": 1614,
       "maintenance_id": 3,
       "monitor_id": 48
     },
     {
-      "id": 1467,
+      "id": 1615,
       "maintenance_id": 3,
       "monitor_id": 49
     },
     {
-      "id": 1468,
+      "id": 1616,
       "maintenance_id": 3,
       "monitor_id": 50
     },
     {
-      "id": 1469,
+      "id": 1617,
       "maintenance_id": 3,
       "monitor_id": 51
     },
     {
-      "id": 1470,
+      "id": 1618,
       "maintenance_id": 3,
       "monitor_id": 52
     },
     {
-      "id": 1471,
+      "id": 1619,
       "maintenance_id": 3,
       "monitor_id": 53
     },
     {
-      "id": 1472,
+      "id": 1620,
       "maintenance_id": 3,
       "monitor_id": 54
     },
     {
-      "id": 1473,
+      "id": 1621,
       "maintenance_id": 3,
       "monitor_id": 56
     },
     {
-      "id": 1474,
+      "id": 1622,
       "maintenance_id": 3,
       "monitor_id": 57
     },
     {
-      "id": 1475,
+      "id": 1623,
       "maintenance_id": 3,
       "monitor_id": 58
     },
     {
-      "id": 1476,
+      "id": 1624,
       "maintenance_id": 3,
       "monitor_id": 59
     },
     {
-      "id": 1477,
+      "id": 1625,
       "maintenance_id": 3,
       "monitor_id": 60
     },
     {
-      "id": 1478,
+      "id": 1626,
       "maintenance_id": 3,
       "monitor_id": 61
     },
     {
-      "id": 1479,
+      "id": 1627,
       "maintenance_id": 3,
       "monitor_id": 62
     },
     {
-      "id": 1480,
+      "id": 1628,
       "maintenance_id": 3,
       "monitor_id": 63
     },
     {
-      "id": 1481,
+      "id": 1629,
       "maintenance_id": 3,
       "monitor_id": 64
     },
     {
-      "id": 1482,
+      "id": 1630,
       "maintenance_id": 3,
       "monitor_id": 65
     },
     {
-      "id": 1483,
+      "id": 1631,
       "maintenance_id": 3,
       "monitor_id": 66
     },
     {
-      "id": 1484,
+      "id": 1632,
       "maintenance_id": 3,
       "monitor_id": 67
     },
     {
-      "id": 1485,
+      "id": 1633,
       "maintenance_id": 3,
       "monitor_id": 68
     },
     {
-      "id": 1486,
+      "id": 1634,
       "maintenance_id": 3,
       "monitor_id": 69
     },
     {
-      "id": 1487,
+      "id": 1635,
       "maintenance_id": 3,
       "monitor_id": 70
     },
     {
-      "id": 1488,
+      "id": 1636,
       "maintenance_id": 3,
       "monitor_id": 71
     },
     {
-      "id": 1489,
+      "id": 1637,
       "maintenance_id": 3,
       "monitor_id": 72
     },
     {
-      "id": 1490,
+      "id": 1638,
       "maintenance_id": 3,
       "monitor_id": 73
     },
     {
-      "id": 1491,
+      "id": 1639,
       "maintenance_id": 3,
       "monitor_id": 74
     },
     {
-      "id": 1492,
+      "id": 1640,
       "maintenance_id": 3,
       "monitor_id": 75
     },
     {
-      "id": 1493,
+      "id": 1641,
       "maintenance_id": 3,
       "monitor_id": 76
     },
     {
-      "id": 1494,
+      "id": 1642,
       "maintenance_id": 3,
       "monitor_id": 77
     },
     {
-      "id": 1495,
+      "id": 1643,
       "maintenance_id": 3,
       "monitor_id": 78
     }

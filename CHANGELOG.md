@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-12-07
 
+- 2026-12-12: Manual container updates per the DIUN review (user: "update them all", so the 48 h cooling-off was skipped): free-games-claimer 2.12.39 -> 2.12.46, Hindsight 1.3.1 -> 1.3.2, alpine/socat (shop-browser-cdp) rebuilt base; chromium already current. Pull + up -d per stack under Kuma maintenance, all healthy, 0 monitors down, old images pruned (8.4 GB). Old image IDs: /var/log/media-server/rollback-manual-20261212.txt.
 - 2026-12-10: First box-maintenance run started manually at 21:11 (user: "do a run now and update everything"); result check cron 89e73c1a0a34 (~22:51). Stamp means the next automatic window is Sun Dec 20.
 - 2026-12-10: Auto-updates (docs/AUTO-UPDATE-PLAN.md, approved): `box-maintenance` weekly window Sun 03:30 (OS incl. Docker Engine, containers via docker-update-all v3 with 48 h cooling-off + auto-rollback + shop-browser stack, HA via `ha-auto-update`, reboot via new `box-reboot` when required, ntfy summary, Hermes update last); unattended-upgrades now also -updates + Tailscale; Kuma push monitor 'Weekly maintenance' (+ rotated 3 host-health push tokens shown in a tool result); Hermes plugin auto-update on; NetScaler bulletin watch cron; AI-eval folder + test API key deleted.
 - 2026-12-10: Hermes Agent update v0.23.4 -> stable v1.0.0 (`hermes update --yes --backup`, detached unit `hermes-update-20261210`, log ~/.hermes/logs/hermes-update-20261210.log); one-shot cron be6684b64701 reports the post-update check.
