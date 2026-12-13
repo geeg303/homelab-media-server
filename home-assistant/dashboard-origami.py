@@ -256,6 +256,7 @@ print("climate:", [(z["name"], z["climate"], z["temp"], z["hum"]) for z in ZONES
 # ---------------------------------------------------------------- 4. cards
 OPEN_MUSIC = lambda spk: act("script.open_music", data={"speaker": spk, "dropdown": "input_select.selected_speaker", "pop_up": "input_boolean.music_pop_up"})
 TV_B, RM_B, TV_F = "media_player.basement_ag_tv", "remote.basement_ag_tv", "media_player.family_room_tv"
+FTV, RM_FTV = "media_player.fire_tv", "remote.fire_tv"   # Fire TV Stick 4K on the Basement TV (Android TV integration over ADB)
 DISPLAY, LIGHT = "media_player.bathroom_display", "light.ring_light"
 SAB = "sensor.192_168_1_242_"
 KUMA_GROUPS = [("sensor.media_apps_status", "Apps", "mdi:apps"), ("sensor.infrastructure_status", "Network", "mdi:router-wireless"),
@@ -291,7 +292,7 @@ for spk in SPEAKERS + [DISPLAY]:
                   "origami_tiles": {"color": "var(--state-media_player-active-color)", "image": "${attr.entity_picture}"},
                   "visibility": [{"condition": "state", "entity": spk, "state": "playing"}],
                   "tap_action": OPEN_MUSIC(spk) if spk in SPEAKERS else {"action": "more-info"}, "hold_action": {"action": "more-info"}})
-for tv, name, h in ((TV_B, "Basement", "#popup_tv"), (TV_F, "Family", "#popup_tv_family_room")):
+for tv, name, h in ((TV_B, "Basement", "#popup_tv"), (TV_F, "Family", "#popup_tv_family_room")) + (((FTV, "Fire TV", "#popup_firetv"),) if have(FTV) else ()):
     # a tile's name fits about six letters, so the room goes in the state line
     tiles.append({"name": "TV", "entity": tv, "icon": "mdi:television", "origami_tiles": {"state": name},
                   "visibility": [{"condition": "state", "entity": tv, "state_not": ["off", "standby", "idle", "unavailable", "unknown"]}],
@@ -322,7 +323,7 @@ ROOMS = [  # hash, name, icon, [(kind, entity, label)]   kind: speaker | display
     ("#popup_living_room", "Living Room", "mdi:sofa", [("speaker", "media_player.living_room_living_room", "Sonos Beam")]),
     ("#popup_family_room", "Family Room", "mdi:television", [("tv", TV_F, "Family Room TV")]),
     ("#popup_main_bedroom", "Main Bedroom", "mdi:bed-king", [("speaker", "media_player.main_bedroom_main_bedroom", "Sonos Ray")]),
-    ("#popup_basement", "Basement", "mdi:stairs-down", [("tv_novol", TV_B, "Basement TV"), ("light", LIGHT, "Ring Light")]),
+    ("#popup_basement", "Basement", "mdi:stairs-down", [("tv_novol", TV_B, "Basement TV"), ("firetv", FTV, "Fire TV"), ("light", LIGHT, "Ring Light")]),
     ("#popup_bathroom", "Bathroom", "mdi:shower", [("display", DISPLAY, "Nest Hub Max")]),
     ("#popup_speakers", "More speakers", "mdi:speaker-multiple", [("speaker", "media_player.five_five", "Sonos Five"), ("speaker", "media_player.sonos_roam", "Sonos Roam")]),
 ]
@@ -336,7 +337,7 @@ for z in ZONES:     # a thermostat or room sensor joins the room of the same nam
         ROOMS.append(r)
     if r[0] not in ROOM_CLIMATE: ROOM_CLIMATE[r[0]] = z
 ROOMS = [r for r in ROOMS if r[3] or r[0] in ROOM_CLIMATE]
-KIND_ICON = {"speaker": "mdi:speaker", "display": "mdi:speaker", "tv": "mdi:television", "tv_novol": "mdi:television", "light": "mdi:lightbulb"}
+KIND_ICON = {"speaker": "mdi:speaker", "display": "mdi:speaker", "tv": "mdi:television", "tv_novol": "mdi:television", "firetv": "mdi:television-play", "light": "mdi:lightbulb"}
 rooms_header = yaml.safe_load(up("dashboard/rooms/header.yaml"))
 PLAYERS = [d[1] for _, _, _, devs in ROOMS for d in devs if d[0] != "light"]
 JS_PLAYING = "[" + ", ".join(f"'{p}'" for p in PLAYERS) + "].filter((id) => states(id) === 'playing').length"
@@ -428,9 +429,10 @@ def room_popup(h, name, devs):
         elif kind == "display": blocks.append(speaker_block(e, label, False))
         elif kind == "tv": blocks.append(tv_block(e, label, "#popup_tv_family_room", True))
         elif kind == "tv_novol": blocks.append(tv_block(e, label, "#popup_tv", False))
+        elif kind == "firetv": blocks.append(tv_block(e, label, "#popup_firetv", False))
         elif kind == "light": blocks.append(light_block(e, label))
     if h in ROOM_CLIMATE: blocks.append(climate_block(ROOM_CLIMATE[h]))   # the thermostat keeps its setting at Everything off
-    off = [e for kind, e, _ in devs if kind in ("light", "tv", "tv_novol")]   # speakers left out, as the README says
+    off = [e for kind, e, _ in devs if kind in ("light", "tv", "tv_novol", "firetv")]   # speakers left out, as the README says
     if off:
         o = copy.deepcopy(OFF_TPL); o["sub_button"]["bottom"][0]["tap_action"]["target"]["entity_id"] = off
         blocks.append(o)
@@ -477,6 +479,39 @@ APPS = [("Netflix", "com.netflix.ninja"), ("YouTube", "com.google.android.youtub
         ("Prime Video", "com.amazon.amazonvideo.livingroom"), ("Disney+", "com.disney.disneyplus"), ("Spotify", "com.spotify.tv.android")]
 stk[2]["sub_button"]["bottom"] = [{"name": n, "show_name": True, "tap_action": act("media_player.play_media", TV_B, {"media_content_type": "app", "media_content_id": a})} for n, a in APPS]
 stk[2]["origami_button"]["active"] = "${(a => " + " : ".join(f"a === '{a}' ? '{n}'" for n, a in APPS) + f" : '')(hass.states['{TV_B}']?.attributes?.app_id)}}"
+
+# --- TV pop-up: Fire TV Stick 4K on the Basement TV (Android TV integration over ADB). Its remote takes python-androidtv key
+# names (UP/DOWN/LEFT/RIGHT/CENTER/BACK/HOME/MUTE, not the Android TV Remote DPAD_* names); apps open by package via select_source.
+# Volume steps go over HDMI-CEC to the TV, so there is no volume level: show-83 button plays/pauses instead.
+ftv = None
+if have(FTV):
+    ftv = upy("dashboard/tv/pop-up.yaml", {"media_player.living_room_tv_cast": FTV, "media_player.living_room_tv": FTV,
+                                           "media_player.living_room": FTV, "remote.living_room_tv": RM_FTV})
+    ftv.update(hash="#popup_firetv", name="Fire TV")
+    ftv.pop("origami_popup", None)
+    fts = ftv["cards"][0]["cards"]
+    fc = fts[0]; fc["name"] = "Fire TV"; fc["origami_media"].pop("players", None)
+    fc["sub_button"].pop("bottom", None); fc["rows"] = 1.375
+    fc["sub_button"]["main"][0]["tap_action"] = act("media_player.toggle", FTV)
+    frw = fts[1]["sub_button"]["bottom"]
+    frw[0] = {"name": "Playback", "group": [
+        {"name": "Rewind", "icon": "mdi:rewind", "tap_action": act("remote.send_command", RM_FTV, {"command": "REWIND"})},
+        {"name": "Fast-forward", "icon": "mdi:fast-forward", "tap_action": act("remote.send_command", RM_FTV, {"command": "FAST_FORWARD"})}]}
+    fq, _, fl = frw[1]["group"]
+    for b, svc in ((fq, "media_player.volume_down"), (fl, "media_player.volume_up")):
+        b["tap_action"] = act(svc, FTV); b.pop("double_tap_action", None); b.pop("hold_action", None)
+    frw[1]["group"] = [fq, {"name": "Play/Pause", "icon": "mdi:play-pause", "tap_action": act("media_player.media_play_pause", FTV),
+                            "hold_action": act("remote.send_command", RM_FTV, {"command": "MUTE"})}, fl]
+    FAPPS = [("Halcyon", "video.halcyon.tv"), ("Plex", "com.plexapp.android"), ("YouTube TV", "com.amazon.firetv.youtube.tv"),
+             ("YouTube", "com.amazon.firetv.youtube"), ("Disney+", "com.disney.disneyplus"), ("Hulu", "com.hulu.plus"),
+             ("Max", "com.hbo.hbonow"), ("Peacock", "com.peacock.peacockfiretv"), ("Apple TV", "com.apple.atve.amazon.appletv"),
+             ("Tubi", "com.tubitv.ott")]
+    fts[2]["sub_button"]["bottom"] = [{"name": n, "show_name": True, "tap_action": act("media_player.select_source", FTV, {"source": a})} for n, a in FAPPS]
+    fts[2]["origami_button"]["active"] = "${(a => " + " : ".join(f"a === '{a}' ? '{n}'" for n, a in FAPPS) + f" : '')(hass.states['{FTV}']?.attributes?.app_id)}}"
+    KEYMAP = {"DPAD_UP": "UP", "DPAD_DOWN": "DOWN", "DPAD_LEFT": "LEFT", "DPAD_RIGHT": "RIGHT", "DPAD_CENTER": "CENTER"}
+    for b in fts[3]["sub_button"]["bottom"]:
+        d = b["tap_action"].get("data", {})
+        d["command"] = KEYMAP.get(d.get("command"), d.get("command"))
 
 # --- TV pop-up: Family Room TV (Google Cast): what's cast, its volume and play/pause, no remote
 tvf = upy("dashboard/tv/pop-up.yaml", {"media_player.living_room_tv_cast": TV_F, "media_player.living_room_tv": TV_F, "media_player.living_room": TV_F})
@@ -883,7 +918,7 @@ if ZONES:
     climate_table = ct
 
 # ---------------------------------------------------------------- 5. the view
-popups = [room_popup(h, n, devs) for h, n, _, devs in ROOMS] + [music, tv, tvf, lights, srv] + ([net] if net else []) + ([car] if car else []) + [favl]
+popups = [room_popup(h, n, devs) for h, n, _, devs in ROOMS] + [music, tv, tvf, lights, srv] + ([ftv] if ftv else []) + ([net] if net else []) + ([car] if car else []) + [favl]
 first = ([menu] if menu else []) + [greeting, weather, fav_header, fav_tiles]
 view = {"title": "Home", "path": "home", "icon": "mdi:home", "type": "sections", "max_columns": 2, "dense_section_placement": True,
         "sections": [
