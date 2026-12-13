@@ -17,6 +17,9 @@ services:
       - "44"    # video
     environment:
       REMOTE_PLAY_SEED: /data/remote-play-seed.json
+      # v0.19.2+ locks /__remote, /__play, /__feedback to loopback; the Fire TV app needs /__remote over the LAN.
+      # Safe here only because the store is private (LAN + tailnet, no port forward). Never expose 1420 publicly.
+      HALCYON_TRUSTED_NETWORK_CONTROLS: "1"
       TZ: Region/City
     volumes:
       - /opt/media/config/halcyon/data:/data
