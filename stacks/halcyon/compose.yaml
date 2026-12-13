@@ -1,0 +1,31 @@
+# Halcyon Video (Dec 12, user): Plex library as a walkable 90s video store. https://github.com/halcyon-video/halcyon-video
+# Host network + /dev/dri are what Remote Play needs (the Fire TV app is a thin viewer; the box renders the 3D store
+# in headless Chromium on the Intel iGPU and streams it over WebRTC). LAN only: no router port forwards.
+# Ports on the host: 1420/tcp (web), 3478/udp + 49200-49260/udp (WebRTC/TURN).
+# Fire TV APK served from user-assets: http://192.0.2.242:1420/user-assets/halcyon-tv.apk
+services:
+  halcyon:
+    image: ghcr.io/halcyon-video/halcyon-video:latest
+    container_name: halcyon
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "991"   # render
+      - "44"    # video
+    environment:
+      REMOTE_PLAY_SEED: /data/remote-play-seed.json
+      TZ: Region/City
+    volumes:
+      - /opt/media/config/halcyon/data:/data
+      - /opt/media/config/halcyon/user-assets:/app/dist/user-assets:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 3g
+    pids_limit: 1024
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}

@@ -1,0 +1,37 @@
+# Dedicated shopping browser for weekly coupon clipping (King Soopers + Target). Added Dec 5 2026.
+# user signs in once via the web view (tunnel only): ssh -L 3011:127.0.0.1:3011 mss  ->  https://localhost:3011
+# Web view login: user user, password in ./.env (600). The clipper attaches over CDP on 127.0.0.1:9222.
+services:
+  shop-browser:
+    image: lscr.io/linuxserver/chromium:latest
+    container_name: shop-browser
+    env_file: .env
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Region/City
+      CUSTOM_USER: user
+      TITLE: Shop browser
+      CHROME_CLI: --remote-debugging-port=9222 --remote-debugging-address=0.0.0.0 --remote-allow-origins=* https://www.kingsoopers.com/savings/cl/coupons/
+    ports:
+      - "127.0.0.1:3011:3001"
+      - "127.0.0.1:9222:9223"   # CDP via the cdp-relay sidecar (Chromium only listens on its own 127.0.0.1)
+    volumes:
+      - /opt/media/config/shop-browser:/config
+    shm_size: "1gb"
+    security_opt:
+      - seccomp:unconfined
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 3g }
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+  cdp-relay:
+    image: alpine/socat:latest
+    container_name: shop-browser-cdp
+    network_mode: service:shop-browser
+    command: tcp-listen:9223,fork,reuseaddr tcp:127.0.0.1:9222
+    restart: unless-stopped
+    depends_on: [shop-browser]

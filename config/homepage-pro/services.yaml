@@ -1570,6 +1570,14 @@
         - field: commitsBehind
           label: Commits behind
           format: number
+  - Halcyon Video:
+      href: "http://192.0.2.242:1420"
+      icon: mdi-filmstrip-box-multiple
+      description: 3D video-store front end for Plex · Fire TV app via Remote Play
+      server: box
+      container: halcyon
+      showStats: true
+      siteMonitor: "http://192.0.2.242:1420"
   - Maintainerr:
       href: "http://192.0.2.242:6246"
       icon: maintainerr.png

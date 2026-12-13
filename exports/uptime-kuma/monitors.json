@@ -7990,6 +7990,129 @@
       "auth_domain": null,
       "auth_method": null,
       "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Halcyon Video: 3D 90s video-store front end for Plex (stack halcyon, host network, Remote Play for the Fire TV app)",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "",
+      "docker_host": null,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 79,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "Halcyon Video",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 1,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "http",
+      "upside_down": 0,
+      "url": "http://192.0.2.242:1420/",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
       "basic_auth_pass": null,
       "basic_auth_user": null,
       "bearer_token": null,
@@ -9217,7 +9340,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1036,
+      "id": 1103,
       "monitor_id": 2,
       "send_url": 0,
       "weight": 1
@@ -9225,7 +9348,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1037,
+      "id": 1104,
       "monitor_id": 3,
       "send_url": 0,
       "weight": 2
@@ -9233,7 +9356,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1038,
+      "id": 1105,
       "monitor_id": 4,
       "send_url": 0,
       "weight": 3
@@ -9241,7 +9364,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1039,
+      "id": 1106,
       "monitor_id": 5,
       "send_url": 0,
       "weight": 4
@@ -9249,7 +9372,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1040,
+      "id": 1107,
       "monitor_id": 6,
       "send_url": 0,
       "weight": 5
@@ -9257,7 +9380,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1041,
+      "id": 1108,
       "monitor_id": 7,
       "send_url": 0,
       "weight": 6
@@ -9265,7 +9388,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1042,
+      "id": 1109,
       "monitor_id": 8,
       "send_url": 0,
       "weight": 7
@@ -9273,7 +9396,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1043,
+      "id": 1110,
       "monitor_id": 9,
       "send_url": 0,
       "weight": 8
@@ -9281,7 +9404,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1044,
+      "id": 1111,
       "monitor_id": 10,
       "send_url": 0,
       "weight": 9
@@ -9289,7 +9412,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1045,
+      "id": 1112,
       "monitor_id": 11,
       "send_url": 0,
       "weight": 10
@@ -9297,15 +9420,23 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1046,
+      "id": 1113,
       "monitor_id": 12,
       "send_url": 0,
       "weight": 11
     },
     {
       "custom_url": null,
+      "group_id": 66,
+      "id": 1114,
+      "monitor_id": 79,
+      "send_url": 0,
+      "weight": 12
+    },
+    {
+      "custom_url": null,
       "group_id": 67,
-      "id": 1047,
+      "id": 1115,
       "monitor_id": 14,
       "send_url": 0,
       "weight": 1
@@ -9313,7 +9444,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1048,
+      "id": 1116,
       "monitor_id": 15,
       "send_url": 0,
       "weight": 2
@@ -9321,7 +9452,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1049,
+      "id": 1117,
       "monitor_id": 16,
       "send_url": 0,
       "weight": 3
@@ -9329,7 +9460,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1050,
+      "id": 1118,
       "monitor_id": 17,
       "send_url": 0,
       "weight": 4
@@ -9337,7 +9468,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1051,
+      "id": 1119,
       "monitor_id": 56,
       "send_url": 0,
       "weight": 5
@@ -9345,7 +9476,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1052,
+      "id": 1120,
       "monitor_id": 77,
       "send_url": 0,
       "weight": 6
@@ -9353,7 +9484,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1053,
+      "id": 1121,
       "monitor_id": 19,
       "send_url": 0,
       "weight": 1
@@ -9361,7 +9492,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1054,
+      "id": 1122,
       "monitor_id": 20,
       "send_url": 0,
       "weight": 2
@@ -9369,7 +9500,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1055,
+      "id": 1123,
       "monitor_id": 21,
       "send_url": 0,
       "weight": 3
@@ -9377,7 +9508,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1056,
+      "id": 1124,
       "monitor_id": 26,
       "send_url": 0,
       "weight": 4
@@ -9385,7 +9516,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1057,
+      "id": 1125,
       "monitor_id": 27,
       "send_url": 0,
       "weight": 5
@@ -9393,7 +9524,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1058,
+      "id": 1126,
       "monitor_id": 29,
       "send_url": 0,
       "weight": 6
@@ -9401,7 +9532,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1059,
+      "id": 1127,
       "monitor_id": 33,
       "send_url": 0,
       "weight": 7
@@ -9409,7 +9540,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1060,
+      "id": 1128,
       "monitor_id": 34,
       "send_url": 0,
       "weight": 8
@@ -9417,7 +9548,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1061,
+      "id": 1129,
       "monitor_id": 35,
       "send_url": 0,
       "weight": 9
@@ -9425,7 +9556,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1062,
+      "id": 1130,
       "monitor_id": 43,
       "send_url": 0,
       "weight": 10
@@ -9433,7 +9564,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1063,
+      "id": 1131,
       "monitor_id": 46,
       "send_url": 0,
       "weight": 11
@@ -9441,7 +9572,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1064,
+      "id": 1132,
       "monitor_id": 47,
       "send_url": 0,
       "weight": 12
@@ -9449,7 +9580,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1065,
+      "id": 1133,
       "monitor_id": 57,
       "send_url": 0,
       "weight": 13
@@ -9457,7 +9588,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1066,
+      "id": 1134,
       "monitor_id": 61,
       "send_url": 0,
       "weight": 14
@@ -9465,7 +9596,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1067,
+      "id": 1135,
       "monitor_id": 72,
       "send_url": 0,
       "weight": 15
@@ -9473,7 +9604,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1068,
+      "id": 1136,
       "monitor_id": 73,
       "send_url": 0,
       "weight": 16
@@ -9481,7 +9612,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1069,
+      "id": 1137,
       "monitor_id": 36,
       "send_url": 0,
       "weight": 1
@@ -9489,7 +9620,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1070,
+      "id": 1138,
       "monitor_id": 37,
       "send_url": 0,
       "weight": 2
@@ -9497,7 +9628,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1071,
+      "id": 1139,
       "monitor_id": 38,
       "send_url": 0,
       "weight": 3
@@ -9505,7 +9636,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1072,
+      "id": 1140,
       "monitor_id": 39,
       "send_url": 0,
       "weight": 4
@@ -9513,7 +9644,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1073,
+      "id": 1141,
       "monitor_id": 40,
       "send_url": 0,
       "weight": 5
@@ -9521,7 +9652,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1074,
+      "id": 1142,
       "monitor_id": 41,
       "send_url": 0,
       "weight": 6
@@ -9529,7 +9660,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1075,
+      "id": 1143,
       "monitor_id": 44,
       "send_url": 0,
       "weight": 7
@@ -9537,7 +9668,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1076,
+      "id": 1144,
       "monitor_id": 45,
       "send_url": 0,
       "weight": 8
@@ -9545,7 +9676,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1077,
+      "id": 1145,
       "monitor_id": 48,
       "send_url": 0,
       "weight": 9
@@ -9553,7 +9684,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1078,
+      "id": 1146,
       "monitor_id": 49,
       "send_url": 0,
       "weight": 10
@@ -9561,7 +9692,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1079,
+      "id": 1147,
       "monitor_id": 50,
       "send_url": 0,
       "weight": 11
@@ -9569,7 +9700,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1080,
+      "id": 1148,
       "monitor_id": 62,
       "send_url": 0,
       "weight": 12
@@ -9577,7 +9708,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1081,
+      "id": 1149,
       "monitor_id": 78,
       "send_url": 0,
       "weight": 13
@@ -9585,7 +9716,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1082,
+      "id": 1150,
       "monitor_id": 23,
       "send_url": 0,
       "weight": 1
@@ -9593,7 +9724,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1083,
+      "id": 1151,
       "monitor_id": 24,
       "send_url": 0,
       "weight": 2
@@ -9601,7 +9732,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1084,
+      "id": 1152,
       "monitor_id": 25,
       "send_url": 0,
       "weight": 3
@@ -9609,7 +9740,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1085,
+      "id": 1153,
       "monitor_id": 28,
       "send_url": 0,
       "weight": 4
@@ -9617,7 +9748,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1086,
+      "id": 1154,
       "monitor_id": 51,
       "send_url": 0,
       "weight": 5
@@ -9625,7 +9756,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1087,
+      "id": 1155,
       "monitor_id": 52,
       "send_url": 0,
       "weight": 6
@@ -9633,7 +9764,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1088,
+      "id": 1156,
       "monitor_id": 53,
       "send_url": 0,
       "weight": 7
@@ -9641,7 +9772,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1089,
+      "id": 1157,
       "monitor_id": 54,
       "send_url": 0,
       "weight": 8
@@ -9649,7 +9780,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1090,
+      "id": 1158,
       "monitor_id": 58,
       "send_url": 0,
       "weight": 9
@@ -9657,7 +9788,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1091,
+      "id": 1159,
       "monitor_id": 59,
       "send_url": 0,
       "weight": 10
@@ -9665,7 +9796,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1092,
+      "id": 1160,
       "monitor_id": 60,
       "send_url": 0,
       "weight": 11
@@ -9673,7 +9804,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1093,
+      "id": 1161,
       "monitor_id": 63,
       "send_url": 0,
       "weight": 12
@@ -9681,7 +9812,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1094,
+      "id": 1162,
       "monitor_id": 64,
       "send_url": 0,
       "weight": 13
@@ -9689,7 +9820,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1095,
+      "id": 1163,
       "monitor_id": 65,
       "send_url": 0,
       "weight": 14
@@ -9697,7 +9828,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1096,
+      "id": 1164,
       "monitor_id": 67,
       "send_url": 0,
       "weight": 1
@@ -9705,7 +9836,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1097,
+      "id": 1165,
       "monitor_id": 68,
       "send_url": 0,
       "weight": 2
@@ -9713,7 +9844,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1098,
+      "id": 1166,
       "monitor_id": 69,
       "send_url": 0,
       "weight": 3
@@ -9721,7 +9852,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1099,
+      "id": 1167,
       "monitor_id": 70,
       "send_url": 0,
       "weight": 4
@@ -9729,7 +9860,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1100,
+      "id": 1168,
       "monitor_id": 71,
       "send_url": 0,
       "weight": 5
@@ -9737,7 +9868,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1101,
+      "id": 1169,
       "monitor_id": 75,
       "send_url": 0,
       "weight": 1
@@ -9745,7 +9876,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1102,
+      "id": 1170,
       "monitor_id": 76,
       "send_url": 0,
       "weight": 2
@@ -10347,6 +10478,11 @@
     {
       "id": 113,
       "monitor_id": 78,
+      "notification_id": 1
+    },
+    {
+      "id": 114,
+      "monitor_id": 79,
       "notification_id": 1
     },
     {
