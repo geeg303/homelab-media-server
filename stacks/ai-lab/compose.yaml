@@ -1,0 +1,243 @@
+# ai-lab: LiteLLM practice lab for user's AI-engineer job prep (added Dec 17 2026, #ai-engineer-prep).
+# What: LiteLLM proxy (OpenAI-style gateway: virtual keys, budgets, routing, spend) + Postgres,
+#       Langfuse v4 (tracing: web, worker, ClickHouse, Redis, MinIO), Ollama (small CPU models),
+#       Open WebUI (chat front end that talks ONLY to LiteLLM with its own virtual key).
+# Ports (LAN + Tailscale only, never port-forward):
+#   4000 LiteLLM API + admin UI (/ui)   3033 Langfuse   8380 Open WebUI
+#   Everything else (Postgres, ClickHouse, Redis, MinIO, Ollama) stays on the private compose network.
+# Secrets: .env (600), generated on the box by setup-env.sh, never printed.
+# Data: /opt/media/config/ai-lab/{postgres,openwebui} (nightly config backup; stack in media-config-backup STACKS).
+#       Named volumes for ClickHouse/MinIO/Redis traces and Ollama models (re-creatable, kept out of the backup).
+# Lab config + exercises: ~/projects/litellm-lab (GitHub example-owner/litellm-lab).
+
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-langfuse-env: &langfuse-env
+  NEXTAUTH_URL: http://192.0.2.242:3033
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/langfuse
+  SALT: ${LANGFUSE_SALT}
+  ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY}
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${REDIS_AUTH}
+  TZ: UTC
+
+services:
+  postgres:
+    <<: *hardened
+    image: docker.io/postgres:17
+    container_name: ailab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: litellm
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - /opt/media/config/ai-lab/postgres:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+    pids_limit: 256
+
+  litellm:
+    <<: *hardened
+    image: ghcr.io/berriai/litellm-database:main-stable
+    container_name: litellm
+    restart: unless-stopped
+    cap_drop: [ALL]
+    depends_on:
+      postgres: { condition: service_healthy }
+    env_file: .env.litellm
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+      LANGFUSE_HOST: http://langfuse-web:3000
+      LANGFUSE_OTEL_HOST: http://langfuse-web:3000
+      LITELLM_TELEMETRY: "False"
+      TZ: Region/City
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml:ro
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness',timeout=5)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    mem_limit: 2g
+    pids_limit: 512
+
+  ollama:
+    <<: *hardened
+    image: docker.io/ollama/ollama:latest
+    container_name: ailab-ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: 10m
+      OLLAMA_NUM_PARALLEL: "2"
+    volumes:
+      - ollama_models:/root/.ollama
+    cpus: 6
+    mem_limit: 5g
+    pids_limit: 512
+
+  open-webui:
+    <<: *hardened
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: ailab-openwebui
+    restart: unless-stopped
+    cap_drop: [ALL]
+    depends_on: [litellm]
+    env_file: .env.openwebui
+    environment:
+      WEBUI_URL: http://192.0.2.242:8380
+      OPENAI_API_BASE_URL: http://litellm:4000/v1
+      ENABLE_OLLAMA_API: "False"
+      ENABLE_SIGNUP: "False"
+      DEFAULT_USER_ROLE: pending
+      ANONYMIZED_TELEMETRY: "False"
+      DO_NOT_TRACK: "True"
+      SCARF_NO_ANALYTICS: "True"
+      TZ: Region/City
+    volumes:
+      - /opt/media/config/ai-lab/openwebui:/app/backend/data
+    ports:
+      - "8380:8080"
+    mem_limit: 2g
+    pids_limit: 512
+
+  langfuse-worker:
+    <<: *hardened
+    image: docker.langfuse.com/langfuse/langfuse-worker:4
+    container_name: langfuse-worker
+    restart: unless-stopped
+    cap_drop: [ALL]
+    depends_on: &lf-deps
+      postgres: { condition: service_healthy }
+      minio: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      clickhouse: { condition: service_healthy }
+    environment:
+      <<: *langfuse-env
+    mem_limit: 1g
+    pids_limit: 512
+
+  langfuse-web:
+    <<: *hardened
+    image: docker.langfuse.com/langfuse/langfuse:4
+    container_name: langfuse-web
+    restart: unless-stopped
+    cap_drop: [ALL]
+    depends_on: *lf-deps
+    env_file: .env.langfuse-init
+    environment:
+      <<: *langfuse-env
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET}
+      AUTH_DISABLE_SIGNUP: "true"
+      LANGFUSE_DISABLE_SIGNUP_ONBOARDING: "true"
+    ports:
+      - "3033:3000"
+    mem_limit: 1536m
+    pids_limit: 512
+
+  clickhouse:
+    <<: *hardened
+    image: docker.io/clickhouse/clickhouse-server:26.3.62.3
+    container_name: ailab-clickhouse
+    restart: unless-stopped
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    mem_limit: 2g
+    pids_limit: 1024
+
+  minio:
+    <<: *hardened
+    image: cgr.dev/chainguard/minio
+    container_name: ailab-minio
+    restart: unless-stopped
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+      start_period: 3s
+    mem_limit: 512m
+    pids_limit: 256
+
+  redis:
+    <<: *hardened
+    image: docker.io/redis:7
+    container_name: ailab-redis
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_AUTH\" --maxmemory-policy noeviction"]
+    environment:
+      REDIS_AUTH: ${REDIS_AUTH}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_AUTH\" redis-cli ping | grep -q PONG"]
+      interval: 3s
+      timeout: 10s
+      retries: 10
+    mem_limit: 256m
+    pids_limit: 128
+
+volumes:
+  ollama_models:
+  clickhouse_data:
+  clickhouse_logs:
+  minio_data:
+  redis_data:

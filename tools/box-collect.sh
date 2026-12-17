@@ -9,15 +9,20 @@ umask 077
 cp_if(){ [ -e "$1" ] && { mkdir -p "$S/$(dirname "$2")"; cp -a "$1" "$S/$2"; } || true; }
 
 # --- compose stacks (+ env as key-only examples) ---
-for st in core plex tdarr ops glances crypto beszel fgc hindsight shop-browser halcyon; do
+for st in core plex tdarr ops glances crypto beszel fgc hindsight shop-browser halcyon ai-lab; do
   for f in compose.yaml compose.nodata.yaml Dockerfile; do cp_if /opt/media/stacks/$st/$f stacks/$st/$f; done
-  for envf in /opt/media/stacks/$st/.env /opt/media/stacks/$st/*.env; do
+  for envf in /opt/media/stacks/$st/.env /opt/media/stacks/$st/*.env /opt/media/stacks/$st/.env.*; do
     [ -f "$envf" ] || continue
     out="stacks/$st/$(basename "$envf" | sed 's/^\.env$/env/').example"; mkdir -p "$S/stacks/$st"
     awk -F= '/^[[:space:]]*#/||NF<2{print;next} $1~/^(PUID|PGID|TZ|RENDER_GID|COMPOSE_FILE|UMASK)$/{print;next} {print $1"=<secret: set on the box>"}' "$envf" > "$S/$out"
   done
 done
 cp_if /opt/media/dockge/compose.yaml dockge/compose.yaml
+# ai-lab (LiteLLM practice lab): config + helper scripts (env files above are key-only examples)
+for f in litellm-config.yaml setup-env.sh up.sh post-setup.py ailab-check.py login-check.py initdb/10-langfuse.sql; do
+  cp_if /opt/media/stacks/ai-lab/$f stacks/ai-lab/$f
+done
+for f in set-ailab-key ailab-logins; do cp_if /home/user/.local/bin/$f scripts-reference/user-bin/$f; done
 
 # --- host scripts (text only) ---
 for f in media-config-backup migrate-round1-guard migrate-round1-v2 migrate-round2 migration-status tdarr-status tdarr-pilot-copy tdarr-pilot-report tdarr-swap selftest-status host-health-push mount-push safekeep-copy spin-test usb-watchdog snapraid-nightly ha-ws wd-format-batch wd-format-when-passed kuma-mounts migrate-round3 round3-start tdarr-workers docker-update-all dash-status eng-status reboot-after-round3 migrate-round4 round4-start backup-to-wd migrate-round5 round5-start kuma-maint update-digest ntfs-format-batch tdarr-pool-switch cpu-power-cap pcbackup-scratch-delete redownload-verify crypto-status beszel-check box-shutdown box-reboot box-maintenance image-age-gate ha-auto-update; do

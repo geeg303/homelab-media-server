@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# ailab-logins: show user the ai-lab web logins on HER terminal (run on the box, or from the PC: ssh -t mss ailab-logins).
+# Never run this from Hermes/Discord: the output contains passwords.
+set -euo pipefail
+D=/opt/media/stacks/ai-lab
+v(){ grep -m1 "^$2=" "$D/$1" | cut -d= -f2-; }
+cat <<EOF
+
+LiteLLM admin UI   http://192.0.2.242:4000/ui
+  username: $(v .env.litellm UI_USERNAME)
+  password: $(v .env.litellm UI_PASSWORD)
+  master key (admin API only, never put it in an app): $(v .env.litellm LITELLM_MASTER_KEY)
+
+Langfuse           http://192.0.2.242:3033
+  email:    $(v .env.langfuse-init LANGFUSE_INIT_USER_EMAIL)
+  password: $(v .env.langfuse-init LANGFUSE_INIT_USER_PASSWORD)
+
+Open WebUI         http://192.0.2.242:8380
+  email:    $(v .env.openwebui WEBUI_ADMIN_EMAIL)
+  password: $(v .env.openwebui WEBUI_ADMIN_PASSWORD)
+
+Save these in your password manager, then run: clear
+EOF

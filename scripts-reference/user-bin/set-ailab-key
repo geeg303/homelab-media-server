@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# set-ailab-key: store a provider API key for the ai-lab LiteLLM proxy without it touching chat or a command line.
+# Usage (on the box):  set-ailab-key openrouter|anthropic|openai|gemini
+# Prompts twice (hidden), validates with the provider, rewrites only that KEY= line in
+# /opt/media/stacks/ai-lab/.env.litellm (600), then recreates the litellm container.
+set -euo pipefail
+ENVF=/opt/media/stacks/ai-lab/.env.litellm
+case "${1:-}" in
+  openrouter) VAR=OPENROUTER_API_KEY; URL=https://openrouter.ai/api/v1/key; HDR="Authorization: Bearer" ;;
+  anthropic)  VAR=ANTHROPIC_API_KEY;  URL=https://api.anthropic.com/v1/models; HDR="x-api-key:" ;;
+  openai)     VAR=OPENAI_API_KEY;     URL=https://api.openai.com/v1/models; HDR="Authorization: Bearer" ;;
+  gemini)     VAR=GEMINI_API_KEY;     URL=""; HDR="" ;;
+  *) echo "usage: set-ailab-key openrouter|anthropic|openai|gemini"; exit 2 ;;
+esac
+read -rsp "Paste the $1 API key (hidden): " k1; echo
+read -rsp "Paste it again: " k2; echo
+k1=$(printf '%s' "$k1" | tr -d '[:space:]'); k2=$(printf '%s' "$k2" | tr -d '[:space:]')
+if [ "$k1" != "$k2" ]; then echo "The two entries differ. Nothing saved."; exit 1; fi
+if [ ${#k1} -lt 20 ] || printf '%s' "$k1" | grep -q "[=\"']"; then echo "That doesn't look like a key. Nothing saved."; exit 1; fi
+if [ -n "$URL" ]; then
+  hdrfile=$(mktemp); trap 'rm -f "$hdrfile"' EXIT; chmod 600 "$hdrfile"
+  printf '%s %s\n' "$HDR" "$k1" > "$hdrfile"
+  code=$(curl -s -o /dev/null -w '%{http_code}' -H @"$hdrfile" -H 'anthropic-version: 2023-06-01' "$URL" || true)
+  if [ "$code" = 401 ] || [ "$code" = 403 ]; then echo "The provider rejected the key (HTTP $code). Nothing saved."; exit 1; fi
+  echo "Provider check: HTTP $code"
+fi
+umask 077
+tmp=$(mktemp "$ENVF.XXXX")
+grep -v "^$VAR=" "$ENVF" > "$tmp" || true
+printf '%s=%s\n' "$VAR" "$k1" >> "$tmp"
+chmod 600 "$tmp" && mv "$tmp" "$ENVF"
+unset k1 k2
+cd /opt/media/stacks/ai-lab && docker compose up -d --force-recreate litellm >/dev/null 2>&1
+echo "Saved $VAR and restarted LiteLLM. Tell Hermes \"key saved\" in #ai-engineer-prep."

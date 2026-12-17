@@ -5412,7 +5412,7 @@
             "order": 0,
             "privacy": "normal",
             "type": "textbox",
-            "value": "\\b(AIUS)\\b"
+            "value": "\\b(AIU(P|S|PS))\\b"
           }
         ],
         "implementation": "ReleaseTitleSpecification",

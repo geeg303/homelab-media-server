@@ -146,6 +146,30 @@
       description: "Hermes' long-term memory of our chats · stays on the box (no web page from the LAN) · Gemini pulls out the facts"
       server: box
       container: hindsight
+  - AI Lab · LiteLLM gateway:
+      href: "http://192.0.2.242:4000/ui"
+      icon: mdi-router-network
+      description: user's AI-engineer training dojo! One door for every AI model, with team keys, budgets and a spend counter. Exercises live in the litellm-lab repo.
+      server: box
+      container: litellm
+      showStats: true
+      siteMonitor: "http://192.0.2.242:4000/health/liveliness"
+  - AI Lab · Langfuse traces:
+      href: "http://192.0.2.242:3033"
+      icon: mdi-magnify-scan
+      description: The AI lab's security camera. Every request through the gateway, with its prompt, answer, speed and cost.
+      server: box
+      container: langfuse-web
+      showStats: true
+      siteMonitor: "http://192.0.2.242:3033/api/public/health"
+  - AI Lab · Open WebUI chat:
+      href: "http://192.0.2.242:8380"
+      icon: mdi-chat-processing
+      description: Chat with the lab's models (local Qwen and Llama, plus cloud ones once a key is added), all billed through the gateway.
+      server: box
+      container: ailab-openwebui
+      showStats: true
+      siteMonitor: "http://192.0.2.242:8380/health"
 - Media Mania:
   - Plex:
       href: "http://192.0.2.242:32400/web"

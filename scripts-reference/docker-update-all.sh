@@ -23,7 +23,7 @@ echo "rollback record: $RB ($(wc -l < "$RB") containers)"
 upd(){ local dir=$1; echo "--- $(basename "$dir")"
   ( cd "$dir" && docker compose pull -q && /usr/local/sbin/image-age-gate "$dir" "$RB" && docker compose up -d --remove-orphans 2>&1 | grep -vE "^\s*$" ) || echo "WARN: $(basename "$dir") update failed"
   sleep 5; }
-for st in ops core plex tdarr glances fgc beszel hindsight shop-browser halcyon; do upd /opt/media/stacks/$st; done
+for st in ops core plex tdarr glances fgc beszel hindsight shop-browser halcyon ai-lab; do upd /opt/media/stacks/$st; done
 echo "--- crypto (locally built: refresh the python base image, rebuild, recreate)"
 ( cd /opt/media/stacks/crypto && docker compose build --pull -q && docker compose up -d 2>&1 | grep -vE "^\s*$" ) || echo "WARN: crypto update failed"
 upd /opt/media/dockge

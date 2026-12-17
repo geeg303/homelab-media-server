@@ -1828,6 +1828,27 @@
         "name": "Darkness and Light",
         "negate": false,
         "required": false
+      },
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Custom Format RegEx is Case Insensitive",
+            "isFloat": false,
+            "label": "Regular Expression",
+            "name": "value",
+            "order": 0,
+            "privacy": "normal",
+            "type": "textbox",
+            "value": "^(Noir)$"
+          }
+        ],
+        "implementation": "ReleaseGroupSpecification",
+        "implementationName": "Release Group",
+        "infoLink": "https://wiki.servarr.com/radarr/settings#custom-formats-2",
+        "name": "Not Noir RlsGrp",
+        "negate": true,
+        "required": true
       }
     ]
   },
@@ -8827,7 +8848,7 @@
             "order": 0,
             "privacy": "normal",
             "type": "textbox",
-            "value": "\\b(AIUS)\\b"
+            "value": "\\b(AIU(P|S|PS))\\b"
           }
         ],
         "implementation": "ReleaseTitleSpecification",

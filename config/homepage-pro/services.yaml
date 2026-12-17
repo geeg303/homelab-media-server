@@ -1858,6 +1858,30 @@
       server: box
       container: hindsight
       showStats: true
+  - LiteLLM gateway (ai-lab):
+      href: "http://192.0.2.242:4000/ui"
+      icon: mdi-router-network
+      description: LLM gateway lab · virtual keys, budgets, routing, spend · Postgres-backed
+      server: box
+      container: litellm
+      showStats: true
+      siteMonitor: "http://192.0.2.242:4000/health/liveliness"
+  - Langfuse (ai-lab):
+      href: "http://192.0.2.242:3033"
+      icon: mdi-magnify-scan
+      description: LLM tracing · latency, tokens, cost per request · ClickHouse + MinIO
+      server: box
+      container: langfuse-web
+      showStats: true
+      siteMonitor: "http://192.0.2.242:3033/api/public/health"
+  - Open WebUI (ai-lab):
+      href: "http://192.0.2.242:8380"
+      icon: mdi-chat-processing
+      description: chat front end on its own LiteLLM virtual key
+      server: box
+      container: ailab-openwebui
+      showStats: true
+      siteMonitor: "http://192.0.2.242:8380/health"
   - Uptime Kuma:
       href: "http://192.0.2.242:3001"
       icon: uptime-kuma.png

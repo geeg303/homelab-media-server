@@ -4309,7 +4309,7 @@
       "database_connection_string": null,
       "database_query": null,
       "description": "Resolves one.one.one.one via 1.1.1.1; down with Router up = ISP/WAN outage",
-      "dns_last_result": "Records: 1.1.1.1 | 1.0.0.1",
+      "dns_last_result": "Records: 1.0.0.1 | 1.1.1.1",
       "dns_resolve_server": "1.1.1.1",
       "dns_resolve_type": "A",
       "docker_container": "",
@@ -8113,6 +8113,621 @@
       "auth_domain": null,
       "auth_method": null,
       "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Langfuse web (ai-lab stack, :3033): LLM tracing. Stopped during the nightly config backup.",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "langfuse-web",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 81,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "AI lab: Langfuse",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "LiteLLM liveliness endpoint (ai-lab stack).",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "",
+      "docker_host": null,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 84,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "AI lab: LiteLLM API health",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "http",
+      "upside_down": 0,
+      "url": "http://192.0.2.242:4000/health/liveliness",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "LiteLLM proxy (ai-lab stack, :4000): gateway practice lab. Stopped during the nightly config backup.",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "litellm",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 80,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "AI lab: LiteLLM",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Open WebUI (ai-lab stack, :8380): chat front end on its own LiteLLM key.",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "ailab-openwebui",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 82,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "AI lab: Open WebUI",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
+      "basic_auth_pass": "",
+      "basic_auth_user": "",
+      "bearer_token": "",
+      "body": null,
+      "cache_bust": 0,
+      "conditions": [],
+      "database_connection_string": null,
+      "database_query": null,
+      "description": "Postgres for LiteLLM keys/spend + Langfuse metadata (ai-lab stack).",
+      "dns_last_result": null,
+      "dns_resolve_server": "",
+      "dns_resolve_type": "A",
+      "docker_container": "ailab-postgres",
+      "docker_host": 1,
+      "domain_expiry_notification": 0,
+      "expected_tls_alert": null,
+      "expected_value": null,
+      "expiry_notification": 0,
+      "game": null,
+      "gamedig_given_port_only": 1,
+      "gamedig_token": "",
+      "grpc_body": null,
+      "grpc_enable_tls": 0,
+      "grpc_metadata": null,
+      "grpc_method": null,
+      "grpc_protobuf": null,
+      "grpc_service_name": null,
+      "grpc_url": null,
+      "headers": null,
+      "hostname": null,
+      "http_body_encoding": "json",
+      "id": 83,
+      "ignore_tls": 0,
+      "interval": 60,
+      "invert_keyword": 0,
+      "ip_family": null,
+      "json_path": null,
+      "json_path_operator": null,
+      "kafka_producer_allow_auto_topic_creation": 0,
+      "kafka_producer_brokers": [],
+      "kafka_producer_message": null,
+      "kafka_producer_sasl_options": {
+        "mechanism": "None"
+      },
+      "kafka_producer_ssl": 0,
+      "kafka_producer_topic": null,
+      "keyword": null,
+      "location": "world",
+      "manual_status": null,
+      "maxredirects": 10,
+      "maxretries": 2,
+      "method": "GET",
+      "mqtt_check_type": "keyword",
+      "mqtt_password": "",
+      "mqtt_success_message": "",
+      "mqtt_topic": "",
+      "mqtt_username": "",
+      "mqtt_websocket_path": "",
+      "name": "AI lab: Postgres",
+      "ntp_root_dispersion_threshold": 500,
+      "ntp_stratum_threshold": 5,
+      "ntp_time_offset_threshold": 1000,
+      "oauth_audience": null,
+      "oauth_auth_method": "client_secret_basic",
+      "oauth_client_id": null,
+      "oauth_client_secret": null,
+      "oauth_scopes": null,
+      "oauth_token_url": null,
+      "parent": 13,
+      "ping_numeric": 1,
+      "ping_per_request_timeout": 2,
+      "port": null,
+      "protocol": null,
+      "proxy_id": null,
+      "push_token": null,
+      "rabbitmq_nodes": [],
+      "rabbitmq_password": "",
+      "rabbitmq_username": "",
+      "radius_called_station_id": null,
+      "radius_calling_station_id": null,
+      "radius_password": null,
+      "radius_secret": null,
+      "radius_username": null,
+      "remote_browser": null,
+      "resend_interval": 0,
+      "response_max_length": 1024,
+      "retry_interval": 60,
+      "retry_only_on_status_code_failure": 0,
+      "save_error_response": 1,
+      "save_response": 0,
+      "screenshot_delay": 0,
+      "sftp_path": null,
+      "smtp_security": null,
+      "snmp_oid": null,
+      "snmp_v3_username": null,
+      "snmp_version": "2c",
+      "ssh_auth_method": "password",
+      "ssh_passphrase": null,
+      "ssh_password": null,
+      "ssh_private_key": null,
+      "ssh_username": null,
+      "subtype": null,
+      "system_service_name": "",
+      "timeout": 48.0,
+      "tls_ca": null,
+      "tls_cert": null,
+      "tls_key": null,
+      "type": "docker",
+      "upside_down": 0,
+      "url": "",
+      "user_id": 1,
+      "weight": 2000,
+      "ws_ignore_sec_websocket_accept_header": 0,
+      "ws_subprotocol": ""
+    },
+    {
+      "accepted_statuscodes_json": [
+        "200-299"
+      ],
+      "active": 1,
+      "auth_domain": null,
+      "auth_method": null,
+      "auth_workstation": null,
       "basic_auth_pass": null,
       "basic_auth_user": null,
       "bearer_token": null,
@@ -9340,7 +9955,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1103,
+      "id": 1171,
       "monitor_id": 2,
       "send_url": 0,
       "weight": 1
@@ -9348,7 +9963,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1104,
+      "id": 1172,
       "monitor_id": 3,
       "send_url": 0,
       "weight": 2
@@ -9356,7 +9971,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1105,
+      "id": 1173,
       "monitor_id": 4,
       "send_url": 0,
       "weight": 3
@@ -9364,7 +9979,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1106,
+      "id": 1174,
       "monitor_id": 5,
       "send_url": 0,
       "weight": 4
@@ -9372,7 +9987,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1107,
+      "id": 1175,
       "monitor_id": 6,
       "send_url": 0,
       "weight": 5
@@ -9380,7 +9995,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1108,
+      "id": 1176,
       "monitor_id": 7,
       "send_url": 0,
       "weight": 6
@@ -9388,7 +10003,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1109,
+      "id": 1177,
       "monitor_id": 8,
       "send_url": 0,
       "weight": 7
@@ -9396,7 +10011,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1110,
+      "id": 1178,
       "monitor_id": 9,
       "send_url": 0,
       "weight": 8
@@ -9404,7 +10019,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1111,
+      "id": 1179,
       "monitor_id": 10,
       "send_url": 0,
       "weight": 9
@@ -9412,7 +10027,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1112,
+      "id": 1180,
       "monitor_id": 11,
       "send_url": 0,
       "weight": 10
@@ -9420,7 +10035,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1113,
+      "id": 1181,
       "monitor_id": 12,
       "send_url": 0,
       "weight": 11
@@ -9428,7 +10043,7 @@
     {
       "custom_url": null,
       "group_id": 66,
-      "id": 1114,
+      "id": 1182,
       "monitor_id": 79,
       "send_url": 0,
       "weight": 12
@@ -9436,7 +10051,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1115,
+      "id": 1183,
       "monitor_id": 14,
       "send_url": 0,
       "weight": 1
@@ -9444,7 +10059,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1116,
+      "id": 1184,
       "monitor_id": 15,
       "send_url": 0,
       "weight": 2
@@ -9452,7 +10067,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1117,
+      "id": 1185,
       "monitor_id": 16,
       "send_url": 0,
       "weight": 3
@@ -9460,7 +10075,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1118,
+      "id": 1186,
       "monitor_id": 17,
       "send_url": 0,
       "weight": 4
@@ -9468,7 +10083,7 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1119,
+      "id": 1187,
       "monitor_id": 56,
       "send_url": 0,
       "weight": 5
@@ -9476,15 +10091,55 @@
     {
       "custom_url": null,
       "group_id": 67,
-      "id": 1120,
+      "id": 1188,
       "monitor_id": 77,
       "send_url": 0,
       "weight": 6
     },
     {
       "custom_url": null,
+      "group_id": 67,
+      "id": 1189,
+      "monitor_id": 80,
+      "send_url": 0,
+      "weight": 7
+    },
+    {
+      "custom_url": null,
+      "group_id": 67,
+      "id": 1190,
+      "monitor_id": 81,
+      "send_url": 0,
+      "weight": 8
+    },
+    {
+      "custom_url": null,
+      "group_id": 67,
+      "id": 1191,
+      "monitor_id": 82,
+      "send_url": 0,
+      "weight": 9
+    },
+    {
+      "custom_url": null,
+      "group_id": 67,
+      "id": 1192,
+      "monitor_id": 83,
+      "send_url": 0,
+      "weight": 10
+    },
+    {
+      "custom_url": null,
+      "group_id": 67,
+      "id": 1193,
+      "monitor_id": 84,
+      "send_url": 0,
+      "weight": 11
+    },
+    {
+      "custom_url": null,
       "group_id": 68,
-      "id": 1121,
+      "id": 1194,
       "monitor_id": 19,
       "send_url": 0,
       "weight": 1
@@ -9492,7 +10147,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1122,
+      "id": 1195,
       "monitor_id": 20,
       "send_url": 0,
       "weight": 2
@@ -9500,7 +10155,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1123,
+      "id": 1196,
       "monitor_id": 21,
       "send_url": 0,
       "weight": 3
@@ -9508,7 +10163,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1124,
+      "id": 1197,
       "monitor_id": 26,
       "send_url": 0,
       "weight": 4
@@ -9516,7 +10171,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1125,
+      "id": 1198,
       "monitor_id": 27,
       "send_url": 0,
       "weight": 5
@@ -9524,7 +10179,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1126,
+      "id": 1199,
       "monitor_id": 29,
       "send_url": 0,
       "weight": 6
@@ -9532,7 +10187,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1127,
+      "id": 1200,
       "monitor_id": 33,
       "send_url": 0,
       "weight": 7
@@ -9540,7 +10195,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1128,
+      "id": 1201,
       "monitor_id": 34,
       "send_url": 0,
       "weight": 8
@@ -9548,7 +10203,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1129,
+      "id": 1202,
       "monitor_id": 35,
       "send_url": 0,
       "weight": 9
@@ -9556,7 +10211,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1130,
+      "id": 1203,
       "monitor_id": 43,
       "send_url": 0,
       "weight": 10
@@ -9564,7 +10219,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1131,
+      "id": 1204,
       "monitor_id": 46,
       "send_url": 0,
       "weight": 11
@@ -9572,7 +10227,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1132,
+      "id": 1205,
       "monitor_id": 47,
       "send_url": 0,
       "weight": 12
@@ -9580,7 +10235,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1133,
+      "id": 1206,
       "monitor_id": 57,
       "send_url": 0,
       "weight": 13
@@ -9588,7 +10243,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1134,
+      "id": 1207,
       "monitor_id": 61,
       "send_url": 0,
       "weight": 14
@@ -9596,7 +10251,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1135,
+      "id": 1208,
       "monitor_id": 72,
       "send_url": 0,
       "weight": 15
@@ -9604,7 +10259,7 @@
     {
       "custom_url": null,
       "group_id": 68,
-      "id": 1136,
+      "id": 1209,
       "monitor_id": 73,
       "send_url": 0,
       "weight": 16
@@ -9612,7 +10267,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1137,
+      "id": 1210,
       "monitor_id": 36,
       "send_url": 0,
       "weight": 1
@@ -9620,7 +10275,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1138,
+      "id": 1211,
       "monitor_id": 37,
       "send_url": 0,
       "weight": 2
@@ -9628,7 +10283,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1139,
+      "id": 1212,
       "monitor_id": 38,
       "send_url": 0,
       "weight": 3
@@ -9636,7 +10291,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1140,
+      "id": 1213,
       "monitor_id": 39,
       "send_url": 0,
       "weight": 4
@@ -9644,7 +10299,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1141,
+      "id": 1214,
       "monitor_id": 40,
       "send_url": 0,
       "weight": 5
@@ -9652,7 +10307,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1142,
+      "id": 1215,
       "monitor_id": 41,
       "send_url": 0,
       "weight": 6
@@ -9660,7 +10315,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1143,
+      "id": 1216,
       "monitor_id": 44,
       "send_url": 0,
       "weight": 7
@@ -9668,7 +10323,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1144,
+      "id": 1217,
       "monitor_id": 45,
       "send_url": 0,
       "weight": 8
@@ -9676,7 +10331,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1145,
+      "id": 1218,
       "monitor_id": 48,
       "send_url": 0,
       "weight": 9
@@ -9684,7 +10339,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1146,
+      "id": 1219,
       "monitor_id": 49,
       "send_url": 0,
       "weight": 10
@@ -9692,7 +10347,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1147,
+      "id": 1220,
       "monitor_id": 50,
       "send_url": 0,
       "weight": 11
@@ -9700,7 +10355,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1148,
+      "id": 1221,
       "monitor_id": 62,
       "send_url": 0,
       "weight": 12
@@ -9708,7 +10363,7 @@
     {
       "custom_url": null,
       "group_id": 69,
-      "id": 1149,
+      "id": 1222,
       "monitor_id": 78,
       "send_url": 0,
       "weight": 13
@@ -9716,7 +10371,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1150,
+      "id": 1223,
       "monitor_id": 23,
       "send_url": 0,
       "weight": 1
@@ -9724,7 +10379,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1151,
+      "id": 1224,
       "monitor_id": 24,
       "send_url": 0,
       "weight": 2
@@ -9732,7 +10387,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1152,
+      "id": 1225,
       "monitor_id": 25,
       "send_url": 0,
       "weight": 3
@@ -9740,7 +10395,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1153,
+      "id": 1226,
       "monitor_id": 28,
       "send_url": 0,
       "weight": 4
@@ -9748,7 +10403,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1154,
+      "id": 1227,
       "monitor_id": 51,
       "send_url": 0,
       "weight": 5
@@ -9756,7 +10411,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1155,
+      "id": 1228,
       "monitor_id": 52,
       "send_url": 0,
       "weight": 6
@@ -9764,7 +10419,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1156,
+      "id": 1229,
       "monitor_id": 53,
       "send_url": 0,
       "weight": 7
@@ -9772,7 +10427,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1157,
+      "id": 1230,
       "monitor_id": 54,
       "send_url": 0,
       "weight": 8
@@ -9780,7 +10435,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1158,
+      "id": 1231,
       "monitor_id": 58,
       "send_url": 0,
       "weight": 9
@@ -9788,7 +10443,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1159,
+      "id": 1232,
       "monitor_id": 59,
       "send_url": 0,
       "weight": 10
@@ -9796,7 +10451,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1160,
+      "id": 1233,
       "monitor_id": 60,
       "send_url": 0,
       "weight": 11
@@ -9804,7 +10459,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1161,
+      "id": 1234,
       "monitor_id": 63,
       "send_url": 0,
       "weight": 12
@@ -9812,7 +10467,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1162,
+      "id": 1235,
       "monitor_id": 64,
       "send_url": 0,
       "weight": 13
@@ -9820,7 +10475,7 @@
     {
       "custom_url": null,
       "group_id": 70,
-      "id": 1163,
+      "id": 1236,
       "monitor_id": 65,
       "send_url": 0,
       "weight": 14
@@ -9828,7 +10483,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1164,
+      "id": 1237,
       "monitor_id": 67,
       "send_url": 0,
       "weight": 1
@@ -9836,7 +10491,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1165,
+      "id": 1238,
       "monitor_id": 68,
       "send_url": 0,
       "weight": 2
@@ -9844,7 +10499,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1166,
+      "id": 1239,
       "monitor_id": 69,
       "send_url": 0,
       "weight": 3
@@ -9852,7 +10507,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1167,
+      "id": 1240,
       "monitor_id": 70,
       "send_url": 0,
       "weight": 4
@@ -9860,7 +10515,7 @@
     {
       "custom_url": null,
       "group_id": 71,
-      "id": 1168,
+      "id": 1241,
       "monitor_id": 71,
       "send_url": 0,
       "weight": 5
@@ -9868,7 +10523,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1169,
+      "id": 1242,
       "monitor_id": 75,
       "send_url": 0,
       "weight": 1
@@ -9876,7 +10531,7 @@
     {
       "custom_url": null,
       "group_id": 72,
-      "id": 1170,
+      "id": 1243,
       "monitor_id": 76,
       "send_url": 0,
       "weight": 2
@@ -9884,514 +10539,564 @@
   ],
   "monitor_maintenance": [
     {
-      "id": 1321,
+      "id": 1644,
       "maintenance_id": 1,
       "monitor_id": 1
     },
     {
-      "id": 1322,
+      "id": 1645,
       "maintenance_id": 1,
       "monitor_id": 2
     },
     {
-      "id": 1323,
+      "id": 1646,
       "maintenance_id": 1,
       "monitor_id": 3
     },
     {
-      "id": 1324,
+      "id": 1647,
       "maintenance_id": 1,
       "monitor_id": 4
     },
     {
-      "id": 1325,
+      "id": 1648,
       "maintenance_id": 1,
       "monitor_id": 5
     },
     {
-      "id": 1326,
+      "id": 1649,
       "maintenance_id": 1,
       "monitor_id": 6
     },
     {
-      "id": 1327,
+      "id": 1650,
       "maintenance_id": 1,
       "monitor_id": 7
     },
     {
-      "id": 1328,
+      "id": 1651,
       "maintenance_id": 1,
       "monitor_id": 8
     },
     {
-      "id": 1329,
+      "id": 1652,
       "maintenance_id": 1,
       "monitor_id": 9
     },
     {
-      "id": 1330,
+      "id": 1653,
       "maintenance_id": 1,
       "monitor_id": 10
     },
     {
-      "id": 1331,
+      "id": 1654,
       "maintenance_id": 1,
       "monitor_id": 11
     },
     {
-      "id": 1332,
+      "id": 1655,
       "maintenance_id": 1,
       "monitor_id": 12
     },
     {
-      "id": 1333,
+      "id": 1656,
       "maintenance_id": 1,
       "monitor_id": 13
     },
     {
-      "id": 1334,
+      "id": 1657,
       "maintenance_id": 1,
       "monitor_id": 14
     },
     {
-      "id": 1335,
+      "id": 1658,
       "maintenance_id": 1,
       "monitor_id": 15
     },
     {
-      "id": 1336,
+      "id": 1659,
       "maintenance_id": 1,
       "monitor_id": 16
     },
     {
-      "id": 1337,
+      "id": 1660,
       "maintenance_id": 1,
       "monitor_id": 17
     },
     {
-      "id": 1338,
+      "id": 1661,
       "maintenance_id": 1,
       "monitor_id": 18
     },
     {
-      "id": 1339,
+      "id": 1662,
       "maintenance_id": 1,
       "monitor_id": 19
     },
     {
-      "id": 1340,
+      "id": 1663,
       "maintenance_id": 1,
       "monitor_id": 20
     },
     {
-      "id": 1341,
+      "id": 1664,
       "maintenance_id": 1,
       "monitor_id": 21
     },
     {
-      "id": 1342,
+      "id": 1665,
       "maintenance_id": 1,
       "monitor_id": 26
     },
     {
-      "id": 1343,
+      "id": 1666,
       "maintenance_id": 1,
       "monitor_id": 27
     },
     {
-      "id": 1344,
+      "id": 1667,
       "maintenance_id": 1,
       "monitor_id": 29
     },
     {
-      "id": 1345,
+      "id": 1668,
       "maintenance_id": 1,
       "monitor_id": 33
     },
     {
-      "id": 1346,
+      "id": 1669,
       "maintenance_id": 1,
       "monitor_id": 46
     },
     {
-      "id": 1347,
+      "id": 1670,
       "maintenance_id": 1,
       "monitor_id": 57
     },
     {
-      "id": 1348,
+      "id": 1671,
       "maintenance_id": 1,
       "monitor_id": 77
     },
     {
-      "id": 1570,
+      "id": 1672,
+      "maintenance_id": 1,
+      "monitor_id": 80
+    },
+    {
+      "id": 1673,
+      "maintenance_id": 1,
+      "monitor_id": 81
+    },
+    {
+      "id": 1674,
+      "maintenance_id": 1,
+      "monitor_id": 82
+    },
+    {
+      "id": 1675,
+      "maintenance_id": 1,
+      "monitor_id": 83
+    },
+    {
+      "id": 1676,
+      "maintenance_id": 1,
+      "monitor_id": 84
+    },
+    {
+      "id": 1677,
       "maintenance_id": 3,
       "monitor_id": 1
     },
     {
-      "id": 1571,
+      "id": 1678,
       "maintenance_id": 3,
       "monitor_id": 2
     },
     {
-      "id": 1572,
+      "id": 1679,
       "maintenance_id": 3,
       "monitor_id": 3
     },
     {
-      "id": 1573,
+      "id": 1680,
       "maintenance_id": 3,
       "monitor_id": 4
     },
     {
-      "id": 1574,
+      "id": 1681,
       "maintenance_id": 3,
       "monitor_id": 5
     },
     {
-      "id": 1575,
+      "id": 1682,
       "maintenance_id": 3,
       "monitor_id": 6
     },
     {
-      "id": 1576,
+      "id": 1683,
       "maintenance_id": 3,
       "monitor_id": 7
     },
     {
-      "id": 1577,
+      "id": 1684,
       "maintenance_id": 3,
       "monitor_id": 8
     },
     {
-      "id": 1578,
+      "id": 1685,
       "maintenance_id": 3,
       "monitor_id": 9
     },
     {
-      "id": 1579,
+      "id": 1686,
       "maintenance_id": 3,
       "monitor_id": 10
     },
     {
-      "id": 1580,
+      "id": 1687,
       "maintenance_id": 3,
       "monitor_id": 11
     },
     {
-      "id": 1581,
+      "id": 1688,
       "maintenance_id": 3,
       "monitor_id": 12
     },
     {
-      "id": 1582,
+      "id": 1689,
       "maintenance_id": 3,
       "monitor_id": 13
     },
     {
-      "id": 1583,
+      "id": 1690,
       "maintenance_id": 3,
       "monitor_id": 14
     },
     {
-      "id": 1584,
+      "id": 1691,
       "maintenance_id": 3,
       "monitor_id": 15
     },
     {
-      "id": 1585,
+      "id": 1692,
       "maintenance_id": 3,
       "monitor_id": 16
     },
     {
-      "id": 1586,
+      "id": 1693,
       "maintenance_id": 3,
       "monitor_id": 17
     },
     {
-      "id": 1587,
+      "id": 1694,
       "maintenance_id": 3,
       "monitor_id": 18
     },
     {
-      "id": 1588,
+      "id": 1695,
       "maintenance_id": 3,
       "monitor_id": 19
     },
     {
-      "id": 1589,
+      "id": 1696,
       "maintenance_id": 3,
       "monitor_id": 20
     },
     {
-      "id": 1590,
+      "id": 1697,
       "maintenance_id": 3,
       "monitor_id": 21
     },
     {
-      "id": 1591,
+      "id": 1698,
       "maintenance_id": 3,
       "monitor_id": 22
     },
     {
-      "id": 1592,
+      "id": 1699,
       "maintenance_id": 3,
       "monitor_id": 23
     },
     {
-      "id": 1593,
+      "id": 1700,
       "maintenance_id": 3,
       "monitor_id": 24
     },
     {
-      "id": 1594,
+      "id": 1701,
       "maintenance_id": 3,
       "monitor_id": 25
     },
     {
-      "id": 1595,
+      "id": 1702,
       "maintenance_id": 3,
       "monitor_id": 26
     },
     {
-      "id": 1596,
+      "id": 1703,
       "maintenance_id": 3,
       "monitor_id": 27
     },
     {
-      "id": 1597,
+      "id": 1704,
       "maintenance_id": 3,
       "monitor_id": 28
     },
     {
-      "id": 1598,
+      "id": 1705,
       "maintenance_id": 3,
       "monitor_id": 29
     },
     {
-      "id": 1599,
+      "id": 1706,
       "maintenance_id": 3,
       "monitor_id": 30
     },
     {
-      "id": 1600,
+      "id": 1707,
       "maintenance_id": 3,
       "monitor_id": 33
     },
     {
-      "id": 1601,
+      "id": 1708,
       "maintenance_id": 3,
       "monitor_id": 34
     },
     {
-      "id": 1602,
+      "id": 1709,
       "maintenance_id": 3,
       "monitor_id": 35
     },
     {
-      "id": 1603,
+      "id": 1710,
       "maintenance_id": 3,
       "monitor_id": 36
     },
     {
-      "id": 1604,
+      "id": 1711,
       "maintenance_id": 3,
       "monitor_id": 37
     },
     {
-      "id": 1605,
+      "id": 1712,
       "maintenance_id": 3,
       "monitor_id": 38
     },
     {
-      "id": 1606,
+      "id": 1713,
       "maintenance_id": 3,
       "monitor_id": 39
     },
     {
-      "id": 1607,
+      "id": 1714,
       "maintenance_id": 3,
       "monitor_id": 40
     },
     {
-      "id": 1608,
+      "id": 1715,
       "maintenance_id": 3,
       "monitor_id": 41
     },
     {
-      "id": 1609,
+      "id": 1716,
       "maintenance_id": 3,
       "monitor_id": 43
     },
     {
-      "id": 1610,
+      "id": 1717,
       "maintenance_id": 3,
       "monitor_id": 44
     },
     {
-      "id": 1611,
+      "id": 1718,
       "maintenance_id": 3,
       "monitor_id": 45
     },
     {
-      "id": 1612,
+      "id": 1719,
       "maintenance_id": 3,
       "monitor_id": 46
     },
     {
-      "id": 1613,
+      "id": 1720,
       "maintenance_id": 3,
       "monitor_id": 47
     },
     {
-      "id": 1614,
+      "id": 1721,
       "maintenance_id": 3,
       "monitor_id": 48
     },
     {
-      "id": 1615,
+      "id": 1722,
       "maintenance_id": 3,
       "monitor_id": 49
     },
     {
-      "id": 1616,
+      "id": 1723,
       "maintenance_id": 3,
       "monitor_id": 50
     },
     {
-      "id": 1617,
+      "id": 1724,
       "maintenance_id": 3,
       "monitor_id": 51
     },
     {
-      "id": 1618,
+      "id": 1725,
       "maintenance_id": 3,
       "monitor_id": 52
     },
     {
-      "id": 1619,
+      "id": 1726,
       "maintenance_id": 3,
       "monitor_id": 53
     },
     {
-      "id": 1620,
+      "id": 1727,
       "maintenance_id": 3,
       "monitor_id": 54
     },
     {
-      "id": 1621,
+      "id": 1728,
       "maintenance_id": 3,
       "monitor_id": 56
     },
     {
-      "id": 1622,
+      "id": 1729,
       "maintenance_id": 3,
       "monitor_id": 57
     },
     {
-      "id": 1623,
+      "id": 1730,
       "maintenance_id": 3,
       "monitor_id": 58
     },
     {
-      "id": 1624,
+      "id": 1731,
       "maintenance_id": 3,
       "monitor_id": 59
     },
     {
-      "id": 1625,
+      "id": 1732,
       "maintenance_id": 3,
       "monitor_id": 60
     },
     {
-      "id": 1626,
+      "id": 1733,
       "maintenance_id": 3,
       "monitor_id": 61
     },
     {
-      "id": 1627,
+      "id": 1734,
       "maintenance_id": 3,
       "monitor_id": 62
     },
     {
-      "id": 1628,
+      "id": 1735,
       "maintenance_id": 3,
       "monitor_id": 63
     },
     {
-      "id": 1629,
+      "id": 1736,
       "maintenance_id": 3,
       "monitor_id": 64
     },
     {
-      "id": 1630,
+      "id": 1737,
       "maintenance_id": 3,
       "monitor_id": 65
     },
     {
-      "id": 1631,
+      "id": 1738,
       "maintenance_id": 3,
       "monitor_id": 66
     },
     {
-      "id": 1632,
+      "id": 1739,
       "maintenance_id": 3,
       "monitor_id": 67
     },
     {
-      "id": 1633,
+      "id": 1740,
       "maintenance_id": 3,
       "monitor_id": 68
     },
     {
-      "id": 1634,
+      "id": 1741,
       "maintenance_id": 3,
       "monitor_id": 69
     },
     {
-      "id": 1635,
+      "id": 1742,
       "maintenance_id": 3,
       "monitor_id": 70
     },
     {
-      "id": 1636,
+      "id": 1743,
       "maintenance_id": 3,
       "monitor_id": 71
     },
     {
-      "id": 1637,
+      "id": 1744,
       "maintenance_id": 3,
       "monitor_id": 72
     },
     {
-      "id": 1638,
+      "id": 1745,
       "maintenance_id": 3,
       "monitor_id": 73
     },
     {
-      "id": 1639,
+      "id": 1746,
       "maintenance_id": 3,
       "monitor_id": 74
     },
     {
-      "id": 1640,
+      "id": 1747,
       "maintenance_id": 3,
       "monitor_id": 75
     },
     {
-      "id": 1641,
+      "id": 1748,
       "maintenance_id": 3,
       "monitor_id": 76
     },
     {
-      "id": 1642,
+      "id": 1749,
       "maintenance_id": 3,
       "monitor_id": 77
     },
     {
-      "id": 1643,
+      "id": 1750,
       "maintenance_id": 3,
       "monitor_id": 78
+    },
+    {
+      "id": 1751,
+      "maintenance_id": 3,
+      "monitor_id": 80
+    },
+    {
+      "id": 1752,
+      "maintenance_id": 3,
+      "monitor_id": 81
+    },
+    {
+      "id": 1753,
+      "maintenance_id": 3,
+      "monitor_id": 82
+    },
+    {
+      "id": 1754,
+      "maintenance_id": 3,
+      "monitor_id": 83
+    },
+    {
+      "id": 1755,
+      "maintenance_id": 3,
+      "monitor_id": 84
     }
   ],
   "monitor_notification": [
@@ -10483,6 +11188,31 @@
     {
       "id": 114,
       "monitor_id": 79,
+      "notification_id": 1
+    },
+    {
+      "id": 115,
+      "monitor_id": 80,
+      "notification_id": 1
+    },
+    {
+      "id": 116,
+      "monitor_id": 81,
+      "notification_id": 1
+    },
+    {
+      "id": 117,
+      "monitor_id": 82,
+      "notification_id": 1
+    },
+    {
+      "id": 118,
+      "monitor_id": 83,
+      "notification_id": 1
+    },
+    {
+      "id": 119,
+      "monitor_id": 84,
       "notification_id": 1
     },
     {
