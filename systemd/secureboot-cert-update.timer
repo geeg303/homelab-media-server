@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Secure Boot certificate update once, 20 min before the box-maintenance window
+
+[Timer]
+OnCalendar=2026-12-20 03:10:00
+Persistent=false
+Unit=secureboot-cert-update.service
+
+[Install]
+WantedBy=timers.target
