@@ -6,6 +6,9 @@ model_list:
     litellm_params:
       model: ollama_chat/qwen2.5:1.5b
       api_base: http://ollama:11434
+      # Notional price so budgets/spend work on a free local model ($1 / $2 per 1M tokens)
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
     model_info: { description: "Qwen2.5 1.5B on the box CPU" }
   - model_name: local-llama
     litellm_params:
