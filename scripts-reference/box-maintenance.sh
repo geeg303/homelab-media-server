@@ -72,10 +72,22 @@ phase_post(){
   if [ -n "$miss" ]; then sum "FAIL drives not mounted after 60 min:$miss (Tdarr left paused; containers may be on an empty /data)"
   else sum "Drives: all $(echo $mps | wc -w) mounted"
     read -r g c < $TW 2>/dev/null || { g=2; c=0; }
-    /usr/local/sbin/tdarr-workers set "${g:-2}" "${c:-0}" >/dev/null && sum "Tdarr: workers back to ${g:-2} GPU / ${c:-0} CPU"; fi
+    # Dec 21: retry for up to 10 min. Right after the reboot Tdarr's API resets connections or has no node
+    # registered yet (set then exits 0 with no limits), which left Tdarr paused for 27 h after the Dec 20 run.
+    local tok=""
+    for i in $(seq 1 20); do
+      /usr/local/sbin/tdarr-workers set "${g:-2}" "${c:-0}" 2>/dev/null | python3 -c 'import json,sys
+l=json.load(sys.stdin)["limits"]; g,c=int(sys.argv[1]),int(sys.argv[2])
+sys.exit(0 if l and all(int(x.get("transcodegpu",0) or 0)==g and int(x.get("transcodecpu",0) or 0)==c for x in l) else 1)' "${g:-2}" "${c:-0}" 2>/dev/null && { tok=1; break; }
+      sleep 30; done
+    [ -n "$tok" ] && sum "Tdarr: workers back to ${g:-2} GPU / ${c:-0} CPU" \
+      || sum "FAIL Tdarr: workers not restored after 10 min (fix: sudo tdarr-workers set ${g:-2} ${c:-0})"; fi
   sleep 60
   bad=$(docker ps -a --format '{{.Names}} {{.Status}}' | grep -vE ' Up ' | awk '{print $1}' | tr '\n' ' ')
   [ -n "$bad" ] && sum "FAIL containers not running: $bad" || sum "Containers: all $(docker ps -q | wc -l) up"
+  # Dec 21: wait up to 5 min for HA and reconnect its Wi-Fi if needed (it stayed offline 27 h after the Dec 20 reboot)
+  local heal; heal=$(/usr/local/sbin/ha-wifi-heal 300 2>/dev/null)
+  [ "$heal" = "reconnected" ] && sum "Home Assistant: Wi-Fi had dropped after the reboot; reconnected automatically"
   haok=$(/usr/local/sbin/ha-ws '{"type":"get_config"}' 2>/dev/null | python3 -c 'import json,sys; c=json.load(sys.stdin); print(c["version"] if c.get("state")=="RUNNING" and not c.get("safe_mode") else "")' 2>/dev/null)
   [ -n "$haok" ] && sum "Home Assistant: running $haok" || sum "FAIL Home Assistant not RUNNING"
   /usr/local/sbin/kuma-maint off >/dev/null || sum "FAIL Kuma maintenance did not turn off"
