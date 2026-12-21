@@ -6,6 +6,9 @@
     "username": "",
     "vip": false
   },
+  "altyazidb": {
+    "api_key": ""
+  },
   "analytics": {
     "enabled": true
   },
@@ -25,7 +28,13 @@
     "token": ""
   },
   "auth": {
+    "allow_iframe_embedding": false,
     "apikey": "<REDACTED>",
+    "oidc_allowed_subjects": [],
+    "oidc_client_id": "",
+    "oidc_client_secret_file": "",
+    "oidc_issuer": "",
+    "oidc_redirect_uri": "",
     "password": "<REDACTED>",
     "type": "form",
     "username": "<REDACTED>"
@@ -62,13 +71,16 @@
     "fallback_lang": "en",
     "hi_fallback": false,
     "included_codecs": [],
+    "prefer_embedded": false,
     "timeout": 600,
-    "unknown_as_fallback": false
+    "unknown_as_fallback": false,
+    "use_mediainfo": false
   },
   "general": {
     "adaptive_searching": true,
     "adaptive_searching_delay": "3w",
     "adaptive_searching_delta": "1w",
+    "allowed_hosts": [],
     "anti_captcha_provider": null,
     "auto_update": true,
     "base_url": "",
@@ -125,12 +137,14 @@
     "subfolder_custom": "",
     "subzero_mods": [],
     "theme": "auto",
+    "trusted_proxy": [],
     "upgrade_frequency": 12,
     "upgrade_manual": true,
     "upgrade_subs": true,
     "use_embedded_subs": true,
     "use_external_webhook": false,
     "use_jellyfin": false,
+    "use_m49_language_tag": false,
     "use_plex": false,
     "use_postprocessing": false,
     "use_postprocessing_threshold": false,
@@ -139,6 +153,7 @@
     "use_scenename": true,
     "use_sonarr": true,
     "use_whisper_fallback": false,
+    "use_whisper_fallback_on_import": false,
     "use_whisper_fallback_series": false,
     "utf8_encode": true,
     "wanted_search_frequency": 6,
@@ -208,6 +223,16 @@
       },
       {
         "enabled": false,
+        "name": "800.com",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "AMQP",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "AWS Simple Email Service (SES)",
         "url": null
       },
@@ -223,11 +248,6 @@
       },
       {
         "enabled": false,
-        "name": "Amazon Chime",
-        "url": null
-      },
-      {
-        "enabled": false,
         "name": "Apprise API",
         "url": null
       },
@@ -239,6 +259,11 @@
       {
         "enabled": false,
         "name": "Bark",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Better Stack",
         "url": null
       },
       {
@@ -298,6 +323,11 @@
       },
       {
         "enabled": false,
+        "name": "Delta Chat",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "DingTalk",
         "url": null
       },
@@ -348,6 +378,11 @@
       },
       {
         "enabled": false,
+        "name": "Flowtriq",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Fluxer",
         "url": null
       },
@@ -363,7 +398,22 @@
       },
       {
         "enabled": false,
+        "name": "GitHub",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "GoAlert",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Google Chat",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Gorush",
         "url": null
       },
       {
@@ -433,7 +483,17 @@
       },
       {
         "enabled": false,
+        "name": "Kook",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Kumulos",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "LFG Alarm",
         "url": null
       },
       {
@@ -448,12 +508,22 @@
       },
       {
         "enabled": false,
+        "name": "Lauther",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Line",
         "url": null
       },
       {
         "enabled": false,
         "name": "MSG91",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "MailerSend",
         "url": null
       },
       {
@@ -488,6 +558,11 @@
       },
       {
         "enabled": false,
+        "name": "Mobile Message",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Nextcloud",
         "url": null
       },
@@ -508,12 +583,12 @@
       },
       {
         "enabled": false,
-        "name": "NotificationAPI",
+        "name": "Notifico",
         "url": null
       },
       {
         "enabled": false,
-        "name": "Notifico",
+        "name": "Notifyre",
         "url": null
       },
       {
@@ -524,6 +599,11 @@
       {
         "enabled": false,
         "name": "Office 365",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "OneBot",
         "url": null
       },
       {
@@ -553,12 +633,17 @@
       },
       {
         "enabled": false,
-        "name": "Plivo",
+        "name": "Pinglet",
         "url": null
       },
       {
         "enabled": false,
-        "name": "PopcornNotify",
+        "name": "Pingram",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Plivo",
         "url": null
       },
       {
@@ -584,6 +669,11 @@
       {
         "enabled": false,
         "name": "PushMe",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "PushWard",
         "url": null
       },
       {
@@ -678,6 +768,11 @@
       },
       {
         "enabled": false,
+        "name": "SMSC",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "SMTP2Go",
         "url": null
       },
@@ -698,7 +793,22 @@
       },
       {
         "enabled": false,
+        "name": "SerwerSMS",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Signal API",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Signalgrid",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Simplepush",
         "url": null
       },
       {
@@ -738,6 +848,16 @@
       },
       {
         "enabled": false,
+        "name": "Squadcast",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Stackfield",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Streamlabs",
         "url": null
       },
@@ -763,7 +883,17 @@
       },
       {
         "enabled": false,
+        "name": "Telnyx",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Threema Gateway",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Trigv",
         "url": null
       },
       {
@@ -798,6 +928,11 @@
       },
       {
         "enabled": false,
+        "name": "WPUSH",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "WeChat (WeCom)",
         "url": null
       },
@@ -823,6 +958,21 @@
       },
       {
         "enabled": false,
+        "name": "YouLMK",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Zalo",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "Zoho Cliq",
+        "url": null
+      },
+      {
+        "enabled": false,
         "name": "Zoom",
         "url": null
       },
@@ -834,6 +984,16 @@
       {
         "enabled": false,
         "name": "httpSMS",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "ilert",
+        "url": null
+      },
+      {
+        "enabled": false,
+        "name": "incident.io",
         "url": null
       },
       {
@@ -894,6 +1054,10 @@
     "url": "",
     "username": ""
   },
+  "prijevodionline": {
+    "allow_paid_translations": false,
+    "api_key": ""
+  },
   "proxy": {
     "exclude": [
       "localhost",
@@ -953,6 +1117,9 @@
     "user_agent": "",
     "verify_ssl": true
   },
+  "subhd": {
+    "base_url": "https://subhd.tv"
+  },
   "subsarr": {
     "base_url": ""
   },
@@ -972,9 +1139,13 @@
       "blacklisted_languages": [],
       "blacklisted_providers": []
     },
+    "concurrent_syncs": 1,
     "debug": false,
+    "engine": "ffsubsync",
     "force_audio": false,
     "gss": true,
+    "lapse_path": "",
+    "lapse_url": "",
     "max_offset_seconds": 60,
     "no_fix_framerate": true,
     "quality_max_framerate_deviation": 0.1,
@@ -1007,8 +1178,15 @@
     "default_score": 50,
     "gemini_keys": [],
     "gemini_model": "gemini-2.0-flash",
+    "lingarr_timeout": 1920,
     "lingarr_token": "",
     "lingarr_url": "http://lingarr:9876",
+    "openai_api_key": "",
+    "openai_base_url": "",
+    "openai_model": "",
+    "openai_timeout": 180,
+    "translate_fallback_enabled": false,
+    "translate_fallback_source_language": "en",
     "translator_info": true,
     "translator_type": "google_translate"
   },
