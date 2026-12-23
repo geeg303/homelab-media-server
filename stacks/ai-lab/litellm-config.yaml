@@ -39,10 +39,35 @@ model_list:
       think: false   # with thinking on, Gemma 4 burned 12.8k tokens reasoning and returned no JSON
     model_info: { description: "Hindsight extraction: gaming PC, falls back to box CPU" }
   # Cloud models get added once a capped API key is saved (exercise 1). Example:
-  # - model_name: claude-haiku
-  #   litellm_params:
-  #     model: anthropic/claude-haiku-4-5
-  #     api_key: os.environ/ANTHROPIC_API_KEY
+  # Exercise 3: the "team chat" model apps call. Primary = gaming PC GPU; fallbacks in router_settings.
+  - model_name: euc-chat
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://192.0.2.50:11434
+      timeout: 10   # Ex3 lesson: PC off = packets dropped (no "refused"), so a long timeout looks like a hang
+      think: false
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000002
+    model_info: { description: "Ex3: PC Gemma -> box Qwen 4B -> Claude Haiku 5.5" }
+  # Cloud model (exercise 1). Key from set-ailab-key anthropic -> .env.litellm; price comes from LiteLLM's built-in cost map.
+  - model_name: claude-haiku
+    litellm_params:
+      model: anthropic/claude-haiku-4-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+    model_info: { description: "Claude Haiku 4.5 (Anthropic API, capped key)" }
+  # More Claude models (pinned versions, not -latest, so behaviour can't change under you). Price per 1M tokens in/out.
+  - model_name: claude-haiku-5
+    litellm_params: { model: anthropic/claude-haiku-5-5, api_key: os.environ/ANTHROPIC_API_KEY }
+    model_info: { description: "Claude Haiku 5.5 ($0.10 / $0.50)" }
+  - model_name: claude-sonnet
+    litellm_params: { model: anthropic/claude-sonnet-5-6, api_key: os.environ/ANTHROPIC_API_KEY }
+    model_info: { description: "Claude Sonnet 5.6 ($2 / $10)" }
+  - model_name: claude-opus
+    litellm_params: { model: anthropic/claude-opus-5-6, api_key: os.environ/ANTHROPIC_API_KEY }
+    model_info: { description: "Claude Opus 5.6 ($4 / $20)" }
+  - model_name: claude-fable
+    litellm_params: { model: anthropic/claude-fable-5-2, api_key: os.environ/ANTHROPIC_API_KEY }
+    model_info: { description: "Claude Fable 5.2 ($8 / $40, most expensive)" }
 
 litellm_settings:
   drop_params: true
@@ -54,7 +79,7 @@ router_settings:
   # PC off -> fail fast and skip it for 5 min (cooldown), then fall back to the box CPU model.
   allowed_fails: 1
   cooldown_time: 300
-  fallbacks: [{"memory-llm": ["box-qwen-4b"]}, {"gaming-pc-gemma": ["box-qwen-4b"]}]
+  fallbacks: [{"memory-llm": ["box-qwen-4b"]}, {"gaming-pc-gemma": ["box-qwen-4b"]}, {"euc-chat": ["box-qwen-4b", "claude-haiku-5"]}]
   # Exercise 3 adds more fallbacks here, e.g.  {"local-qwen": ["local-llama"]}
 
 general_settings:
