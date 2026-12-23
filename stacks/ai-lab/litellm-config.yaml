@@ -15,6 +15,29 @@ model_list:
       model: ollama_chat/llama3.2:1b
       api_base: http://ollama:11434
     model_info: { description: "Llama 3.2 1B on the box CPU" }
+  # Gaming PC GPU (RX 9070 XT, Ollama 0.40 at 192.0.2.50; firewall allows only this box). Only up when the PC is on.
+  - model_name: gaming-pc-gemma
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://192.0.2.50:11434
+      timeout: 300
+    model_info: { description: "Gemma 4 12B on the gaming PC GPU" }
+  # Bigger CPU fallback on the box (slow, but decent at structured output)
+  - model_name: box-qwen-4b
+    litellm_params:
+      model: ollama_chat/qwen3.5:4b
+      api_base: http://ollama:11434
+      timeout: 600
+      think: false   # thinking on CPU is far too slow for background jobs
+    model_info: { description: "Qwen3.5 4B on the box CPU (fallback when the PC is off)" }
+  # Alias used by Hindsight memory extraction (Dec 23, replaced Gemini). Falls back to box-qwen-4b.
+  - model_name: memory-llm
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://192.0.2.50:11434
+      timeout: 300
+      think: false   # with thinking on, Gemma 4 burned 12.8k tokens reasoning and returned no JSON
+    model_info: { description: "Hindsight extraction: gaming PC, falls back to box CPU" }
   # Cloud models get added once a capped API key is saved (exercise 1). Example:
   # - model_name: claude-haiku
   #   litellm_params:
@@ -28,7 +51,11 @@ litellm_settings:
 
 router_settings:
   num_retries: 1
-  # Exercise 3 adds fallbacks here, e.g.  fallbacks: [{"local-qwen": ["local-llama"]}]
+  # PC off -> fail fast and skip it for 5 min (cooldown), then fall back to the box CPU model.
+  allowed_fails: 1
+  cooldown_time: 300
+  fallbacks: [{"memory-llm": ["box-qwen-4b"]}, {"gaming-pc-gemma": ["box-qwen-4b"]}]
+  # Exercise 3 adds more fallbacks here, e.g.  {"local-qwen": ["local-llama"]}
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

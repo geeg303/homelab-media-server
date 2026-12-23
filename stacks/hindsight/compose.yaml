@@ -1,6 +1,8 @@
 # hindsight: self-hosted long-term memory for Hermes (added Dec 5 2026, user: "set this up and use it with you").
 # Hermes' hindsight plugin talks to the API on 127.0.0.1:8888 (mode local_external, bank "hermes").
-# Fact extraction uses Gemini (Google AI Studio key) (HINDSIGHT_API_LLM_API_KEY in .env, 600; user typed it on the box herself).
+# Fact extraction (Dec 23 2026, replaced Gemini after its credits ran out): via the box's LiteLLM gateway (ai-lab, :4000),
+# model alias "memory-llm" = Gemma 4 12B on the gaming PC GPU, falling back to Qwen3.5 4B on the box CPU when the PC is off.
+# HINDSIGHT_API_LLM_API_KEY in .env (600) is a LiteLLM virtual key limited to memory-llm (alias hindsight-memory).
 # Embeddings + reranking run locally on the CPU inside the container. Data (embedded Postgres) lives in
 # /opt/media/config/hindsight, which the nightly config backup covers.
 # API and UI listen on localhost ONLY: the memories contain everything we discuss, and the UI has no login.
@@ -13,8 +15,10 @@ services:
     env_file: .env
     environment:
       TZ: Region/City
-      HINDSIGHT_API_LLM_PROVIDER: gemini
-      HINDSIGHT_API_LLM_MODEL: gemini-3.8-flash
+      HINDSIGHT_API_LLM_PROVIDER: openai
+      HINDSIGHT_API_LLM_MODEL: memory-llm
+      HINDSIGHT_API_LLM_BASE_URL: http://192.0.2.242:4000/v1
+      HINDSIGHT_API_LLM_TIMEOUT: "600"   # CPU fallback is slow
       HINDSIGHT_API_WORKER_ID: hindsight   # stable id so queued work survives container recreation
     ports:
       - "127.0.0.1:8888:8888"
