@@ -35,4 +35,15 @@ Kuma push monitor + Homepage tile, a box health endpoint for the phone to poll, 
 
 ## Open questions
 - Where to mount/park it: near the router/UPS, on a charger, with Wi-Fi signal.
-- Does the box have a UPS? If yes, also alert on "on battery" from the UPS. If no, consider one (the phone can only report the outage, not keep the box up).
+- Is the router/modem on a UPS too? If yes, the box can report outages itself while the internet stays up; the phone covers the case where it doesn't.
+
+## UPS (answered 2026-12-23)
+The box and the gaming PC are each on an **APC Back-UPS 1500**. On Dec 23 the box saw no UPS on USB (`lsusb` shows no APC device; no NUT/apcupsd installed), so the UPS can't tell the box anything yet.
+Planned add-on (can be done before the phone project):
+1. user plugs the UPS's USB data cable into the box.
+2. Install NUT on the box (`usbhid-ups` driver): battery %, runtime, on-battery/low-battery status.
+3. Alerts: ntfy on "on battery" / "power back" / "low battery" (fast path while the router is still up).
+4. Graceful shutdown on low battery through the existing `box-shutdown` (stops HA VM cleanly, pauses Tdarr) instead of a hard power cut like Dec 9.
+5. HA NUT integration, Homepage tile, Kuma monitor.
+6. Gaming PC: APC's USB + Windows battery settings (sleep/hibernate on low battery); optional.
+The phone (Part A) stays useful as the independent path when the internet itself is out.
