@@ -35,7 +35,7 @@ Kuma push monitor + Homepage tile, a box health endpoint for the phone to poll, 
 
 ## Open questions
 - Where to mount/park it: near the router/UPS, on a charger, with Wi-Fi signal.
-- Is the router/modem on a UPS too? If yes, the box can report outages itself while the internet stays up; the phone covers the case where it doesn't.
+- Router/modem: on a **UniFi UPS** (answered 2026-12-23), so during a power cut the internet stays up for a while and the box can send its own alerts. The phone remains the backup path for an ISP outage or once the UniFi UPS runs flat. The UniFi UPS also reports to the UniFi controller/app (its power-loss notifications, and possibly its status via the UniFi API, are a second source to check when we build this).
 
 ## UPS (answered 2026-12-23)
 The box and the gaming PC are each on an **APC Back-UPS 1500**. On Dec 23 the box saw no UPS on USB (`lsusb` shows no APC device; no NUT/apcupsd installed), so the UPS can't tell the box anything yet.
