@@ -275,10 +275,10 @@ p.box("<b>netscaler-lab</b> · shut off<br>" + small("2 vCPU, 4 GB · NetScaler 
       310, 34, 240, 106, "off", parent=vms, fs=11, extra="dashed=1;")
 st = p.group("Storage", 950, 565, 920, 150, "store")
 p.box("<b>/data</b> · mergerfs (mfs create, 100 G min free) · 66 TB, 17 TB used<br>" + small(
-      "disk1-9: 8 TB each (Seagate IronWolf / BarraCuda, WD) · ext4<br>media library + downloads · Plex reads, Tdarr replaces"),
+      "enclosure A: 5 × Seagate (2 IronWolf CMR, 3 BarraCuda SMR) = disk1, 2, 7, 8, 9<br>enclosure B: 5 × WD80EMAZ = disk3-6 + the backup disk · all ext4 · no parity"),
       10, 34, 460, 106, "store", parent=st, fs=11)
 p.box("<b>/mnt/backup</b> 8 TB WD (375 G used) · <b>/scratch</b> NVMe<br>" + small(
-      "backup-to-wd + media-config-backup timers<br>/scratch = Tdarr cache, temp files<br>2 × JMS567 USB 3 enclosures (5 + 5 disks)"),
+      "daily backup-to-wd: config backups + /data/review<br>(phone backups, photos, music) · not the media library<br>/scratch = Tdarr cache, SAB incomplete, temp files"),
       480, 34, 430, 106, "store", parent=st, fs=11)
 nets = p.group("Docker networks", 20, 690, 330, 150, "mon", fs=12)
 p.text("• <b>media</b>: arr stack ↔ Plex, Tdarr<br>• <b>ai-lab_default</b>, <b>hindsight_default</b><br>• <b>crypto_default</b><br>"
@@ -431,7 +431,7 @@ for i, (t, d) in enumerate(steps):
     if prev:
         p.edge(prev, c, "", color="#d6b656", width=2.5, ex=(1, 0.5), en=(0, 0.5))
     prev = c
-p.text("<b>Backups</b>: app configs nightly (media-config-backup) and /data essentials to the 8 TB WD (backup-to-wd) · HA has its own backups · "
+p.text("<b>Backups</b>: daily backup-to-wd copies the config backups and /data/review (phone backups, photos, recordings, music; deletions kept 30 days) to the 8 TB WD · the media library itself has no copy or parity · HA has its own backups · "
        "box config lives in git (example-owner/media-server, private) via sync-from-box.sh, with a scrubbed public mirror · every change goes in CHANGELOG.md<br><br>"
        "<b>Safety rules</b>: approval before destructive steps · secrets never in chat or command lines (0600 files, key-drop page) · "
        "never edit maintenance scripts while box-maintenance is running", 14, 176, 1370, 110, parent=pw, fs=11)

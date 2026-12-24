@@ -4,7 +4,7 @@
 
 Dell OptiPlex running a fully containerized Plex + *arr stack on Ubuntu Server, built incrementally with [Hermes](https://hermes-agent.nousresearch.com) doing the driving and every destructive step gated behind explicit human approval.
 
-> **Status (2026-11-08):** all 21 containers running; media apps configured and wired but started **without `/data`** (no-data overrides) until the pool exists. NTFS → ext4 storage migration in progress (round 2 of 5, live progress tile on Homepage).
+> **Status (2026-12-23):** 44 containers running across 12 compose stacks, plus 2 VMs (Home Assistant OS, NetScaler lab). NTFS → ext4 storage migration **finished Nov 16** (all 5 rounds); the `/data` mergerfs pool spans 9 data disks. Full diagram: [diagrams/](diagrams/).
 
 ## Hardware
 
@@ -16,7 +16,7 @@ Dell OptiPlex running a fully containerized Plex + *arr stack on Ubuntu Server, 
 | RAM | 32 GB |
 | OS disk | Crucial P3 500 GB NVMe (`nvme1n1`, serial …XXXX) — LVM, root grown to 300 G |
 | Scratch disk | Crucial P3 500 GB NVMe (`nvme0n1`, serial …XXXX) — ext4, `/scratch` (SAB incomplete, Tdarr cache, Plex transcode, config backups) |
-| Media storage | 5 × **Seagate 8 TB** in a single USB 3.0 enclosure (JMicron JMS567 bridge, BOT, ~400 MB/s shared): 2 × IronWolf ST8000VN004 (CMR), 3 × BarraCuda ST8000DM004 (SMR). **Planned (Nov 10):** second identical enclosure with 5 × WD80EMAZ 8 TB (CMR) → 8 data + 2 parity |
+| Media storage | **10 × 8 TB** in two USB 3.0 enclosures (JMicron JMS567 bridges, BOT, ~400 MB/s shared per enclosure, separate rear ports). **Enclosure A:** 5 × Seagate: 2 × IronWolf ST8000VN004 (CMR), 3 × BarraCuda ST8000DM004 (SMR). **Enclosure B:** 5 × WD80EMAZ (CMR). **9 data disks** (disk1-9, ext4) pooled by mergerfs as `/data` (66 TB, ~17 TB used) + **1 × WD80EMAZ backup disk** (`/mnt/backup`). No parity: SnapRAID is not set up (see Storage design). |
 | Network | Intel **AX211** Wi-Fi 6E — 5 GHz ch 40, 80 MHz, ~720/612 Mb/s PHY. Ethernet (I219-LM) present but no cable run. |
 
 ## OS & platform
@@ -28,7 +28,7 @@ Dell OptiPlex running a fully containerized Plex + *arr stack on Ubuntu Server, 
 | Tailscale | 1.104.5 (host install; zero forwarded ports) |
 | ntfsck (ntfsprogs-plus) | 1.0.0, built from upstream source into /usr/local |
 | smartmontools | 7.5 |
-| mergerfs / SnapRAID | planned: 2.40.2 / 13.0 (installed at pool creation) |
+| mergerfs / SnapRAID | mergerfs 2.40.2 (pool live since the migration) · SnapRAID not installed (no parity yet) |
 
 ## Application stack
 
@@ -98,7 +98,7 @@ flowchart TD
     RECYCLARR[Recyclarr<br/>TRaSH profiles, 04:00] -- quality profiles --> SONARR & RADARR
     SONARR & RADARR -- "nzb + category tv/movies" --> SAB[SABnzbd :8080]
     SAB -- "incomplete" --> SCRATCH[(/scratch NVMe)]
-    SAB -- "complete" --> DATA[(/data mergerfs pool<br/>5x8TB USB ext4)]
+    SAB -- "complete" --> DATA[(/data mergerfs pool<br/>9x8TB USB ext4)]
     SONARR & RADARR -- "hardlink/atomic move<br/>/data/usenet to /data/media" --> DATA
     BAZARR[Bazarr :6767] -- subtitles --> DATA
     DATA -- media/tv + media/movies --> PLEX[Plex :32400<br/>QSV hw transcode]
@@ -133,18 +133,18 @@ flowchart LR
 ## Storage design
 
 ```
-/data                    mergerfs pool over /mnt/disk1..4 (category.create=mfs, minfreespace=100G)
+/data                    mergerfs pool over /mnt/disk1..9 (category.create=mfs, minfreespace=100G)
 ├── usenet/complete/{tv,movies}     same filesystem as media => hardlinks + atomic moves (TRaSH layout)
 └── media/{tv,movies}
 /scratch                 NVMe: SAB incomplete, Tdarr cache, Plex transcode, config backups, safekeep
 /mnt/diskN               ext4 by-UUID, nofail, chattr +i mountpoints (a missing disk can never fill /)
 ```
 
-Safety rails: Plex auto-empty-trash off + media deletion off; Maintainerr has no filesystem access; SnapRAID (planned, IronWolf parity) skips sync on mass deletions; Docker is ordered after the mounts; Uptime Kuma push monitors fire if a mount vanishes.
+Safety rails: Plex auto-empty-trash off + media deletion off; Maintainerr has no filesystem access; no parity disk today (SnapRAID was planned but not set up; /mnt/backup holds daily copies of the config backups and `/data/review` (phone backups, photos, recordings, music; deletions kept 30 days), not the media library); Docker is ordered after the mounts; Uptime Kuma push monitors fire if a mount vanishes.
 
-## Migration (in progress)
+## Migration (done Nov 16)
 
-28 TB of existing media is being moved from NTFS to ext4 **in place** — no spare hardware — by emptying one disk at a time onto the others, checksum-verifying every file (`rsync -rc`), and only then formatting the source, each format behind a separate human OK. Full procedure: [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md). Live log: [docs/PHASE4-LOG.md](docs/PHASE4-LOG.md).
+28 TB of existing media was moved from NTFS to ext4 **in place** — no spare hardware — by emptying one disk at a time onto the others, checksum-verifying every file (`rsync -rc`), and only then formatting the source, each format behind a separate human OK. All 5 rounds finished with 0 diffs. Full procedure: [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md). Live log: [docs/PHASE4-LOG.md](docs/PHASE4-LOG.md).
 
 ## Repo layout
 
