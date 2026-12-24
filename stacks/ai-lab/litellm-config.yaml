@@ -37,6 +37,7 @@ model_list:
       api_base: http://192.0.2.50:11434
       timeout: 300
       think: false   # with thinking on, Gemma 4 burned 12.8k tokens reasoning and returned no JSON
+      num_ctx: 32768 # Hindsight prompts reach ~23k tokens; Ollama's 16k default rejected ~60% of them (HTTP 400)
     model_info: { description: "Hindsight extraction: gaming PC, falls back to box CPU" }
   # Cloud models get added once a capped API key is saved (exercise 1). Example:
   # Exercise 3: the "team chat" model apps call. Primary = gaming PC GPU; fallbacks in router_settings.
