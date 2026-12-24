@@ -87,6 +87,47 @@ model_list:
       timeout: 180
       think: false   # Qwen thinks by default; 400 tokens of reasoning came back as an empty answer
     model_info: { description: "Gaming PC: Qwen 3.6 35B-A3B MoE (Q3, ~15 GB, ~46 tok/s). Manual use only." }
+  - model_name: pc-qwen-27b
+    litellm_params:
+      model: ollama_chat/hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q3_K_XL
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+      think: false
+    model_info: { description: "Gaming PC: Qwen 3.8 27B dense (UD-Q3_K_XL, ~13 GB, ~15 tok/s). Manual use only." }
+  - model_name: pc-qwen-27b-iq4
+    litellm_params:
+      model: ollama_chat/hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ4_XS
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+      think: false
+    model_info: { description: "Gaming PC: Qwen 3.8 27B dense (UD-IQ4_XS, ~14 GB, ~11 tok/s, less compression). Manual use only." }
+  - model_name: pc-gpt-oss-20b
+    litellm_params:
+      model: ollama_chat/gpt-oss:20b
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+    model_info: { description: "Gaming PC: OpenAI gpt-oss 20B (MXFP4, ~13 GB). Reasons by default: give max_tokens >= 300. Manual use only." }
+  - model_name: pc-minicpm-15b
+    litellm_params:
+      model: ollama_chat/hf.co/openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+      think: false
+    model_info: { description: "Gaming PC: MiniCPM5 15B-A2.5B MoE (Q4_K_M, ~8.5 GB). Manual use only." }
+  - model_name: pc-ornith-35b
+    litellm_params:
+      model: ollama_chat/hf.co/mudler/Ornith-1.5-35B-A3B-APEX-GGUF:Ornith-1.5-35B-A3B-APEX-I-Mini.gguf
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+      think: false
+    model_info: { description: "Gaming PC: Ornith 1.5 35B-A3B MoE (Qwen-based, ~13.4 GB). Manual use only." }
+  - model_name: pc-qwen4-35b
+    litellm_params:
+      model: ollama_chat/qwen4-35b-a3b:iq3_xxs
+      api_base: http://192.0.2.50:11434
+      timeout: 600
+      think: false
+    model_info: { description: "Gaming PC: Qwen 4 35B-A3B (IQ3_XXS, ~35 GB: does NOT fit 16 GB VRAM, mostly runs from system RAM, very slow). Manual use only." }
 litellm_settings:
   drop_params: true
   callbacks: ["langfuse_otel"]
