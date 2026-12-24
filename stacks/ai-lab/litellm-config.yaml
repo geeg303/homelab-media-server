@@ -70,6 +70,23 @@ model_list:
     litellm_params: { model: anthropic/claude-fable-5-2, api_key: os.environ/ANTHROPIC_API_KEY }
     model_info: { description: "Claude Fable 5.2 ($8 / $40, most expensive)" }
 
+  # Gaming PC Qwen models: manual selection only (no fallbacks, not in any auto-routing).
+  # Ollama on the PC loads ONE model at a time (OLLAMA_MAX_LOADED_MODELS=1), so calling these
+  # unloads gemma4:12b (memory-llm) and a swap costs ~50-60 s each way -> long timeouts.
+  - model_name: pc-qwen-9b
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b-q8_0
+      api_base: http://192.0.2.50:11434
+      timeout: 180
+      think: false   # Qwen thinks by default; 400 tokens of reasoning came back as an empty answer
+    model_info: { description: "Gaming PC: Qwen 3.5 9B (Q8, ~10 GB, ~60 tok/s). Manual use only." }
+  - model_name: pc-qwen-35b
+    litellm_params:
+      model: ollama_chat/hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q3_K_S
+      api_base: http://192.0.2.50:11434
+      timeout: 180
+      think: false   # Qwen thinks by default; 400 tokens of reasoning came back as an empty answer
+    model_info: { description: "Gaming PC: Qwen 3.6 35B-A3B MoE (Q3, ~15 GB, ~46 tok/s). Manual use only." }
 litellm_settings:
   drop_params: true
   callbacks: ["langfuse_otel"]
