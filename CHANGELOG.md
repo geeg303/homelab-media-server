@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-12-07
 
+- 2026-12-23: draw.io desktop 33.0.6 installed on the box (user: "Install it on the box"): official jgraph .deb from GitHub, sha256-verified (package `draw.io`, `/usr/bin/drawio`), plus `xvfb`, `xauth`, DejaVu/Noto emoji fonts for headless export. Wrapper `~/.hermes/scripts/drawio-export in.drawio out.{png,svg,pdf}` (xvfb-run, --no-sandbox, PNG at 2x). Test diagram exported to PNG/SVG in ~2 s and rendered correctly. No apt repo, so updates are manual (new .deb).
 - 2026-12-23: ai-lab: dropped gateway entries pc-qwen-35b, pc-qwen-27b, pc-minicpm-15b, pc-ornith-35b (Claude removed those models from the gaming PC while testing Strata). Backup .bak-pre-pcprune. Remaining PC models: gemma4:12b, qwen3.5:9b-q8_0, gpt-oss:20b, Qwen3.8-27B UD-IQ4_XS. Ollama on the PC paused during Claude's Strata tests; memory-llm falls back to box-qwen-4b.
 - 2026-12-23: ai-lab: deleted qwen4-35b-a3b:iq3_xxs (34.7 GB) from the gaming PC via the Ollama API and removed `pc-qwen4-35b` from the gateway (backup .bak-pre-rmqwen4). It didn't fit 16 GB of VRAM; one test call made the next memory-llm call take 215 s. The PC now has 8 models (94 GB).
 - 2026-12-23: ai-lab: every gaming-PC Ollama model is now in the gateway, manual only (no fallbacks, no team access): pc-qwen-27b, pc-qwen-27b-iq4, pc-gpt-oss-20b, pc-minicpm-15b, pc-ornith-35b, pc-qwen4-35b (35 GB, spills to RAM; ~3.5 min/call and it delays memory-llm). All tested 200 via the gateway with no fallback. Backups .bak-pre-pc27b, .bak-pre-pcall.
