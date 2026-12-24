@@ -606,6 +606,51 @@ nb = maint["sub_button"]["bottom"][1]["origami_tiles"]
 nb["state"] = "${isNaN(Date.parse(state)) ? 'Not scheduled' : " + nb["state"].strip()[2:-1] + "}"
 srv["cards"][0]["cards"] = cards + [box_list, sab_keys, maint_hdr, maint]
 
+# --- UPS (NUT on the box, APC Back-UPS NS 1500M2 shared by the box and the gaming PC): a section in the server pop-up,
+# and a red favorites tile, first, while the power is out (on battery)
+UPS = {k: f"sensor.apc_{k}" for k in ("status", "status_data", "battery_charge", "battery_runtime", "load", "input_voltage", "alarms", "self_test_result")}
+JS_UPS_OB = f"(states('{UPS['status_data']}') || '').split(' ').includes('OB')"
+if have(UPS["battery_charge"]):
+    ups_j = (f"{{%- set s = states('{UPS['status_data']}').split(' ') -%}}"
+             f"{{%- set a = states('{UPS['alarms']}') -%}}"
+             "{%- if 'OB' in s and 'LB' in s -%}Battery low, shutting down"
+             "{%- elif 'OB' in s -%}Show 53 out, on battery"
+             "{%- elif 'RB' in s or 'eplace' in a -%}Replace battery"
+             "{%- elif 'OL' in s -%}Show 53 OK{%- else -%}{{ states('" + UPS["status"] + "') }}{%- endif -%}")
+    ups_state = f"{{{{ (states('{UPS['battery_runtime']}') | float(0) / 60) | round(0) | int }}}} min of battery"
+    ups_top = copy.deepcopy(up_top)
+    ups_top.update(entity=UPS["battery_charge"], icon="mdi:battery-charging-high", name=ups_j, state_content=ups_state)
+    ups_top["tap_action"] = {"action": "more-info"}; ups_top["button_action"] = {"tap_action": {"action": "more-info"}}
+    ups_top["sub_button"] = {"main": [chip(UPS["battery_charge"], "Charge"), chip(UPS["load"], "Load")]}
+    rt_tpl = "${(m => isNaN(m) ? '–' : m + ' min')(Math.round(parseFloat(state) / 60))}"
+    ups_grid = {"type": "custom:bubble-card", "card_type": "sub-buttons", "modules": ["origami_base", "origami_tiles"],
+                "origami_tiles": {"layout": "grid", "columns": 2}, "sub_button": {"main": [], "bottom": [
+                    {"entity": UPS["battery_charge"], "name": "Charge", "icon": "mdi:battery", "tap_action": {"action": "more-info"},
+                     "origami_tiles": {"state": "${num(state, 0, '%')}",
+                                       "color": "${(c => c < 35 ? 'var(--error-color)' : c < 80 ? 'var(--heat-color)' : 'var(--green-color)')(parseFloat(state))}"}},
+                    {"entity": UPS["battery_runtime"], "name": "Runtime", "icon": "mdi:timer-sand", "tap_action": {"action": "more-info"},
+                     "origami_tiles": {"state": rt_tpl,
+                                       "color": "${(s => s < 420 ? 'var(--error-color)' : s < 900 ? 'var(--heat-color)' : 'var(--green-color)')(parseFloat(state))}"}},
+                    {"entity": UPS["load"], "name": "Load", "icon": "mdi:flash", "tap_action": {"action": "more-info"},
+                     "origami_tiles": {"state": "${num(parseFloat(state) * 9, 0) + ' W'}",   # 900 W nominal; the % is in the chip above
+                                       "color": "${parseFloat(state) > 60 ? 'var(--heat-color)' : 'var(--blue-color)'}"}},
+                    {"entity": UPS["input_voltage"], "name": "Wall", "icon": "mdi:power-plug", "tap_action": {"action": "more-info"},
+                     "origami_tiles": {"state": f"${{{JS_UPS_OB} ? 'Out' : num(state, 0) + ' V'}}",
+                                       "color": f"${{{JS_UPS_OB} ? 'var(--error-color)' : 'var(--green-color)'}}",
+                                       "state_color": f"${{{JS_UPS_OB} ? 'var(--error-color)' : ''}}"}}]}}
+    srv["cards"][0]["cards"] += [section_hdr("Battery backup", "History", nav(f"/history?entity_id={UPS['battery_charge']},{UPS['battery_runtime']},{UPS['load']}")),
+                                 ups_top, ups_grid]
+    fav_tiles["sub_button"]["bottom"].append(
+        {"name": "Outage", "entity": UPS["battery_runtime"], "icon": "mdi:power-plug-off",
+         # a tile fits about six letters: the runtime left; charge and load are in the pop-up
+         "origami_tiles": {"name": "Outage", "state": "${Math.round(parseFloat(state) / 60) + ' min'}",
+                           "color": "var(--error-color)", "order": -4},
+         "visibility": [{"condition": "state", "entity": UPS["status_data"],
+                         "state": ["OB", "OB DISCHRG", "OB LB", "OB DISCHRG LB", "OB LB DISCHRG", "OB FSD", "OB DISCHRG FSD", "OB LB FSD", "OB DISCHRG LB FSD"]}],
+         "tap_action": nav("#popup_server")})
+else:
+    print("ups: sensor.apc_battery_charge missing, UPS section skipped")
+
 # --- menu (Origami Header): the header goes, the menu slides down with shortcuts and the server card. Edit = the menu's Edit or ?edit=1
 menu = None
 if HAS_HEADER:

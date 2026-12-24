@@ -122,6 +122,23 @@
           label: Containers
         - field: failed_units
           label: Failed units
+  - UPS:
+      href: "http://192.0.2.150/origami-home/home#popup_server"
+      icon: mdi-battery-charging-high
+      description: APC Back-UPS NS 1500M2 via NUT → HA · box shuts down at <35% or <7 min; gaming PC on battery
+      widget:
+        type: homeassistant
+        url: "http://192.0.2.150"
+        key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+        custom:
+        - state: sensor.apc_status_data
+          label: Status
+        - state: sensor.apc_battery_charge
+          label: Charge
+        - template: "{{ states('sensor.apc_battery_runtime') }} s"
+          label: Runtime
+        - template: "{{ states('sensor.apc_load') }}% · {{ states('sensor.apc_input_voltage') }} V in"
+          label: Load / input
   - CPU:
       href: "http://192.0.2.242:61208"
       icon: mdi-cpu-64-bit

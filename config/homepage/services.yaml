@@ -657,6 +657,23 @@
         version: 4
         metric: info
         chart: false
+  - UPS battery backup:
+      href: "http://192.0.2.150/origami-home/home#popup_server"
+      icon: mdi-battery-charging-high
+      description: the battery box under the desk (APC 1500) keeping the box + gaming PC alive in a power cut
+      widget:
+        type: homeassistant
+        url: "http://192.0.2.150"
+        key: "{{HOMEPAGE_VAR_HA_TOKEN}}"
+        custom:
+        - state: sensor.apc_status
+          label: Show 53
+        - state: sensor.apc_battery_charge
+          label: Battery
+        - template: "{{ (states('sensor.apc_battery_runtime') | float(0) / 60) | round(0) | int }} min"
+          label: Runtime
+        - template: "{{ states('sensor.apc_load') }}% · {{ (states('sensor.apc_load') | float(0) * 9) | round(0) | int }} W"
+          label: Load
   - Beszel box monitor:
       icon: beszel.png
       description: "Click for history graphs: CPU, RAM, GPU, temps, every disk + SMART, all containers"
