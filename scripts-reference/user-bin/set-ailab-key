@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # set-ailab-key: store a provider API key for the ai-lab LiteLLM proxy without it touching chat or a command line.
-# Usage (on the box):  set-ailab-key openrouter|anthropic|openai|gemini
+# Usage (on the box):  set-ailab-key openrouter|anthropic|openai|gemini|strata
 # Prompts twice (hidden), validates with the provider, rewrites only that KEY= line in
 # /opt/media/stacks/ai-lab/.env.litellm (600), then recreates the litellm container.
 set -euo pipefail
@@ -10,7 +10,8 @@ case "${1:-}" in
   anthropic)  VAR=ANTHROPIC_API_KEY;  URL=https://api.anthropic.com/v1/models; HDR="x-api-key:" ;;
   openai)     VAR=OPENAI_API_KEY;     URL=https://api.openai.com/v1/models; HDR="Authorization: Bearer" ;;
   gemini)     VAR=GEMINI_API_KEY;     URL=""; HDR="" ;;
-  *) echo "usage: set-ailab-key openrouter|anthropic|openai|gemini"; exit 2 ;;
+  strata)     VAR=STRATA_API_KEY;     URL=http://192.0.2.50:8080/v1/models; HDR="Authorization: Bearer" ;;
+  *) echo "usage: set-ailab-key openrouter|anthropic|openai|gemini|strata"; exit 2 ;;
 esac
 read -rsp "Paste the $1 API key (hidden): " k1; echo
 read -rsp "Paste it again: " k2; echo
