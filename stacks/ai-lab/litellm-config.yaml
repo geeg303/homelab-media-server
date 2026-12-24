@@ -121,13 +121,6 @@ model_list:
       timeout: 240
       think: false
     model_info: { description: "Gaming PC: Ornith 1.5 35B-A3B MoE (Qwen-based, ~13.4 GB). Manual use only." }
-  - model_name: pc-qwen4-35b
-    litellm_params:
-      model: ollama_chat/qwen4-35b-a3b:iq3_xxs
-      api_base: http://192.0.2.50:11434
-      timeout: 600
-      think: false
-    model_info: { description: "Gaming PC: Qwen 4 35B-A3B (IQ3_XXS, ~35 GB: does NOT fit 16 GB VRAM, mostly runs from system RAM, very slow). Manual use only." }
 litellm_settings:
   drop_params: true
   callbacks: ["langfuse_otel"]
