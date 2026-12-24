@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2026-12-07
 
+- 2026-12-23: ai-lab: dropped gateway entries pc-qwen-35b, pc-qwen-27b, pc-minicpm-15b, pc-ornith-35b (Claude removed those models from the gaming PC while testing Strata). Backup .bak-pre-pcprune. Remaining PC models: gemma4:12b, qwen3.5:9b-q8_0, gpt-oss:20b, Qwen3.8-27B UD-IQ4_XS. Ollama on the PC paused during Claude's Strata tests; memory-llm falls back to box-qwen-4b.
 - 2026-12-23: ai-lab: deleted qwen4-35b-a3b:iq3_xxs (34.7 GB) from the gaming PC via the Ollama API and removed `pc-qwen4-35b` from the gateway (backup .bak-pre-rmqwen4). It didn't fit 16 GB of VRAM; one test call made the next memory-llm call take 215 s. The PC now has 8 models (94 GB).
 - 2026-12-23: ai-lab: every gaming-PC Ollama model is now in the gateway, manual only (no fallbacks, no team access): pc-qwen-27b, pc-qwen-27b-iq4, pc-gpt-oss-20b, pc-minicpm-15b, pc-ornith-35b, pc-qwen4-35b (35 GB, spills to RAM; ~3.5 min/call and it delays memory-llm). All tested 200 via the gateway with no fallback. Backups .bak-pre-pc27b, .bak-pre-pcall.
 - 2026-12-23: Laptop -> box SSH (user asked). New key on the laptop `~user/.ssh/id_ed25519_box` (ed25519, no passphrase, comment user@cachmeoutsidehowboutdat) appended to box `~/.ssh/authorized_keys` (backup `authorized_keys.bak-20261223`). Laptop `~/.ssh/config`: `box` = 192.0.2.242, `box-ts` = 100.64.0.11 (Tailscale), user user; box host keys pinned in laptop known_hosts from /etc/ssh on the box. Tested both as user: OK. Box sshd stays keys-only.
