@@ -93,6 +93,40 @@ model_list:
       api_base: http://192.0.2.50:11434
       timeout: 240
     model_info: { description: "Gaming PC: OpenAI gpt-oss 20B (MXFP4, ~13 GB). Reasons by default: give max_tokens >= 300. Manual use only." }
+
+  # Exercise 13 (harness bake-off): one alias per local model for desktop harnesses (Cherry Studio, Jan, AnythingLLM,
+  # Goose, Open WebUI, Claude Code). 32k context because harness system prompts + tool schemas are large (Ollama's
+  # default 16k truncates them). NO fallbacks on purpose: a failure should show the local model's limits, not be hidden.
+  # harness-gemma matches memory-llm's model + num_ctx, so both share one loaded copy (no reload).
+  - model_name: harness-gemma
+    litellm_params:
+      model: ollama_chat/gemma4:12b
+      api_base: http://192.0.2.50:11434
+      timeout: 240   # a model swap on the PC costs ~50-60 s
+      think: false
+      num_ctx: 32768
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000002
+    model_info: { description: "Ex13: gaming PC Gemma 4 12B, 32k ctx, vision + tools", supports_function_calling: true, supports_vision: true }
+  - model_name: harness-qwen
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b-q8_0
+      api_base: http://192.0.2.50:11434
+      timeout: 240
+      think: false
+      num_ctx: 32768
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000002
+    model_info: { description: "Ex13: gaming PC Qwen 3.5 9B Q8, 32k ctx, strong tool calling (swaps out Gemma)", supports_function_calling: true }
+  - model_name: harness-gptoss
+    litellm_params:
+      model: ollama_chat/gpt-oss:20b
+      api_base: http://192.0.2.50:11434
+      timeout: 300
+      num_ctx: 32768
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000002
+    model_info: { description: "Ex13: gaming PC gpt-oss 20B, 32k ctx, always reasons (swaps out Gemma)", supports_function_calling: true }
 litellm_settings:
   drop_params: true
   callbacks: ["langfuse_otel"]
