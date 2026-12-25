@@ -209,7 +209,7 @@
     function selftest(S) {
       return fetchJSON(proxyURL(S.selftest)).then(function (j) {
         if (!j || !j.now || /all passed/i.test(j.now)) return null;   // finished + passed: off the ticker
-        return [{ label: "NEW DRIVES", text: clean(j.now), bad: /fail|error/i.test(j.now) }];
+        return [{ label: "DRIVE SELF-TEST", text: clean(j.now), bad: /fail|error/i.test(j.now) }];
       });
     },
     function tdarr(S) {

@@ -1465,9 +1465,9 @@
           label: Health
         - field: updated
           label: Last update
-  - New drives self-test:
+  - Drive self-test:
       icon: mdi-harddisk
-      description: SMART long test, 5× WD 8 TB (second enclosure)
+      description: SMART long test · disk1 (oldest drive, 62k h) · ~17 h, read-only
       widget:
         type: customapi
         url: "http://status/selftest.json"
@@ -1477,15 +1477,7 @@
         - field: now
           label: Verdict
         - field: bay1
-          label: Bay 1
-        - field: bay2
-          label: Bay 2
-        - field: bay3
-          label: Bay 3
-        - field: bay4
-          label: Bay 4
-        - field: bay5
-          label: Bay 5
+          label: disk1
         - field: updated
           label: Checked
   - Tdarr conversions (live):
