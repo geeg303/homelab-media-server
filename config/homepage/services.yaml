@@ -172,7 +172,7 @@
   - AI Lab · LiteLLM gateway:
       href: "http://192.0.2.242:4000/ui"
       icon: mdi-router-network
-      description: user's AI-engineer training dojo! One door for every AI model, with team keys, budgets and a spend counter. Exercises live in the litellm-lab repo.
+      description: My AI gateway lab. One door for every AI model, with team keys, budgets and a spend counter. Exercises live in the gateway lab repo.
       server: box
       container: litellm
       showStats: true

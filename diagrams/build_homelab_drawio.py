@@ -383,7 +383,7 @@ p.edge(mods, gpc, "primary (PC on)", width=2, color="#b85450", ex=(1, p.fy(mods,
 p.edge(mods, ant2, "paid", dashed=True, ex=(1, p.fy(mods, 768)), en=(0, 0.5))
 p.text("<b>Projects Hermes runs</b><br>• Crypto bots: 4 simulated bots + dashboard :8050 (Binance blocked → local simulator)<br>"
        "• Options bot: Alpaca paper trading only, parked after phase 2<br>• Games: Alexa Ridge (public repo) · Echoes of Ember (pygame, CI)<br>"
-       "• litellm-lab repo: exercises 1-12, study notes", 20, 600, 300, 170, fs=11)
+       "• gateway lab repo: exercises 1-12, study notes", 20, 600, 300, 170, fs=11)
 
 # =====================================================================================================
 # Page 5: Monitoring, power, maintenance
