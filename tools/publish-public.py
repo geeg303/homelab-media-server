@@ -7,7 +7,7 @@ Private repo (exact values, for recovery):  ~/projects/media-server-repo   -> gi
 Public mirror (scrubbed, shareable):        ~/projects/media-server-public -> github.com/example-owner/homelab-media-server (public)
 Sanitize map (private, never committed):   ~/projects/media-server-stack/sanitize-map.json
 
-Show 62: wording rules from the map ("phrases"), IPs (LAN, Tailscale, and HA entity-id form 192_168_x_y), MAC addresses, Wi-Fi SSID, disk serials, filesystem/partition UUIDs and other UUIDs
+Replaces: wording rules from the map ("phrases"), IPs (LAN, Tailscale, and HA entity-id form 192_168_x_y), MAC addresses, Wi-Fi SSID, disk serials, filesystem/partition UUIDs and other UUIDs
 (Notion IDs etc.), tailnet name, usernames/real name/e-mail/GitHub handle, Discord IDs, Notion links, personal folder
 names, and every TV show / movie / episode title. Placeholders are stable between runs (stored in the map).
 Then VERIFIES: no real value from the map and none of the guard regexes may remain anywhere, or nothing is published."""

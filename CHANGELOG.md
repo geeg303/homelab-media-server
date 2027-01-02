@@ -4,6 +4,7 @@ All notable changes to the server, newest first. Times local.
 
 ## 2027-01-02
 
+- 2027-01-02: Public mirror scrubber hardened (`tools/publish-public.py`): wording rules and wording guards now live in the private sanitize map (`phrases`, `guard_regex`) and run before name replacement; Home Assistant entity-id form of LAN IPs (`192_168_x_y`) is now replaced and guarded. Public mirror history reset to one scrubbed snapshot (backup bundle in ~/backups).
 - 2027-01-02: **Manual Docker update run** (user: "Update all available docker updates"). Pre-checks: 0 Plex streams, Tdarr idle, no backup or box-maintenance active, free-games-claimer idle. Ran `docker-update-all` v3 as `docker-update-manual-0911` (log `/var/log/media-server/docker-update-20270102-0911.log`, rollback record `/var/lib/media-server/image-rollback-20270102-0911.txt`, fresh config backup). 20 containers on new images: plex, sabnzbd, radarr, prowlarr, kometa, maintainerr, halcyon, langfuse-web/worker, uptime-kuma, wud, beszel + beszel-agent, shop-browser, socket-proxy, glances-socket-proxy, crypto bots (rebuilt on fresh python base). Held by the 48 h cooling-off: homepage, sonarr, bazarr, tautulli, free-games-claimer, cdp-relay, minio. No rollbacks; all containers Up, Kuma maintenance off, 0 monitors down.
 
 ## 2027-01-01

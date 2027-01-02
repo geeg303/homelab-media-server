@@ -26,13 +26,6 @@ user-ryan-portfolio-wordpress-1  wordpress:7.2.0-php8.5-apache                  
 glances                            nicolargo/glances:4.5.9-full                    running
 glances-socket-proxy               lscr.io/linuxserver/socket-proxy:latest         running
 halcyon                            ghcr.io/halcyon-video/halcyon-video:latest      running
-hermes-05c8975e                    python:3.13-slim                                running
-hermes-5f6322fe                    python:3.13-slim                                running
-hermes-7baa328f                    python:3.13-slim                                running
-hermes-81c95b00                    python:3.13-slim                                running
-hermes-95cfc405                    python:3.13-slim                                running
-hermes-c652cf83                    python:3.13-slim                                running
-hermes-fa75c9a3                    python:3.13-slim                                running
 hindsight                          images.hindsight.ai/hindsight:latest            running
 homepage                           ghcr.io/gethomepage/homepage:latest             running
 homepage-pro                       ghcr.io/gethomepage/homepage:latest             running
