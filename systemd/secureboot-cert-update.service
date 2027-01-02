@@ -1,0 +1,7 @@
+[Unit]
+Description=One-shot Secure Boot certificate update (KEK/db/dbx) before Sunday maintenance
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/secureboot-cert-update

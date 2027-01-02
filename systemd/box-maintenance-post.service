@@ -1,0 +1,11 @@
+[Unit]
+Description=box-maintenance post-reboot phase (runs only after a maintenance reboot)
+ConditionPathExists=/var/lib/media-server/maint-reboot-pending
+After=network-online.target docker.service libvirtd.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/box-maintenance post
+TimeoutStartSec=3h
+[Install]
+WantedBy=multi-user.target

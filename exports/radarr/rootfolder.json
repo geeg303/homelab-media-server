@@ -1,0 +1,15 @@
+[
+  {
+    "accessible": true,
+    "freeSpace": 52249841573888,
+    "id": 1,
+    "path": "/data/media/movies",
+    "unmappedFolders": [
+      {
+        "name": "Show 50 the Movie 2000 (1999)",
+        "path": "/data/media/movies/Show 50 the Movie 2000 (1999)",
+        "relativePath": "Show 50 the Movie 2000 (1999)"
+      }
+    ]
+  }
+]

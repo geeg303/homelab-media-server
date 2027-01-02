@@ -1,0 +1,36 @@
+{
+ "2": {
+  "formatted": true,
+  "next": "round 3 running"
+ },
+ "3": {
+  "label": "sdd → disk3 (WD SERIAL-WD1)",
+  "total": 7349000000000.0,
+  "format": "sdd → disk7",
+  "sources": [
+   "/mnt/mig/sdd/TV Shows",
+   "/mnt/mig/sdd/_from_sdc/TV Shows"
+  ],
+  "dest_shows": "/mnt/disk3/media/tv",
+  "next": "round 4 running"
+ },
+ "4": {
+  "label": "sdb → disk4 (WD 7SJ8JDXW) · movies",
+  "total": 7472408701122.0,
+  "format": "sdb → (your call)",
+  "sources": [
+   "/mnt/mig/sdb/Movies"
+  ],
+  "dest_shows": "/mnt/disk4/media/movies",
+  "next": "round 5 running"
+ },
+ "5": {
+  "label": "sde → disk5 (WD 7HJY59ZF) · TV",
+  "total": 7954000000000.0,
+  "format": "sde → (your call)",
+  "sources": [
+   "/mnt/mig/sde/TV Shows"
+  ],
+  "dest_shows": "/mnt/disk5/media/tv"
+ }
+}

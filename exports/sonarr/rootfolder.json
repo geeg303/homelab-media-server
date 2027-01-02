@@ -1,0 +1,20 @@
+[
+  {
+    "accessible": true,
+    "freeSpace": 52249841573888,
+    "id": 1,
+    "path": "/data/media/tv",
+    "unmappedFolders": [
+      {
+        "name": "Show 50",
+        "path": "/data/media/tv/Show 50",
+        "relativePath": "Show 50"
+      },
+      {
+        "name": "Show 92",
+        "path": "/data/media/tv/Show 92",
+        "relativePath": "Show 92"
+      }
+    ]
+  }
+]

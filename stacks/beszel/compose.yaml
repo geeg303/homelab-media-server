@@ -1,0 +1,66 @@
+# Beszel: lightweight server monitoring (hub web UI :8090 + local agent over a unix socket).
+# Hub data /opt/media/config/beszel/hub; first admin user from .env (600, generated, not in git).
+# Agent: host network (NIC stats), docker.sock ro (container stats), Intel iGPU (intel_gpu_top), SMART for the
+# 10 data/backup HDDs + 2 NVMe (mapped BY SERIAL so sdX renumbering can't mislabel), per-disk usage read-only.
+# Note: disk mounts are bound at container start; if a disk mounts late, restart beszel-agent.
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      APP_URL: http://192.0.2.242:8090
+    ports:
+      - 8090:8090
+    volumes:
+      - /opt/media/config/beszel/hub:/beszel_data
+      - /opt/media/config/beszel/socket:/beszel_socket
+    healthcheck:
+      test: ["CMD", "/beszel", "health", "--url", "http://localhost:8090"]
+      interval: 120s
+      start_period: 10s
+      timeout: 5s
+
+  beszel-agent:
+    image: henrygd/beszel-agent-intel:latest
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    cap_add: [CAP_PERFMON, SYS_RAWIO, SYS_ADMIN]
+    security_opt: ["apparmor:unconfined"]
+    devices:
+      - /dev/dri/card1:/dev/dri/card1
+      - /dev/disk/by-id/ata-ST8000DM004-2CX188_SERIAL-SDE:/dev/sda
+      - /dev/disk/by-id/ata-ST8000DM004-2CX188_SERIAL-SDD:/dev/sdb
+      - /dev/disk/by-id/ata-ST8000DM004-2CX188_SERIAL-DISK1:/dev/sdc
+      - /dev/disk/by-id/ata-ST8000VN004-2M2101_SERIAL-SDB:/dev/sdd
+      - /dev/disk/by-id/ata-ST8000VN004-3CP101_SERIAL-DISK2:/dev/sde
+      - /dev/disk/by-id/ata-WDC_WD80EMAZ-00WJTA0_7HJY59ZF:/dev/sdf
+      - /dev/disk/by-id/ata-WDC_WD80EMAZ-00WJTA0_7HJY82BF:/dev/sdg
+      - /dev/disk/by-id/ata-WDC_WD80EMAZ-00WJTA0_7HK2YR2H:/dev/sdh
+      - /dev/disk/by-id/ata-WDC_WD80EMAZ-00WJTA0_7SJ8JDXW:/dev/sdi
+      - /dev/disk/by-id/ata-WDC_WD80EMAZ-00WJTA0_SERIAL-WD1:/dev/sdj
+      - /dev/disk/by-id/nvme-CT500P3PSSD8_NVME-SERIAL-2:/dev/nvme0
+      - /dev/disk/by-id/nvme-CT500P3PSSD8_240246A1D2E0:/dev/nvme1
+    volumes:
+      - /opt/media/config/beszel/agent:/var/lib/beszel-agent
+      - /opt/media/config/beszel/socket:/beszel_socket
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
+      - /mnt/disk1:/extra-filesystems/disk1__disk1:ro
+      - /mnt/disk2:/extra-filesystems/disk2__disk2:ro
+      - /mnt/disk3:/extra-filesystems/disk3__disk3:ro
+      - /mnt/disk4:/extra-filesystems/disk4__disk4:ro
+      - /mnt/disk5:/extra-filesystems/disk5__disk5:ro
+      - /mnt/disk6:/extra-filesystems/disk6__disk6:ro
+      - /mnt/disk7:/extra-filesystems/disk7__disk7:ro
+      - /mnt/disk8:/extra-filesystems/disk8__disk8:ro
+      - /mnt/disk9:/extra-filesystems/disk9__disk9:ro
+      - /mnt/backup:/extra-filesystems/backup__backup:ro
+      - /scratch:/extra-filesystems/scratch__scratch:ro
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      KEY_FILE: /var/lib/beszel-agent/hub_key.pub
+      DISK_USAGE_CACHE: 5m
+      LOG_LEVEL: info

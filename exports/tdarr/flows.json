@@ -1,0 +1,3235 @@
+[
+  {
+    "_id": "hdr10Qsv4k",
+    "description": "Approved Nov 9. CPU decode + QSV encode since Nov 9 evening; in-flow frame-count check. Skips files already encoded by us or with video <= 8 Mbps, skips Dolby Vision and SDR. hevc_qsv Main10 q20 + HDR10 tags/metadata, duration 99.5-100.5%, size 5-95%. Writes to /scratch/tdarr/output-4k; never touches the library (read-only mount). /usr/local/sbin/tdarr-swap verifies and replaces originals (originals moved to /mnt/disk2/tdarr-originals).",
+    "flowEdges": [
+      {
+        "id": "e_hasQsv_1_start",
+        "source": "hasQsv",
+        "sourceHandle": "1",
+        "target": "start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_2_noQsv",
+        "source": "hasQsv",
+        "sourceHandle": "2",
+        "target": "noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_start_1_enc",
+        "source": "start",
+        "sourceHandle": "1",
+        "target": "enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_1_mkv",
+        "source": "isMkv",
+        "sourceHandle": "1",
+        "target": "mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_2_mp4",
+        "source": "isMkv",
+        "sourceHandle": "2",
+        "target": "mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mkv_1_exec",
+        "source": "mkv",
+        "sourceHandle": "1",
+        "target": "exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mp4_1_exec",
+        "source": "mp4",
+        "sourceHandle": "1",
+        "target": "exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_1_out",
+        "source": "ratio",
+        "sourceHandle": "1",
+        "target": "out",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_2_tooSmall",
+        "source": "ratio",
+        "sourceHandle": "2",
+        "target": "tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_1_ratio",
+        "source": "dur",
+        "sourceHandle": "1",
+        "target": "ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_2_durFail",
+        "source": "dur",
+        "sourceHandle": "2",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_3_durFail",
+        "source": "dur",
+        "sourceHandle": "3",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isDv_1_isHdr",
+        "source": "isDv",
+        "sourceHandle": "1",
+        "target": "isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isHdr_1_hasQsv",
+        "source": "isHdr",
+        "sourceHandle": "1",
+        "target": "hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_enc_1_hdrArgs",
+        "source": "enc",
+        "sourceHandle": "1",
+        "target": "hdrArgs",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hdrArgs_1_isMkv",
+        "source": "hdrArgs",
+        "sourceHandle": "1",
+        "target": "isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_in_1_gate",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "gate",
+        "targetHandle": null
+      },
+      {
+        "id": "e_gate_1_isDv",
+        "source": "gate",
+        "sourceHandle": "1",
+        "target": "isDv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_frames",
+        "source": "exec",
+        "sourceHandle": "1",
+        "target": "frames",
+        "targetHandle": null
+      },
+      {
+        "id": "e_frames_1_dur",
+        "source": "frames",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_frames_2_fail",
+        "source": "frames",
+        "sourceHandle": "2",
+        "target": "framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_fixStreams_1_exec",
+        "source": "exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 600,
+          "y": 220
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 800,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 800,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "20",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "false",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync Main10, quality 20 (CPU decode: QSV decoder hangs on some files when 2 run at once)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 800,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 800,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 650,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 950,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 800,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "ratio",
+        "inputsDB": {
+          "greaterThan": "5",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 800,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output-4k"
+        },
+        "name": "Move result to /scratch/tdarr/output-4k",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 800,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1050,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1300,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isDv",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = no Dolby Vision, output 2 = Dolby Vision present (skip: Quick Sync can't keep the DV layer)\n  const streams = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.streams) || [];\n  const dv = streams.some((s) => s.codec_type === 'video' && ((s.side_data_list || []).some((d) => /DOVI/i.test(d.side_data_type || ''))\n            || /dvhe|dvh1/i.test(s.codec_tag_string || '')));\n  args.jobLog(dv ? 'Dolby Vision found: skipping' : 'No Dolby Vision');\n  return { outputFileObj: args.inputFileObj, outputNumber: dv ? 2 : 1, variables: args.variables };\n};"
+        },
+        "name": "Dolby Vision? (skip)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 110
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hdrArgs",
+        "inputsDB": {
+          "inputArguments": "",
+          "outputArguments": "-pix_fmt p010le -profile:v main10 -color_primaries bt2020 -color_trc smpte2084 -colorspace bt2020nc -color_range tv"
+        },
+        "name": "Keep HDR10 colour tags (Main10, BT.2020, PQ)",
+        "pluginName": "ffmpegCommandCustomArguments",
+        "position": {
+          "x": 1050,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "gate",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = worth encoding. Output 2 = skip: already encoded by us (hevc_qsv ENCODER tag) or video already <= 8 Mbps.\n  const f = args.inputFileObj; const p = f.ffProbeData || {}; const st = p.streams || [];\n  const v = st.find((s) => s.codec_type === 'video') || {};\n  const enc = JSON.stringify(v.tags || {}) + JSON.stringify((p.format || {}).tags || {});\n  if (/hevc_qsv/i.test(enc)) { args.jobLog('Already encoded by Tdarr (hevc_qsv): skip'); return { outputFileObj: f, outputNumber: 2, variables: args.variables }; }\n  const total = Number((p.format || {}).bit_rate || 0) / 1000;\n  const audio = st.filter((s) => s.codec_type === 'audio').reduce((a, s) => a + Number(s.bit_rate || (s.tags || {}).BPS || (s.tags || {})['BPS-eng'] || 0) / 1000, 0);\n  const kbps = total - audio;\n  args.jobLog('Video bitrate estimate ' + Math.round(kbps) + ' kbps (total ' + Math.round(total) + ' - audio ' + Math.round(audio) + '), threshold 8000');\n  return { outputFileObj: f, outputNumber: kbps > 8000 ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Worth encoding? (not ours, video > 8 Mbps)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 60
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 1260
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "framesFail",
+        "inputsDB": {},
+        "name": "Frames lost: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 700,
+          "y": 1260
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 800,
+          "y": 825
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "4K HDR10 - Quick Sync q20 (output to scratch, swapped by tdarr-swap)",
+    "tags": "4k,hdr"
+  },
+  {
+    "_id": "hevcQsv1080p",
+    "description": "Approved Nov 9 (pilot settings): H.264/other -> HEVC q22; existing HEVC only if video > 10 Mbps; skips ours, >1080p, AV1/VP9, HDR. CPU decode + hevc_qsv encode, frame-count check, duration 99.5-100.5%, size 5-95%. Writes to /scratch/tdarr/output-1080p; tdarr-swap verifies and replaces the original (original deleted). | GPU decode (tested Nov 17), CPU-decode retry if frames are lost",
+    "flowEdges": [
+      {
+        "id": "e_in_1_gate",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "gate",
+        "targetHandle": null
+      },
+      {
+        "id": "e_gate_1_isHdr",
+        "source": "gate",
+        "sourceHandle": "1",
+        "target": "isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isHdr_2_hasQsv",
+        "source": "isHdr",
+        "sourceHandle": "2",
+        "target": "hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_1_start",
+        "source": "hasQsv",
+        "sourceHandle": "1",
+        "target": "start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_2_noQsv",
+        "source": "hasQsv",
+        "sourceHandle": "2",
+        "target": "noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_start_1_enc",
+        "source": "start",
+        "sourceHandle": "1",
+        "target": "enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_enc_1_isMkv",
+        "source": "enc",
+        "sourceHandle": "1",
+        "target": "isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_1_mkv",
+        "source": "isMkv",
+        "sourceHandle": "1",
+        "target": "mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_2_mp4",
+        "source": "isMkv",
+        "sourceHandle": "2",
+        "target": "mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mkv_1_exec",
+        "source": "mkv",
+        "sourceHandle": "1",
+        "target": "exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mp4_1_exec",
+        "source": "mp4",
+        "sourceHandle": "1",
+        "target": "exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_1_frames",
+        "source": "exec",
+        "sourceHandle": "1",
+        "target": "frames",
+        "targetHandle": null
+      },
+      {
+        "id": "e_frames_1_dur",
+        "source": "frames",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_1_ratio",
+        "source": "dur",
+        "sourceHandle": "1",
+        "target": "ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_2_durFail",
+        "source": "dur",
+        "sourceHandle": "2",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_3_durFail",
+        "source": "dur",
+        "sourceHandle": "3",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_1_out",
+        "source": "ratio",
+        "sourceHandle": "1",
+        "target": "out",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_2_tooSmall",
+        "source": "ratio",
+        "sourceHandle": "2",
+        "target": "tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "e_frames_2_c_set",
+        "source": "frames",
+        "sourceHandle": "2",
+        "target": "c_set",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_set_1_c_start",
+        "source": "c_set",
+        "sourceHandle": "1",
+        "target": "c_start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_start_1_c_enc",
+        "source": "c_start",
+        "sourceHandle": "1",
+        "target": "c_enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_enc_1_c_isMkv",
+        "source": "c_enc",
+        "sourceHandle": "1",
+        "target": "c_isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_isMkv_1_c_mkv",
+        "source": "c_isMkv",
+        "sourceHandle": "1",
+        "target": "c_mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_isMkv_2_c_mp4",
+        "source": "c_isMkv",
+        "sourceHandle": "2",
+        "target": "c_mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_mkv_1_c_exec",
+        "source": "c_mkv",
+        "sourceHandle": "1",
+        "target": "c_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_mp4_1_c_exec",
+        "source": "c_mp4",
+        "sourceHandle": "1",
+        "target": "c_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_exec_1_c_frames",
+        "source": "c_exec",
+        "sourceHandle": "1",
+        "target": "c_frames",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_frames_1_dur",
+        "source": "c_frames",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_frames_2_framesFail",
+        "source": "c_frames",
+        "sourceHandle": "2",
+        "target": "framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_fixStreams_1_exec",
+        "source": "exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_c_exec_fixStreams_1_c_exec",
+        "source": "c_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "c_exec",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip: SDR only here)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 600,
+          "y": 220
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 800,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 800,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "true",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22 (CPU decode)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 800,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 800,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 650,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 950,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 800,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 1260
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "framesFail",
+        "inputsDB": {},
+        "name": "Frames lost: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 700,
+          "y": 1260
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1050,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1300,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "ratio",
+        "inputsDB": {
+          "greaterThan": "3",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 800,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output-1080p"
+        },
+        "name": "Move result to /scratch/tdarr/output-1080p",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 800,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "gate",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = encode. Output 2 = skip. Skips: files we already encoded (hevc_qsv ENCODER tag), anything above 1080p\n  // (4K has its own flow), AV1/VP9 (already efficient), and HEVC whose video is <= 10 Mbps. Everything else (H.264,\n  // MPEG-2, VC-1, high-bitrate HEVC) is encoded.\n  const f = args.inputFileObj; const p = f.ffProbeData || {}; const st = p.streams || [];\n  const v = st.find((s) => s.codec_type === 'video') || {};\n  const skip = (why) => { args.jobLog('Skip: ' + why); return { outputFileObj: f, outputNumber: 2, variables: args.variables }; };\n  const enc = JSON.stringify(v.tags || {}) + JSON.stringify((p.format || {}).tags || {});\n  if (/hevc_qsv/i.test(enc)) return skip('already encoded by Tdarr (hevc_qsv)');\n  if (Number(v.height || 0) > 1088) return skip('above 1080p (' + v.height + 'p), handled by the 4K flow');\n  const codec = String(v.codec_name || '').toLowerCase();\n  if (['av1', 'vp9'].includes(codec)) return skip(codec + ' is already efficient');\n  if (codec === 'hevc') {\n    const total = Number((p.format || {}).bit_rate || 0) / 1000;\n    const audio = st.filter((s) => s.codec_type === 'audio').reduce((a, s) => a + Number(s.bit_rate || (s.tags || {}).BPS || (s.tags || {})['BPS-eng'] || 0) / 1000, 0);\n    const kbps = total - audio;\n    args.jobLog('HEVC video bitrate estimate ' + Math.round(kbps) + ' kbps, threshold 10000');\n    if (!(kbps > 10000)) return skip('HEVC at or below 10 Mbps');\n  }\n  args.jobLog('Encode: ' + codec + ' ' + v.height + 'p');\n  return { outputFileObj: f, outputNumber: 1, variables: args.variables };\n};"
+        },
+        "name": "Worth encoding? (H.264 etc., or HEVC > 10 Mbps; not ours, not 4K, not AV1)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 60
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 1300,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 1300,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1150,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1450,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 1300,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 900,
+          "y": 1260
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "false",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22 (CPU decode)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 1300,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_set",
+        "inputsDB": {
+          "source": "originalFile"
+        },
+        "name": "Set Working File",
+        "pluginName": "setWorkingFile",
+        "position": {
+          "x": 1300,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 800,
+          "y": 825
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "c_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1300,
+          "y": 825
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "1080p - HEVC Quick Sync q22 (output to scratch, swapped by tdarr-swap)",
+    "tags": "1080p"
+  },
+  {
+    "_id": "pilotHdr10Qsv",
+    "description": "HDR10 only: skips Dolby Vision (QSV can't keep the DV layer) and SDR. hevc_qsv Main10 quality 20, BT.2020/PQ tags, mastering-display/CLL metadata passed through. Duration check 99.5-100.5%, size gate 5-95%. Output to /scratch/tdarr/output.",
+    "flowEdges": [
+      {
+        "id": "e_hasQsv_1_start",
+        "source": "hasQsv",
+        "sourceHandle": "1",
+        "target": "start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_2_noQsv",
+        "source": "hasQsv",
+        "sourceHandle": "2",
+        "target": "noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_start_1_enc",
+        "source": "start",
+        "sourceHandle": "1",
+        "target": "enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_1_mkv",
+        "source": "isMkv",
+        "sourceHandle": "1",
+        "target": "mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_2_mp4",
+        "source": "isMkv",
+        "sourceHandle": "2",
+        "target": "mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mkv_1_exec",
+        "source": "mkv",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mp4_1_exec",
+        "source": "mp4",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_1_out",
+        "source": "ratio",
+        "sourceHandle": "1",
+        "target": "out",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_2_tooSmall",
+        "source": "ratio",
+        "sourceHandle": "2",
+        "target": "tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_1_dur",
+        "source": "exec",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_1_ratio",
+        "source": "dur",
+        "sourceHandle": "1",
+        "target": "ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_2_durFail",
+        "source": "dur",
+        "sourceHandle": "2",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_3_durFail",
+        "source": "dur",
+        "sourceHandle": "3",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_in_1_isDv",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "isDv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isDv_1_isHdr",
+        "source": "isDv",
+        "sourceHandle": "1",
+        "target": "isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isHdr_1_hasQsv",
+        "source": "isHdr",
+        "sourceHandle": "1",
+        "target": "hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_enc_1_hdrArgs",
+        "source": "enc",
+        "sourceHandle": "1",
+        "target": "hdrArgs",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hdrArgs_1_isMkv",
+        "source": "hdrArgs",
+        "sourceHandle": "1",
+        "target": "isMkv",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 600,
+          "y": 220
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 800,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 800,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "20",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "true",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync Main10, quality 20",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 800,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 800,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 650,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 950,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 800,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "ratio",
+        "inputsDB": {
+          "greaterThan": "5",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 800,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output"
+        },
+        "name": "PILOT: move result to /scratch/tdarr/output (original untouched)",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 800,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1050,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1300,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isDv",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = no Dolby Vision, output 2 = Dolby Vision present (skip: Quick Sync can't keep the DV layer)\n  const streams = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.streams) || [];\n  const dv = streams.some((s) => s.codec_type === 'video' && ((s.side_data_list || []).some((d) => /DOVI/i.test(d.side_data_type || ''))\n            || /dvhe|dvh1/i.test(s.codec_tag_string || '')));\n  args.jobLog(dv ? 'Dolby Vision found: skipping' : 'No Dolby Vision');\n  return { outputFileObj: args.inputFileObj, outputNumber: dv ? 2 : 1, variables: args.variables };\n};"
+        },
+        "name": "Dolby Vision? (skip)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 110
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hdrArgs",
+        "inputsDB": {
+          "inputArguments": "",
+          "outputArguments": "-profile:v main10 -color_primaries bt2020 -color_trc smpte2084 -colorspace bt2020nc -color_range tv"
+        },
+        "name": "Keep HDR10 colour tags (Main10, BT.2020, PQ)",
+        "pluginName": "ffmpegCommandCustomArguments",
+        "position": {
+          "x": 1050,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "PILOT - 4K HDR10 Quick Sync (keeps originals)",
+    "tags": "pilot,hdr"
+  },
+  {
+    "_id": "pilotHevcQsv",
+    "description": "hevc_qsv quality 22 preset medium. Skips HEVC + HDR/DV. Audio/subs copied. Output to /scratch/tdarr/output; never replaces originals. Ratio >95% = discarded, <40% = fail for review.",
+    "flowEdges": [
+      {
+        "id": "e_in_1_isHevc",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "isHevc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isHevc_2_isHdr",
+        "source": "isHevc",
+        "sourceHandle": "2",
+        "target": "isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isHdr_2_hasQsv",
+        "source": "isHdr",
+        "sourceHandle": "2",
+        "target": "hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_1_start",
+        "source": "hasQsv",
+        "sourceHandle": "1",
+        "target": "start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_2_noQsv",
+        "source": "hasQsv",
+        "sourceHandle": "2",
+        "target": "noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_start_1_enc",
+        "source": "start",
+        "sourceHandle": "1",
+        "target": "enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_enc_1_isMkv",
+        "source": "enc",
+        "sourceHandle": "1",
+        "target": "isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_1_mkv",
+        "source": "isMkv",
+        "sourceHandle": "1",
+        "target": "mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_2_mp4",
+        "source": "isMkv",
+        "sourceHandle": "2",
+        "target": "mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mkv_1_exec",
+        "source": "mkv",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mp4_1_exec",
+        "source": "mp4",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_1_out",
+        "source": "ratio",
+        "sourceHandle": "1",
+        "target": "out",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_2_tooSmall",
+        "source": "ratio",
+        "sourceHandle": "2",
+        "target": "tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_1_dur",
+        "source": "exec",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_1_ratio",
+        "source": "dur",
+        "sourceHandle": "1",
+        "target": "ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_2_durFail",
+        "source": "dur",
+        "sourceHandle": "2",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_3_durFail",
+        "source": "dur",
+        "sourceHandle": "3",
+        "target": "durFail",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHevc",
+        "inputsDB": {
+          "codec": "hevc"
+        },
+        "name": "Already HEVC? (skip)",
+        "pluginName": "checkVideoCodec",
+        "position": {
+          "x": 400,
+          "y": 110
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 600,
+          "y": 220
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 800,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 800,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "false",
+          "hardwareDecoding": "true",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 800,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 800,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 650,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 950,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 800,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "ratio",
+        "inputsDB": {
+          "greaterThan": "5",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 800,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output"
+        },
+        "name": "PILOT: move result to /scratch/tdarr/output (original untouched)",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 800,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1050,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1300,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "PILOT - HEVC Quick Sync (keeps originals)",
+    "tags": "pilot"
+  },
+  {
+    "_id": "pilotHevcReencode",
+    "description": "Same as the HEVC pilot but for files that are ALREADY HEVC (SDR remuxes): no HEVC skip, forceEncoding on. Still skips HDR/DV. QSV quality 22, size gate 40-95%, output to /scratch/tdarr/output. Only re-encodes when video bitrate > 10 Mbps.",
+    "flowEdges": [
+      {
+        "id": "e_isHdr_2_hasQsv",
+        "source": "isHdr",
+        "sourceHandle": "2",
+        "target": "hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_1_start",
+        "source": "hasQsv",
+        "sourceHandle": "1",
+        "target": "start",
+        "targetHandle": null
+      },
+      {
+        "id": "e_hasQsv_2_noQsv",
+        "source": "hasQsv",
+        "sourceHandle": "2",
+        "target": "noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_start_1_enc",
+        "source": "start",
+        "sourceHandle": "1",
+        "target": "enc",
+        "targetHandle": null
+      },
+      {
+        "id": "e_enc_1_isMkv",
+        "source": "enc",
+        "sourceHandle": "1",
+        "target": "isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_1_mkv",
+        "source": "isMkv",
+        "sourceHandle": "1",
+        "target": "mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "e_isMkv_2_mp4",
+        "source": "isMkv",
+        "sourceHandle": "2",
+        "target": "mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mkv_1_exec",
+        "source": "mkv",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_mp4_1_exec",
+        "source": "mp4",
+        "sourceHandle": "1",
+        "target": "exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_1_out",
+        "source": "ratio",
+        "sourceHandle": "1",
+        "target": "out",
+        "targetHandle": null
+      },
+      {
+        "id": "e_ratio_2_tooSmall",
+        "source": "ratio",
+        "sourceHandle": "2",
+        "target": "tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "e_in_1_brGate",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "brGate",
+        "targetHandle": null
+      },
+      {
+        "id": "e_brGate_1_isHdr",
+        "source": "brGate",
+        "sourceHandle": "1",
+        "target": "isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "e_exec_1_dur",
+        "source": "exec",
+        "sourceHandle": "1",
+        "target": "dur",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_1_ratio",
+        "source": "dur",
+        "sourceHandle": "1",
+        "target": "ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_2_durFail",
+        "source": "dur",
+        "sourceHandle": "2",
+        "target": "durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_dur_3_durFail",
+        "source": "dur",
+        "sourceHandle": "3",
+        "target": "durFail",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 600,
+          "y": 220
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 800,
+          "y": 330
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 800,
+          "y": 440
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "true",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 800,
+          "y": 550
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 800,
+          "y": 660
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 650,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 950,
+          "y": 770
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 800,
+          "y": 880
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "ratio",
+        "inputsDB": {
+          "greaterThan": "5",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 800,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1050,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output"
+        },
+        "name": "PILOT: move result to /scratch/tdarr/output (original untouched)",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 800,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "brGate",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = video bitrate > 10 Mbps (worth re-encoding), output 2 = already efficient (skip)\n  const f = args.inputFileObj; const p = f.ffProbeData || {}; const streams = p.streams || [];\n  const v = streams.find((s) => s.codec_type === 'video') || {};\n  const tags = v.tags || {};\n  let kbps = Number(v.bit_rate || tags.BPS || tags['BPS-eng'] || 0) / 1000;\n  if (!kbps) {\n    const total = Number((p.format || {}).bit_rate || 0) / 1000;\n    const audio = streams.filter((s) => s.codec_type === 'audio')\n      .reduce((a, s) => a + Number(s.bit_rate || (s.tags || {}).BPS || (s.tags || {})['BPS-eng'] || 0) / 1000, 0);\n    kbps = total - audio;\n  }\n  args.jobLog('Video bitrate estimate: ' + Math.round(kbps) + ' kbps (threshold 10000)');\n  return { outputFileObj: f, outputNumber: kbps > 10000 ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Video > 10 Mbps? (else skip)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 110
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1050,
+          "y": 990
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1300,
+          "y": 1100
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "PILOT - re-encode existing HEVC (keeps originals)",
+    "tags": "pilot"
+  },
+  {
+    "_id": "poolAuto",
+    "description": "Router by height into the approved 1080p and 4K HDR10 flows (copied Nov 16). Dolby Vision, already-encoded and low-bitrate files are skipped.",
+    "flowEdges": [
+      {
+        "id": "e_in_route",
+        "source": "in",
+        "sourceHandle": "1",
+        "target": "route",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_hasQsv_1_start_1",
+        "source": "k_hasQsv",
+        "sourceHandle": "1",
+        "target": "k_start",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_hasQsv_2_noQsv_2",
+        "source": "k_hasQsv",
+        "sourceHandle": "2",
+        "target": "k_noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_start_1_enc_1",
+        "source": "k_start",
+        "sourceHandle": "1",
+        "target": "k_enc",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_isMkv_1_mkv_1",
+        "source": "k_isMkv",
+        "sourceHandle": "1",
+        "target": "k_mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_isMkv_2_mp4_2",
+        "source": "k_isMkv",
+        "sourceHandle": "2",
+        "target": "k_mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_mkv_1_exec_1",
+        "source": "k_mkv",
+        "sourceHandle": "1",
+        "target": "k_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_mp4_1_exec_1",
+        "source": "k_mp4",
+        "sourceHandle": "1",
+        "target": "k_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_ratio_1_out_1",
+        "source": "k_ratio",
+        "sourceHandle": "1",
+        "target": "k_out",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_ratio_2_tooSmall_2",
+        "source": "k_ratio",
+        "sourceHandle": "2",
+        "target": "k_tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_dur_1_ratio_1",
+        "source": "k_dur",
+        "sourceHandle": "1",
+        "target": "k_ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_dur_2_durFail_2",
+        "source": "k_dur",
+        "sourceHandle": "2",
+        "target": "k_durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_dur_3_durFail_3",
+        "source": "k_dur",
+        "sourceHandle": "3",
+        "target": "k_durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_isDv_1_isHdr_1",
+        "source": "k_isDv",
+        "sourceHandle": "1",
+        "target": "k_isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_isHdr_1_hasQsv_1",
+        "source": "k_isHdr",
+        "sourceHandle": "1",
+        "target": "k_hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_enc_1_hdrArgs_1",
+        "source": "k_enc",
+        "sourceHandle": "1",
+        "target": "k_hdrArgs",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_hdrArgs_1_isMkv_1",
+        "source": "k_hdrArgs",
+        "sourceHandle": "1",
+        "target": "k_isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_in_1_gate_1",
+        "source": "route",
+        "sourceHandle": "1",
+        "target": "k_gate",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_gate_1_isDv_1",
+        "source": "k_gate",
+        "sourceHandle": "1",
+        "target": "k_isDv",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_exec_frames_1",
+        "source": "k_exec",
+        "sourceHandle": "1",
+        "target": "k_frames",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_frames_1_dur_1",
+        "source": "k_frames",
+        "sourceHandle": "1",
+        "target": "k_dur",
+        "targetHandle": null
+      },
+      {
+        "id": "k_e_frames_2_fail_2",
+        "source": "k_frames",
+        "sourceHandle": "2",
+        "target": "k_framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_in_1_gate_1",
+        "source": "route",
+        "sourceHandle": "2",
+        "target": "h_gate",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_gate_1_isHdr_1",
+        "source": "h_gate",
+        "sourceHandle": "1",
+        "target": "h_isHdr",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_isHdr_2_hasQsv_2",
+        "source": "h_isHdr",
+        "sourceHandle": "2",
+        "target": "h_hasQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_hasQsv_1_start_1",
+        "source": "h_hasQsv",
+        "sourceHandle": "1",
+        "target": "h_start",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_hasQsv_2_noQsv_2",
+        "source": "h_hasQsv",
+        "sourceHandle": "2",
+        "target": "h_noQsv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_start_1_enc_1",
+        "source": "h_start",
+        "sourceHandle": "1",
+        "target": "h_enc",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_enc_1_isMkv_1",
+        "source": "h_enc",
+        "sourceHandle": "1",
+        "target": "h_isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_isMkv_1_mkv_1",
+        "source": "h_isMkv",
+        "sourceHandle": "1",
+        "target": "h_mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_isMkv_2_mp4_2",
+        "source": "h_isMkv",
+        "sourceHandle": "2",
+        "target": "h_mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_mkv_1_exec_1",
+        "source": "h_mkv",
+        "sourceHandle": "1",
+        "target": "h_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_mp4_1_exec_1",
+        "source": "h_mp4",
+        "sourceHandle": "1",
+        "target": "h_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_exec_1_frames_1",
+        "source": "h_exec",
+        "sourceHandle": "1",
+        "target": "h_frames",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_frames_1_dur_1",
+        "source": "h_frames",
+        "sourceHandle": "1",
+        "target": "h_dur",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_dur_1_ratio_1",
+        "source": "h_dur",
+        "sourceHandle": "1",
+        "target": "h_ratio",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_dur_2_durFail_2",
+        "source": "h_dur",
+        "sourceHandle": "2",
+        "target": "h_durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_dur_3_durFail_3",
+        "source": "h_dur",
+        "sourceHandle": "3",
+        "target": "h_durFail",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_ratio_1_out_1",
+        "source": "h_ratio",
+        "sourceHandle": "1",
+        "target": "h_out",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_ratio_2_tooSmall_2",
+        "source": "h_ratio",
+        "sourceHandle": "2",
+        "target": "h_tooSmall",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_frames_2_c_set_2",
+        "source": "h_frames",
+        "sourceHandle": "2",
+        "target": "h_c_set",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_set_1_c_start_1",
+        "source": "h_c_set",
+        "sourceHandle": "1",
+        "target": "h_c_start",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_start_1_c_enc_1",
+        "source": "h_c_start",
+        "sourceHandle": "1",
+        "target": "h_c_enc",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_enc_1_c_isMkv_1",
+        "source": "h_c_enc",
+        "sourceHandle": "1",
+        "target": "h_c_isMkv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_isMkv_1_c_mkv_1",
+        "source": "h_c_isMkv",
+        "sourceHandle": "1",
+        "target": "h_c_mkv",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_isMkv_2_c_mp4_2",
+        "source": "h_c_isMkv",
+        "sourceHandle": "2",
+        "target": "h_c_mp4",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_mkv_1_c_exec_1",
+        "source": "h_c_mkv",
+        "sourceHandle": "1",
+        "target": "h_c_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_mp4_1_c_exec_1",
+        "source": "h_c_mp4",
+        "sourceHandle": "1",
+        "target": "h_c_exec_fixStreams",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_exec_1_c_frames_1",
+        "source": "h_c_exec",
+        "sourceHandle": "1",
+        "target": "h_c_frames",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_frames_1_dur_1",
+        "source": "h_c_frames",
+        "sourceHandle": "1",
+        "target": "h_dur",
+        "targetHandle": null
+      },
+      {
+        "id": "h_e_c_frames_2_framesFail_2",
+        "source": "h_c_frames",
+        "sourceHandle": "2",
+        "target": "h_framesFail",
+        "targetHandle": null
+      },
+      {
+        "id": "e_k_exec_fixStreams_1_k_exec",
+        "source": "k_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "k_exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_h_exec_fixStreams_1_h_exec",
+        "source": "h_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "h_exec",
+        "targetHandle": null
+      },
+      {
+        "id": "e_h_c_exec_fixStreams_1_h_c_exec",
+        "source": "h_c_exec_fixStreams",
+        "sourceHandle": "1",
+        "target": "h_c_exec",
+        "targetHandle": null
+      }
+    ],
+    "flowPlugins": [
+      {
+        "fpEnabled": true,
+        "id": "in",
+        "inputsDB": {},
+        "name": "Input File",
+        "pluginName": "inputFile",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "route",
+        "inputsDB": {
+          "code": "\n    module.exports = async (args) => {\n      // Output 1 = above 1080p -> 4K HDR10 branch (q20, Dolby Vision skipped). Output 2 = 1080p and below -> 1080p branch (q22).\n      const st = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.streams) || [];\n      const v = st.find((s) => s.codec_type === 'video') || {};\n      const h = Number(v.height || 0);\n      args.jobLog('Router: video height ' + h + (h > 1088 ? ' -> 4K branch' : ' -> 1080p branch'));\n      return { outputFileObj: args.inputFileObj, outputNumber: h > 1088 ? 1 : 2, variables: args.variables };\n    };\n    "
+        },
+        "name": "Router: 4K or 1080p",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 400,
+          "y": 120
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 100,
+          "y": 460
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 300,
+          "y": 570
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 550,
+          "y": 680
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 300,
+          "y": 680
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "20",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "false",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync Main10, quality 20 (CPU decode: QSV decoder hangs on some files when 2 run at once)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 300,
+          "y": 790
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 300,
+          "y": 900
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 150,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 450,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 300,
+          "y": 1120
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_ratio",
+        "inputsDB": {
+          "greaterThan": "5",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 300,
+          "y": 1230
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 550,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output-4k"
+        },
+        "name": "Move result to /scratch/tdarr/output-4k",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 300,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 550,
+          "y": 1230
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 800,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_isDv",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = no Dolby Vision, output 2 = Dolby Vision present (skip: Quick Sync can't keep the DV layer)\n  const streams = (args.inputFileObj.ffProbeData && args.inputFileObj.ffProbeData.streams) || [];\n  const dv = streams.some((s) => s.codec_type === 'video' && ((s.side_data_list || []).some((d) => /DOVI/i.test(d.side_data_type || ''))\n            || /dvhe|dvh1/i.test(s.codec_tag_string || '')));\n  args.jobLog(dv ? 'Dolby Vision found: skipping' : 'No Dolby Vision');\n  return { outputFileObj: args.inputFileObj, outputNumber: dv ? 2 : 1, variables: args.variables };\n};"
+        },
+        "name": "Dolby Vision? (skip)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": -100,
+          "y": 350
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_hdrArgs",
+        "inputsDB": {
+          "inputArguments": "",
+          "outputArguments": "-pix_fmt p010le -profile:v main10 -color_primaries bt2020 -color_trc smpte2084 -colorspace bt2020nc -color_range tv"
+        },
+        "name": "Keep HDR10 colour tags (Main10, BT.2020, PQ)",
+        "pluginName": "ffmpegCommandCustomArguments",
+        "position": {
+          "x": 550,
+          "y": 790
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_gate",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = worth encoding. Output 2 = skip: already encoded by us (hevc_qsv ENCODER tag) or video already <= 8 Mbps.\n  const f = args.inputFileObj; const p = f.ffProbeData || {}; const st = p.streams || [];\n  const v = st.find((s) => s.codec_type === 'video') || {};\n  const enc = JSON.stringify(v.tags || {}) + JSON.stringify((p.format || {}).tags || {});\n  if (/hevc_qsv/i.test(enc)) { args.jobLog('Already encoded by Tdarr (hevc_qsv): skip'); return { outputFileObj: f, outputNumber: 2, variables: args.variables }; }\n  const total = Number((p.format || {}).bit_rate || 0) / 1000;\n  const audio = st.filter((s) => s.codec_type === 'audio').reduce((a, s) => a + Number(s.bit_rate || (s.tags || {}).BPS || (s.tags || {})['BPS-eng'] || 0) / 1000, 0);\n  const kbps = total - audio;\n  args.jobLog('Video bitrate estimate ' + Math.round(kbps) + ' kbps (total ' + Math.round(total) + ' - audio ' + Math.round(audio) + '), threshold 8000');\n  return { outputFileObj: f, outputNumber: kbps > 8000 ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Worth encoding? (not ours, video > 8 Mbps)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": -100,
+          "y": 300
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": -100,
+          "y": 1500
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_framesFail",
+        "inputsDB": {},
+        "name": "Frames lost: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 200,
+          "y": 1500
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_isHdr",
+        "inputsDB": {},
+        "name": "HDR / Dolby Vision? (skip: SDR only here)",
+        "pluginName": "checkHdr",
+        "position": {
+          "x": 1100,
+          "y": 460
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_hasQsv",
+        "inputsDB": {
+          "hardwareEncoder": "hevc_qsv"
+        },
+        "name": "Node has hevc_qsv?",
+        "pluginName": "checkNodeHardwareEncoder",
+        "position": {
+          "x": 1300,
+          "y": 570
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_noQsv",
+        "inputsDB": {},
+        "name": "No Quick Sync: fail (no CPU fallback)",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1550,
+          "y": 680
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 1300,
+          "y": 680
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "true",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22 (CPU decode)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 1300,
+          "y": 790
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 1300,
+          "y": 900
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1150,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1450,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 1300,
+          "y": 1120
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 900,
+          "y": 1500
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_framesFail",
+        "inputsDB": {},
+        "name": "Frames lost: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1200,
+          "y": 1500
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_dur",
+        "inputsDB": {
+          "greaterThan": "99.5",
+          "lessThan": "100.5"
+        },
+        "name": "Same length as original (99.5-100.5%)?",
+        "pluginName": "compareFileDurationRatio",
+        "position": {
+          "x": 1550,
+          "y": 1230
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_durFail",
+        "inputsDB": {},
+        "name": "Length differs: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1800,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_ratio",
+        "inputsDB": {
+          "greaterThan": "3",
+          "lessThan": "95"
+        },
+        "name": "New file 5-95% of original? (5% = sanity floor; remuxes shrink a lot)",
+        "pluginName": "compareFileSizeRatio",
+        "position": {
+          "x": 1300,
+          "y": 1230
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_tooSmall",
+        "inputsDB": {},
+        "name": "Outside 5-95%: fail for review",
+        "pluginName": "failFlow",
+        "position": {
+          "x": 1550,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_out",
+        "inputsDB": {
+          "keepRelativePath": "true",
+          "outputDirectory": "/scratch/tdarr/output-1080p"
+        },
+        "name": "Move result to /scratch/tdarr/output-1080p",
+        "pluginName": "moveToDirectory",
+        "position": {
+          "x": 1300,
+          "y": 1340
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_gate",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = encode. Output 2 = skip. Skips: files we already encoded (hevc_qsv ENCODER tag), anything above 1080p\n  // (4K has its own flow), AV1/VP9 (already efficient), and HEVC whose video is <= 10 Mbps. Everything else (H.264,\n  // MPEG-2, VC-1, high-bitrate HEVC) is encoded.\n  const f = args.inputFileObj; const p = f.ffProbeData || {}; const st = p.streams || [];\n  const v = st.find((s) => s.codec_type === 'video') || {};\n  const skip = (why) => { args.jobLog('Skip: ' + why); return { outputFileObj: f, outputNumber: 2, variables: args.variables }; };\n  const enc = JSON.stringify(v.tags || {}) + JSON.stringify((p.format || {}).tags || {});\n  if (/hevc_qsv/i.test(enc)) return skip('already encoded by Tdarr (hevc_qsv)');\n  if (Number(v.height || 0) > 1088) return skip('above 1080p (' + v.height + 'p), handled by the 4K flow');\n  const codec = String(v.codec_name || '').toLowerCase();\n  if (['av1', 'vp9'].includes(codec)) return skip(codec + ' is already efficient');\n  if (codec === 'hevc') {\n    const total = Number((p.format || {}).bit_rate || 0) / 1000;\n    const audio = st.filter((s) => s.codec_type === 'audio').reduce((a, s) => a + Number(s.bit_rate || (s.tags || {}).BPS || (s.tags || {})['BPS-eng'] || 0) / 1000, 0);\n    const kbps = total - audio;\n    args.jobLog('HEVC video bitrate estimate ' + Math.round(kbps) + ' kbps, threshold 10000');\n    if (!(kbps > 10000)) return skip('HEVC at or below 10 Mbps');\n  }\n  args.jobLog('Encode: ' + codec + ' ' + v.height + 'p');\n  return { outputFileObj: f, outputNumber: 1, variables: args.variables };\n};"
+        },
+        "name": "Worth encoding? (H.264 etc., or HEVC > 10 Mbps; not ours, not 4K, not AV1)",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 900,
+          "y": 300
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_start",
+        "inputsDB": {},
+        "name": "Begin Command",
+        "pluginName": "ffmpegCommandStart",
+        "position": {
+          "x": 1800,
+          "y": 680
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_isMkv",
+        "inputsDB": {
+          "extensions": "mkv"
+        },
+        "name": "Source is MKV?",
+        "pluginName": "checkFileExtension",
+        "position": {
+          "x": 1800,
+          "y": 900
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_mkv",
+        "inputsDB": {
+          "container": "mkv",
+          "forceConform": "false"
+        },
+        "name": "Keep MKV",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1650,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_mp4",
+        "inputsDB": {
+          "container": "mp4",
+          "forceConform": "true"
+        },
+        "name": "MP4 (conform streams)",
+        "pluginName": "ffmpegCommandSetContainer",
+        "position": {
+          "x": 1950,
+          "y": 1010
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_exec",
+        "inputsDB": {},
+        "name": "Execute (audio + subs copied)",
+        "pluginName": "ffmpegCommandExecute",
+        "position": {
+          "x": 1800,
+          "y": 1120
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_frames",
+        "inputsDB": {
+          "code": "\nmodule.exports = async (args) => {\n  // Output 1 = new file has the same number of video frames as the original (±0.1%, min 2). Output 2 = frames lost: fail.\n  // Catches encodes that ffmpeg reports as successful but that silently lost video (e.g. after a GPU decoder hang).\n  const { execFile } = require('child_process');\n  const count = (f) => new Promise((res, rej) => execFile('/usr/local/bin/ffprobe',\n    ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f],\n    { maxBuffer: 1e7 }, (e, out) => (e ? rej(e) : res(parseInt(String(out).trim().replace(/,/g, ''), 10)))));\n  const a = await count(args.originalLibraryFile._id);\n  const b = await count(args.inputFileObj._id);\n  const ok = a > 0 && Math.abs(a - b) <= Math.max(2, a * 0.001);\n  args.jobLog('Frame check: original ' + a + ', new ' + b + (ok ? ' OK' : ' -> FRAMES LOST, failing'));\n  return { outputFileObj: args.inputFileObj, outputNumber: ok ? 1 : 2, variables: args.variables };\n};"
+        },
+        "name": "Same number of video frames as original?",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1400,
+          "y": 1500
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_enc",
+        "inputsDB": {
+          "ffmpegPreset": "medium",
+          "ffmpegPresetEnabled": "true",
+          "ffmpegQuality": "22",
+          "ffmpegQualityEnabled": "true",
+          "forceEncoding": "true",
+          "hardwareDecoding": "false",
+          "hardwareEncoding": "true",
+          "hardwareType": "qsv",
+          "outputCodec": "hevc"
+        },
+        "name": "HEVC Quick Sync, quality 22 (CPU decode)",
+        "pluginName": "ffmpegCommandSetVideoEncoder",
+        "position": {
+          "x": 1800,
+          "y": 790
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_set",
+        "inputsDB": {
+          "source": "originalFile"
+        },
+        "name": "Set Working File",
+        "pluginName": "setWorkingFile",
+        "position": {
+          "x": 1800,
+          "y": 570
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "k_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 300,
+          "y": 1065
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  // fps passthrough (Dec 18): keep each source frame's own timestamp. Some WEB-DL MKVs report r_frame_rate 500/21\n  // (23.81) for 23.976 content, and CFR output then drops ~0.7% of frames (Show 111: 62433 -> 62001).\n  if (!cmd.overallOuputArguments.includes('-fps_mode')) cmd.overallOuputArguments.push('-fps_mode', 'passthrough');\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1300,
+          "y": 1065
+        },
+        "sourceRepo": "Community"
+      },
+      {
+        "fpEnabled": true,
+        "id": "h_c_exec_fixStreams",
+        "inputsDB": {
+          "code": "module.exports = async (args) => {\n  // fixStreams (Nov 28): make the stream list fit the output container so the mux doesn't fail with\n  // \"Could not write header\". Output 1 = go on and encode. Output 2 (not wired) = leave the file as it is.\n  // Never throws subtitles away when they are the only ones of their kind:\n  //  - cover art (attached pictures, mjpeg/png/bmp/gif) -> removed (Plex shows its own artwork)\n  //  - data streams -> removed\n  //  - subtitles this ffmpeg can't read (codec unknown, e.g. S_TEXT/WEBVTT in MKV) -> SKIP the file (output 2)\n  //  - eia_608 caption streams -> removed if other text subtitles exist, else SKIP\n  //  - mkv: mov_text -> srt;  mp4: subrip/ass/ssa/webvtt -> mov_text, image subs (pgs/dvd) -> SKIP; attachments removed\n  const cmd = args.variables.ffmpegCommand;\n  // fps passthrough (Dec 18): keep each source frame's own timestamp. Some WEB-DL MKVs report r_frame_rate 500/21\n  // (23.81) for 23.976 content, and CFR output then drops ~0.7% of frames (Show 111: 62433 -> 62001).\n  if (!cmd.overallOuputArguments.includes('-fps_mode')) cmd.overallOuputArguments.push('-fps_mode', 'passthrough');\n  const mp4 = String(cmd.container || '').toLowerCase() === 'mp4';\n  const done = [];\n  const skip = (why) => { args.jobLog('fixStreams: SKIP, file left unchanged: ' + why); return { outputFileObj: args.inputFileObj, outputNumber: 2, variables: args.variables }; };\n  const rm = (s, why) => { s.removed = true; done.push(`#${s.index} ${s.codec_type}/${s.codec_name || 'unknown'} removed (${why})`); };\n  const live = cmd.streams.filter((s) => !s.removed);\n  // interlaced broadcast captures (field_order tt/bb/tb/bt): the encoder would weave fields into progressive frames\n  // (combing on motion), and field-coded packets make the frame check fail anyway. Leave them as they are.\n  const v0 = live.find((s) => s.codec_type === 'video');\n  if (v0 && ['tt', 'bb', 'tb', 'bt'].includes(String(v0.field_order || '').toLowerCase())) return skip(`interlaced source (${v0.field_order})`);\n  const subs = live.filter((s) => s.codec_type === 'subtitle');\n  const unreadable = subs.filter((s) => !s.codec_name || s.codec_name === 'unknown' || s.codec_name === 'none');\n  if (unreadable.length) return skip(`${unreadable.length} subtitle track(s) this ffmpeg cannot read (would be lost)`);\n  const otherText = subs.some((s) => !['eia_608', 'hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name));\n  if (mp4 && subs.some((s) => ['hdmv_pgs_subtitle', 'dvd_subtitle', 'dvb_subtitle'].includes(s.codec_name))) return skip('image subtitles cannot go into mp4');\n  for (const s of live) {\n    const c = String(s.codec_name).toLowerCase();\n    const pic = Number((s.disposition || {}).attached_pic) === 1;   // Tdarr re-labels these codec_type 'attachment'\n    if (pic || (['video', 'attachment'].includes(s.codec_type) && ['mjpeg', 'png', 'bmp', 'gif'].includes(c))) rm(s, 'cover art');\n    else if (s.codec_type === 'data') rm(s, 'data');\n    else if (s.codec_type === 'attachment' && mp4) rm(s, 'mp4 has no attachments');\n    else if (s.codec_type === 'subtitle') {\n      if (c === 'eia_608') { if (otherText) rm(s, 'captions; other subtitles kept'); else return skip('eia_608 captions are the only subtitles'); }\n      else if (!mp4 && c === 'mov_text') { s.outputArgs.push('-c:{outputIndex}', 'srt'); done.push(`#${s.index} mov_text -> srt`); }\n      else if (mp4 && ['subrip', 'ass', 'ssa', 'webvtt', 'text'].includes(c)) { s.outputArgs.push('-c:{outputIndex}', 'mov_text'); done.push(`#${s.index} ${c} -> mov_text`); }\n    }\n  }\n  args.jobLog('fixStreams: ' + (done.length ? done.join('; ') : 'nothing to change'));\n  return { outputFileObj: args.inputFileObj, outputNumber: 1, variables: args.variables };\n};\n"
+        },
+        "name": "Custom JS Function",
+        "pluginName": "customFunction",
+        "position": {
+          "x": 1800,
+          "y": 1065
+        },
+        "sourceRepo": "Community"
+      }
+    ],
+    "name": "Pool - auto: 1080p q22 / 4K HDR10 q20 (output to scratch, swapped by tdarr-swap)",
+    "tags": ""
+  }
+]

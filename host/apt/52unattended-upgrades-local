@@ -1,0 +1,13 @@
+# Dec 10 (docs/AUTO-UPDATE-PLAN.md): extends 50unattended-upgrades. Lists here are ADDED to the ones in 50.
+# Daily: Ubuntu security (already) + Ubuntu -updates + Tailscale. Docker Engine is NOT here on purpose: upgrading
+# dockerd restarts every container, so box-maintenance does it in the Sunday window. No automatic reboot here either.
+Unattended-Upgrade::Allowed-Origins {
+	"${distro_id}:${distro_codename}-updates";
+};
+Unattended-Upgrade::Origins-Pattern {
+	"origin=Tailscale";
+};
+Unattended-Upgrade::Package-Blacklist {
+	"docker-ce"; "docker-ce-cli"; "containerd.io"; "docker-ce-rootless-extras"; "docker-buildx-plugin"; "docker-compose-plugin";
+};
+Unattended-Upgrade::Automatic-Reboot "false";

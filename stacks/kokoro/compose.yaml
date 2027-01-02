@@ -1,0 +1,14 @@
+# Kokoro TTS (82M, CPU) — OpenAI-compatible /v1/audio/speech for the ai-lab LiteLLM gateway (model `local-tts`).
+# Image pinned by digest (pulled 2026-12-29). Reached by LiteLLM at http://kokoro:8880/v1 on ai-lab_default.
+name: kokoro
+services:
+  kokoro:
+    image: ghcr.io/remsky/kokoro-fastapi-cpu@sha256:1a439534670f1a86004981f1618a5fe6b407e53d16eb7b684bb6826c1ccc1a89
+    container_name: kokoro
+    ports: ["127.0.0.1:8880:8880"]      # local testing only; LAN traffic goes through the gateway
+    networks: [ailab]
+    mem_limit: 4g
+    cpus: 6
+    restart: unless-stopped
+networks:
+  ailab: { external: true, name: ai-lab_default }

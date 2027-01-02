@@ -1,0 +1,7 @@
+[Unit]
+Description=Homepage tiles: crypto.json from the crypto-bot dashboard (read-only)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/crypto-status
+Nice=10

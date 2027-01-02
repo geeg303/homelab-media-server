@@ -1,0 +1,13 @@
+[Unit]
+Description=Options research: daily full option-chain snapshot from Yahoo (free, research only)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=user
+WorkingDirectory=/home/user/projects/options-research/snapshot
+ExecStart=/home/user/projects/options-research/snapshot/.venv/bin/python chain_snapshot.py
+ExecStopPost=+/bin/sh -c 'test -f /home/user/data/chain-snapshots/status.json && install -m 644 /home/user/data/chain-snapshots/status.json /opt/media/status/options-snapshot.json || true'
+TimeoutStartSec=40min
+Nice=10

@@ -1,0 +1,7 @@
+[Unit]
+Description=box-maintenance window: Sun 03:30 (Mon-Wed 03:30 are retries if Sunday was skipped)
+[Timer]
+OnCalendar=Sun,Mon,Tue,Wed *-*-* 03:30:00
+Persistent=false
+[Install]
+WantedBy=timers.target

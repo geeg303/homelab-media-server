@@ -1,0 +1,10 @@
+[Unit]
+Description=Options chain snapshot weekdays 13:40 MT (15:40 ET, before the close)
+
+[Timer]
+OnCalendar=Mon..Fri 13:40
+RandomizedDelaySec=60
+Persistent=false
+
+[Install]
+WantedBy=timers.target

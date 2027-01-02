@@ -1,0 +1,7 @@
+[Unit]
+Description=Drive temperature alert (ntfy at >=55 C, once per 6 h per disk) + disktemps.json tile
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/disk-temp-alert
+Nice=10
