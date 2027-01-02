@@ -118,7 +118,7 @@
   - Crypto Bots (fake $$$) dashboard:
       href: "http://192.0.2.242:8050"
       icon: mdi-robot-happy
-      description: "Click to open the trading-bot dashboard: 4 play-money bots, no real $$$"
+      description: "Click to open the trading-bot dashboard: 4 play-money crypto bots + the options project (Options tab), no real $$$"
       server: box
       container: crypto-futures
       siteMonitor: "http://192.0.2.242:8050"
@@ -134,6 +134,24 @@
             label: vs BTC
           - field: bots_running
             label: Bots
+  - Options Research (calls & puts):
+      href: "http://192.0.2.242:8050/?mode=options"
+      icon: mdi-chart-bell-curve-cumulative
+      description: "Options strategy project: what it's working on right now, tests, spend · research only, not trading yet · click for the live Options tab"
+      widget:
+        type: customapi
+        url: "http://status/options-research.json"
+        refreshInterval: 30000
+        display: list
+        mappings:
+          - field: stage
+            label: Stage
+          - field: working_on
+            label: Working on
+          - field: tests
+            label: Tests
+          - field: trading
+            label: Trading
   - Options Chain Snapshots (research):
       icon: mdi-camera-timer
       description: "Saves every option price for 27 tickers once a day at 1:40pm (free Yahoo data, research only, no trading) · builds our own history for the options project"
@@ -1580,7 +1598,7 @@
   - Crypto Bots (fake $$$):
       href: "http://192.0.2.242:8050"
       icon: mdi-robot-happy
-      description: "4 play-money trading robots, NO real $$$: futures long/short, alt breakout, BTC trend, ETH/BTC pair · simulated on Coinbase public prices"
+      description: "4 play-money crypto robots + options research (Options tab), NO real $$$: futures long/short, alt breakout, BTC trend, ETH/BTC pair · simulated on Coinbase public prices"
       server: box
       container: crypto-futures
       showStats: true

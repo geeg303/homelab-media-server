@@ -1,0 +1,11 @@
+[Unit]
+Description=Options research: status for the trading dashboard (:8050 Options tab) + Homepage tile (read-only)
+
+[Service]
+Type=oneshot
+User=user
+WorkingDirectory=/home/user/projects/options-research
+ExecStart=/usr/bin/python3 tools/dashboard_status.py
+ExecStopPost=+/bin/sh -c 'test -f /home/user/projects/options-research/logs/homepage_status.json && install -m 644 /home/user/projects/options-research/logs/homepage_status.json /opt/media/status/options-research.json || true'
+TimeoutStartSec=20min
+Nice=10
